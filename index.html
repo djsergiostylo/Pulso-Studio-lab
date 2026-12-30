@@ -1,4 +1,4 @@
-<!doctype html><html data-ui="obs" data-skin="obs" data-bg="obs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11151f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=4.8">
+<!doctype html><html data-ui="obs" data-skin="obs" data-bg="obs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11151f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=4.9">
 <title>Pulso Studio · Tu groovebox en el móvil</title>
 <meta name="description" content="Secuenciador de 16 pasos y pads para crear ritmos desde el móvil. Por Pulso Lab.">
 <meta property="og:type" content="website">
@@ -26,7 +26,7 @@
     <div class="head">
       <div class="lcd" id="lcd" data-v="info" role="button" tabindex="0" aria-label="Cambiar pantalla: info, onda o espectro">
         <div class="l1" id="l1">■ KICK · PAT A</div>
-        <div class="big"><span id="lb">132</span><small>BPM</small></div><span class="ver" aria-label="Versión v4.8">v4.8</span>
+        <div class="big"><span id="lb">132</span><small>BPM</small></div><span class="ver" aria-label="Versión v4.9">v4.9</span>
         <div class="l2" id="l2">LISTO</div><div class="lsteps" id="lsteps" aria-hidden="true"></div><canvas id="scope" aria-hidden="true"></canvas><span class="md" id="md"></span><span class="ldots" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="lvol" id="lvol"><button type="button" id="lmute" aria-label="Silenciar" aria-pressed="false"><i data-ic="spk"></i></button><input id="lvr" type="range" min="0" max="100" step="1" value="100" aria-label="Volumen de escucha"><output id="lvo" for="lvr">100%</output></div>
       </div>
@@ -108,6 +108,7 @@
     </section>
 
     <section id="t-song" class="tab" hidden>
+      <div class="colm">
       <div class="card" id="arrCard"><div class="hd2"><h3>Arreglo</h3><span class="smpn" id="arrT" aria-live="polite"></span></div>
         <div class="arrm"><div class="seg" id="songMode" role="group" aria-label="Qué suena al dar Play"><button data-v="0">PATRÓN</button><button data-v="1">CANCIÓN</button></div>
           <div class="seg" id="songLen" role="group" aria-label="Compases de la canción"><button data-n="8" aria-label="8 compases">8</button><button data-n="16" aria-label="16 compases">16</button><button data-n="32" aria-label="32 compases">32</button></div></div>
@@ -125,15 +126,19 @@
         <p class="note">Copia patrón y activación de audios. Copiar y mover sustituyen el compás de destino; cada acción se puede deshacer aquí.</p>
       </details>
       </div>
+      </div>
+      <div class="cols">
       <div class="pbar">
         <div class="pts" id="pts"></div>
         <div class="seg"><button id="chain" aria-pressed="false">Cadena</button><button id="dup">Duplicar →</button></div>
       </div>
       <div class="card" id="lanCard"><h3>Pistas de audio</h3><div id="lanes"></div></div>
       <p class="note">Elige un patrón en la fila de colores y toca los compases donde deba sonar (tocar otra vez lo quita; mantén pulsada una casilla para abrir ese patrón y editarlo). El dibujo de cada casilla son sus notas. Con CANCIÓN, Play toca el arreglo; con PATRÓN, repite el patrón elegido. Cadena toca seguidos los patrones que tengan el eslabón encendido. Las pistas de audio aparecen en el arreglo al cargarlas, suenan en los compases marcados y se ajustan al tempo con su BPM original.</p>
+      </div>
     </section>
 
 <section id="t-file" class="tab" hidden>
+      <div class="cols">
       <div class="card" id="saveCard">
         <h3>Guardar en este móvil</h3>
         <div class="saverow"><input id="pname" type="text" maxlength="40" placeholder="Nombre del proyecto" autocomplete="off"><button class="fn" id="psave"><i data-ic="save"></i> Guardar</button></div>
@@ -141,6 +146,14 @@
         <p id="saveState" class="note">Se guarda automáticamente en este dispositivo.</p>
         <div class="plist" id="plist"></div>
       </div>
+      <div class="card" id="bakCard">
+        <h3>Copia de seguridad</h3>
+        <div class="seg"><button id="bakAll">Copia completa</button><button id="bakIn">Recuperar copia</button></div>
+        <p class="note" id="bakSt" role="status" hidden></p>
+        <p class="note">Un solo archivo con todos tus proyectos, samples, kits y favoritos. Al recuperarla no se borra nada: se añade lo que falte y se abre el proyecto que estaba en marcha. El navegador puede borrar datos si falta espacio: guarda una copia de vez en cuando.</p>
+      </div>
+      </div>
+      <div class="colm">
       <div class="card" id="reccard">
         <div class="hd2"><h3>Exportar audio</h3><span class="smpn" id="expI" aria-live="polite"></span></div>
         <div class="expr"><div><span class="cap2">Vueltas</span><div class="seg" id="recN" role="group" aria-label="Vueltas a exportar"><button data-n="1">1</button><button data-n="2">2</button><button data-n="4">4</button><button data-n="8">8</button></div></div>
@@ -161,15 +174,11 @@
         <p class="note" id="dlnote" hidden></p>
         <p class="note">«Con audios» guarda el proyecto con sus samples (.pulso): es lo mejor para pasarlo a otro móvil. «Solo .json» no lleva audios. El enlace o el código se manda por WhatsApp; quien lo abra o lo pegue tendrá tu beat. Importar usa lo pegado en el cuadro.</p>
       </div>
-      <div class="card" id="bakCard">
-        <h3>Copia de seguridad</h3>
-        <div class="seg"><button id="bakAll">Copia completa</button><button id="bakIn">Recuperar copia</button></div>
-        <p class="note" id="bakSt" role="status" hidden></p>
-        <p class="note">Un solo archivo con todos tus proyectos, samples, kits y favoritos. Al recuperarla no se borra nada: se añade lo que falte y se abre el proyecto que estaba en marcha. El navegador puede borrar datos si falta espacio: guarda una copia de vez en cuando.</p>
       </div>
     </section>
 
 <section id="t-look" class="tab" hidden>
+      <div class="colm">
       <div class="card" id="skinCard">
         <h3>Aspecto</h3>
         <div class="skins"><span>Diseño</span><div id="uis" role="group" aria-label="Diseño de la app"></div></div>
@@ -185,6 +194,8 @@
         <button class="sk vt" id="fadeB"></button>
       </div>
       </div>
+      </div>
+      <div class="cols">
       <div class="card" id="midCard">
         <h3>MIDI</h3>
         <div class="seg"><button type="button" id="midB" aria-pressed="false">MIDI: no</button><button type="button" id="midL" aria-pressed="false" disabled>Asignar mando</button><button type="button" id="midX" disabled>Borrar</button></div>
@@ -199,6 +210,7 @@
         <summary><h3>Atajos de teclado</h3></summary>
         <dl class="kbd"><dt>Espacio</dt><dd>Play o pausa</dd><dt>Intro</dt><dd>Parar</dd><dt>1 a 0</dt><dd>Elegir y tocar un canal</dd><dt>↑ ↓</dt><dd>Canal anterior o siguiente</dd><dt>← →</dt><dd>Cambiar de patrón</dd><dt>Q a I · A a K</dt><dd>Pasos 1 a 8 y 9 a 16</dd><dt>Mayús + M / S</dt><dd>Mute o solo</dd><dt>Ctrl + C / V</dt><dd>Copiar y pegar la pista</dd><dt>Ctrl + Z</dt><dd>Deshacer (con Mayús, rehacer)</dd><dt>Supr</dt><dd>Borrar la pista</dd><dt>+ −</dt><dd>Tempo</dd></dl>
       </details>
+      </div>
     </section>
 
 <section id="t-mix" class="tab" hidden>
@@ -207,17 +219,21 @@
     </section>
 
     <section id="t-fx" class="tab" hidden>
+      <div class="cols">
       <div class="fxnav" id="fxNav" role="group" aria-label="Ir a efecto"></div>
+      </div>
+      <div class="colm">
       <div class="fxl" id="fxList"></div>
       <p class="note">Doble toque en un control lo devuelve a su valor inicial. Reverb y Delay son envíos (súbelos por canal en Groove → Sonido → Canal); el resto actúa sobre toda la mezcla. El volumen, los filtros y el limitador del master están en el módulo Master.</p>
+      </div>
     </section>
 
     <section id="t-eq" class="tab" hidden>
     <div id="eqBox">
+      <div class="cols">
       <div class="eqt" id="eqT" role="group" aria-label="Canal a ecualizar"></div>
       <button id="eqStyle" class="fn" type="button" aria-pressed="false">EQ BYPASS · NO</button>
       <p class="note" id="eqCost" aria-live="polite"></p>
-      <canvas id="eqc" aria-label="Curva de ecualización"></canvas>
       <div class="seg" id="eqP" role="group" aria-label="Ajustes rápidos">
         <button data-p="flat">Plano</button><button data-p="nosub">Sin sub</button><button data-p="nobass">Sin graves</button><button data-p="bass">+Graves</button><button data-p="mud">−Barro</button><button data-p="air">Brillo</button>
       </div>
@@ -235,25 +251,31 @@
         </div>
       </div>
       <p class="note">Hasta 8 bandas por canal, como Pro-Q: doble toque en la curva crea una banda; arrastra el punto para frecuencia y ganancia (10 Hz–24 kHz). Tipos: campana, shelf, notch y cortes de graves/agudos hasta 96 dB/oct ("Sin graves" quita todo lo de abajo). La sombra es el espectro en vivo.</p>
+      </div>
+      <div class="colm"><canvas id="eqc" aria-label="Curva de ecualización"></canvas></div>
     </div>
     </section>
 
     <section id="t-mst" class="tab" hidden>
+      <div class="cols">
       <div class="card vucard" id="vuCard" aria-label="Medidores de salida">
         <div class="hd2"><h3>Salida · medidores</h3><span class="smpn">dBFS</span></div>
         <div class="vu"><span>PICO</span><div class="vub"><i id="vuPk"></i><u id="vuHold"></u></div><output id="vuPkO">-∞</output></div>
         <div class="vu"><span>RMS</span><div class="vub"><i id="vuRms"></i></div><output id="vuRmsO">-∞</output></div>
         <div class="vusc" aria-hidden="true"><span style="left:0">-48</span><span style="left:25%">-36</span><span style="left:50%">-24</span><span style="left:75%">-12</span><span style="left:87.5%">-6</span><span style="left:100%">0</span></div>
       </div>
+      <div class="msbar mixlim" id="mixLim" aria-label="Limitador del master"></div>
+      <button class="fn" id="mstExp" type="button">Exportar audio · en Proyecto</button>
+      </div>
+      <div class="colm">
       <div class="mcm" id="mixMst" aria-label="Master"></div>
       <div class="mstgr" id="mixMstFx" aria-label="Ajustes del master">
         <div class="card"><div class="hd2"><h3>Tono</h3><button class="tg" id="mstEq" type="button">Abrir EQ</button></div>
           <canvas class="fxg" id="g_ms" aria-hidden="true"></canvas><div class="knobs" id="mstTon"></div></div>
         <div class="card"><h3>Dinámica</h3><div class="mstdy"><div class="knobs" id="mstDyn"></div><button class="tg" id="mstDc" type="button" aria-pressed="true">Drive sin subir volumen</button></div></div>
       </div>
-      <div class="msbar mixlim" id="mixLim" aria-label="Limitador del master"></div>
-      <button class="fn" id="mstExp" type="button">Exportar audio · en Proyecto</button>
       <p class="note">La gráfica de Tono dibuja lo que hacen juntos los filtros, los medios y el brillo. «Drive sin subir volumen» compensa el drive del master y el de cada canal. Cadena del master: filtros → drive → EQ → compresor → ancho → limitador con techo. PICO y RMS miden la salida real. Si PICO se pone rojo, baja la Entrada del limitador o el volumen.</p>
+      </div>
     </section>
 
 <div class="sheet toolsh" id="toolS" role="dialog" aria-label="Herramientas" hidden>
@@ -377,6 +399,6 @@
   
 </main>
 
-<script src="./app.js?v=4.8"></script>
+<script src="./app.js?v=4.9"></script>
 
 </body></html>

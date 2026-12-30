@@ -772,7 +772,7 @@ const TG={groove:['seq','trk','pads','dir'],synth:['roll'],mixer:['mix'],fx:['fx
    sT() dice qué vista de sonido está a la vista: decide qué medidores y gráficas se refrescan */
 /* v3.13-3.14: en horizontal y en ordenador el panel Sonido queda siempre abierto a un lado; en ordenador, además, el Mixer va debajo del secuenciador */
 const LAND=matchMedia('(orientation:landscape) and (max-height:540px) and (min-width:600px)'),WIDE=matchMedia('(min-width:1100px) and (min-height:541px)'),dkO=()=>(S.tab==='mix'?mxO:S.dockOpen)||LAND.matches||WIDE.matches,mixOn=()=>S.tab==='mix'||S.tab==='mst'||(WIDE.matches&&DTAB.includes(S.tab));
-[LAND,WIDE].forEach(q=>q.addEventListener&&q.addEventListener('change',()=>showTab(S.tab)));
+[LAND,WIDE].forEach(q=>q.addEventListener&&q.addEventListener('change',()=>showTab(S.tab)));$('#kbdCard').open=WIDE.matches;
 /* v4.6: el panel Sonido acompaña también al Mixer (mxO: abierto allí; no se guarda) y tiene la vista EQ ('eqd').
    El ecualizador existe una sola vez (#eqBox): syncDock lo coloca en FX → Ecualizador o en el panel */
 const SND=['macro','canal','eqd'],DTAB=['seq','trk','pads','dir','roll'],DKT=[...DTAB,'mix'];let mxO=false;
@@ -1359,7 +1359,7 @@ function curveOf(list,F){F=F||EF;const db=new Float32Array(F.length);list.forEac
 function drawEq(){const d=window.devicePixelRatio||1;if(eqDirty){const r=ecv.getBoundingClientRect(),w=Math.round(r.width*d),h=Math.round(r.height*d);if(!w)return;eqDirty=false;if(ecv.width!==w||ecv.height!==h){ecv.width=w;ecv.height=h}}
   const W=ecv.width,H=ecv.height;if(!W)return;const L=eqbOf(eqObj()),k=eqColor();ecx.clearRect(0,0,W,H);drawSpec(W,H,k,d);
   ecx.font=`${10*d}px ${k.font}`;ecx.lineWidth=d;const hl=OBS()?Math.max(1,d/2):d;
-  [[20,'20'],[50,'50'],[100,'100'],[200,'200'],[500,'500'],[1000,'1k'],[2000,'2k'],[5000,'5k'],[10000,'10k'],[20000,'20k']].forEach(([f,l])=>{const x=fx2(f,W);ecx.globalAlpha=/^(100|1k|10k)$/.test(l)?.22:.1;ecx.fillStyle=k.fg;ecx.fillRect(x,0,hl,H);ecx.globalAlpha=.55;ecx.fillText(l,x+3*d,H-4*d)});
+  [[20,'20'],[50,'50'],[100,'100'],[200,'200'],[500,'500'],[1000,'1k'],[2000,'2k'],[5000,'5k'],[10000,'10k'],[20000,'20k']].forEach(([f,l])=>{const x=fx2(f,W);ecx.globalAlpha=/^(100|1k|10k)$/.test(l)?.22:.1;ecx.fillStyle=k.fg;ecx.fillRect(x,0,hl,H);ecx.globalAlpha=.55;ecx.fillText(l,Math.min(x+3*d,W-ecx.measureText(l).width-2*d),H-4*d)});
   [-24,-12,0,12,24].forEach(g=>{const y=g2y(g,H);ecx.globalAlpha=g?.12:.35;ecx.fillStyle=k.fg;ecx.fillRect(0,y,W,hl);ecx.globalAlpha=.55;ecx.fillText((g>0?'+':'')+g+(Math.abs(g)===24||!g?' dB':''),3*d,g===-24?y-4*d:Math.max(y-2*d,10*d))});
   ecx.globalAlpha=.5;ecx.textAlign='right';if(S.tab==='eq')ecx.fillText('línea = ajuste del EQ · área = sonido real',W-4*d,12*d);
   ecx.globalAlpha=.9;ecx.fillStyle=k.c;ecx.font=`bold ${16*d}px ${k.font}`;ecx.fillText(eqTgt<NCH?CH[eqTgt][1]:'MASTER',W-6*d,32*d);ecx.font=`${10*d}px ${k.font}`;ecx.textAlign='start';

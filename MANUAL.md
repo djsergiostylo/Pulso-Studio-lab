@@ -60,11 +60,18 @@ La pantalla se divide en cuatro zonas:
 
 > **Consejo:** para usarla como una app, añade la web a la pantalla de inicio desde el menú del navegador. Se abre sin barras y a pantalla casi completa. Después de abrirla una vez con internet, **funciona también sin conexión**: en Menú → Proyecto pone "Lista para usarse sin conexión".
 
-**En horizontal y en ordenador.** Con el móvil tumbado, los módulos y el sonido quedan a la izquierda y el secuenciador entero a la derecha. En un ordenador se ven a la vez el secuenciador, el mixer y el sonido, y hay atajos de teclado (la lista está en Menú → Ajustes).
+**En horizontal y en ordenador.** Los módulos pasan a una barra a la izquierda, que nunca tapa el contenido.
+
+- **Móvil tumbado:** el transporte se queda siempre arriba a la izquierda. Debajo está el sonido del canal (en Groove, Synth y Mixer) o lo que acompaña a cada pantalla: el selector de efectos, los canales del ecualizador, los medidores y el limitador, o la lista de patrones. A la derecha, la parte principal a toda altura.
+- **Ordenador:** se ven a la vez el secuenciador, el mixer y el sonido. En **FX** están los siete efectos a la vista, y en **Ecualizador** la curva ocupa toda la altura. Hay atajos de teclado; la lista está en Menú → Ajustes.
 
 ![Groove con el móvil en horizontal](manual/img/15-horizontal.jpg)
 
+![Ecualizador con el móvil en horizontal](manual/img/15b-horizontal-eq.jpg)
+
 ![Groove en un ordenador](manual/img/16-ordenador.jpg)
+
+![Los siete efectos en un ordenador](manual/img/16b-ordenador-fx.jpg)
 
 **Los mandos giratorios (knobs).** Arrastra **hacia arriba** para subir y **hacia abajo** para bajar; el anillo de luz marca el nivel. **Doble toque** devuelve el valor de fábrica en FX, Master y Macros. Con ratón, mantén **Mayús** para ajustar fino.
 

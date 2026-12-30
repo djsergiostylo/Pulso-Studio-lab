@@ -99,7 +99,9 @@ const PORT = 9333, sleep = ms => new Promise(r => setTimeout(r, ms));
 
   // 6. Horizontal y ordenador
   await send('Emulation.setDeviceMetricsOverride', { width: 844, height: 390, deviceScaleFactor: 2, mobile: true }); await load(); await ev(`go('groove','seq')`); await sleep(400); await shot('15-horizontal.jpg');
+  await ev(`go('fx','eq')`); await ev(`(async()=>{$$('#eqT button').find(b=>b.textContent.startsWith('KICK')).click();await wait(400)})()`); await shot('15b-horizontal-eq.jpg');
   await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1.5, mobile: false }); await load(); await ev(`go('groove','seq')`); await sleep(400); await shot('16-ordenador.jpg');
+  await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1.5, mobile: false }); await ev(`go('fx','fx')`); await sleep(500); await shot('16b-ordenador-fx.jpg');
 
   ws.close(); ch.kill();
   try { fs.rmSync(prof, { recursive: true, force: true }) } catch (e) {}

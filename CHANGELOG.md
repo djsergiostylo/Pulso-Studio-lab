@@ -787,6 +787,16 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Arreglado: el cursor de la canción no se marcaba en el primer compás.
 - Para revertir: git revert del commit v4.8.
 
+## v4.9 (2026-12-30) — Claude
+- **Ordenador:** los módulos pasan de la barra de abajo a una barra a la izquierda, que no tapa nada. El secuenciador, los pads y la canción aprovechan todo el alto.
+- **FX en ordenador:** los siete efectos a la vista, cada uno con su gráfica y sus mandos.
+- **Ecualizador:** en horizontal y en ordenador la curva ocupa toda la altura, con canales y bandas al lado.
+- **Móvil tumbado:** FX, Ecualizador, Master y Menú usan la columna que quedaba vacía bajo el transporte.
+- Los atajos de teclado salen abiertos en Ajustes al usar un ordenador.
+- Arreglado: la marca de 20k del ecualizador salía cortada.
+- En vertical no cambia nada más.
+- Para revertir: git revert del commit v4.9.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.
