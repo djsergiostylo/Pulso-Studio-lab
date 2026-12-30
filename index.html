@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0d0f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=3.14">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0d0f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=3.15">
 <title>Pulso Studio · Tu groovebox en el móvil</title>
 <meta name="description" content="Secuenciador de 16 pasos y pads para crear ritmos desde el móvil. Por Pulso Lab.">
 <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
     <div class="head">
       <div class="lcd" id="lcd" data-v="info" role="button" tabindex="0" aria-label="Cambiar pantalla: info, onda o espectro">
         <div class="l1" id="l1">■ KICK · PAT A</div>
-        <div class="big"><span id="lb">132</span><small>BPM</small><span class="ver" aria-label="Versión v3.14">v3.14</span></div>
+        <div class="big"><span id="lb">132</span><small>BPM</small><span class="ver" aria-label="Versión v3.15">v3.15</span></div>
         <div class="l2" id="l2">LISTO</div><div class="lsteps" id="lsteps" aria-hidden="true"></div><canvas id="scope" aria-hidden="true"></canvas><span class="md" id="md"></span><span class="ldots" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="lvol" id="lvol"><button type="button" id="lmute" aria-label="Silenciar" aria-pressed="false"><i data-ic="spk"></i></button><input id="lvr" type="range" min="0" max="100" step="1" value="100" aria-label="Volumen de escucha"><output id="lvo" for="lvr">100%</output></div>
       </div>
@@ -102,13 +102,14 @@
     <section id="t-song" class="tab" hidden>
       <div class="pbar">
         <div class="pts" id="pts"></div>
-        <div class="seg"><button id="chain" aria-pressed="false">Cadena A-D</button><button id="dup">Duplicar →</button></div>
+        <div class="seg"><button id="chain" aria-pressed="false">Cadena</button><button id="dup">Duplicar →</button></div>
       </div>
       <div class="card" id="repCard"><h3>Reproducción · compases</h3><div class="seg" id="songMode"><button data-v="0">PATRÓN</button><button data-v="1">CANCIÓN</button></div>
       <div class="seg" id="songLen"><button data-n="8" aria-label="8 compases">8</button><button data-n="16" aria-label="16 compases">16</button><button data-n="32" aria-label="32 compases">32</button></div></div>
       <div class="card" id="arrCard"><h3>Arreglo</h3>
+        <div class="spal" id="songPal" role="group" aria-label="Patrón que se coloca"></div>
         <div class="sg" id="songGrid"></div>
-        <div class="seg"><button id="songFill">Rellenar A·B·C·D</button><button id="songClr">Vaciar</button></div>
+        <div class="seg"><button id="songFill">Repartir patrones usados</button><button id="songClr">Vaciar</button></div>
       </div>
       <details class="card" id="barTools">
         <summary>Editar compases</summary>
@@ -121,7 +122,7 @@
         <p class="note">Copia patrón y activación de audios. Copiar y mover sustituyen el compás de destino; cada acción se puede deshacer aquí.</p>
       </details>
       <div id="lanes"></div>
-      <p class="note">Modo CANCIÓN: cada compás toca el patrón que pongas (toca la casilla: A → B → C → D → vacío; mantén pulsada una casilla para abrir ese patrón y editarlo). Las pistas de audio suenan en los compases marcados y se ajustan al tempo con su BPM original.</p>
+      <p class="note">Modo CANCIÓN: elige un patrón en la fila de arriba y toca los compases donde deba sonar (tocar otra vez lo quita; mantén pulsada una casilla para abrir ese patrón y editarlo). Las pistas de audio suenan en los compases marcados y se ajustan al tempo con su BPM original.</p>
     </section>
 
 <section id="t-file" class="tab" hidden>
@@ -147,7 +148,7 @@
         <p class="note">Un solo archivo con todos tus proyectos, samples, kits y favoritos. Al recuperarla no se borra nada: se añade lo que falte y se abre el proyecto que estaba en marcha. El navegador puede borrar datos si falta espacio: guarda una copia de vez en cuando.</p>
       </div>
     <details class="more2"><summary>Ayuda</summary>
-  <p class="hint">Desliza el dedo por la pantalla para cambiar de patrón A–D. Toca la pantalla para ver la onda o el espectro. Toca un paso para encenderlo y mantenlo pulsado para cambiar su fuerza. Con ! ×2 ↔ ↗ le pones acento, redoble, nudge o slide (acid). PADS para tocar en directo, SONG para montar la canción. Con auriculares se nota el subgrave.</p>
+  <p class="hint">Desliza el dedo por la pantalla para cambiar de patrón (hay 16, de la A a la P). Toca la pantalla para ver la onda o el espectro. Toca un paso para encenderlo y mantenlo pulsado para cambiar su fuerza. Con ! ×2 ↔ ↗ le pones acento, redoble, nudge o slide (acid). PADS para tocar en directo, SONG para montar la canción. Con auriculares se nota el subgrave.</p>
   </details>
     </section>
 
@@ -348,6 +349,6 @@
   
 </main>
 
-<script src="./app.js?v=3.14"></script>
+<script src="./app.js?v=3.15"></script>
 
 </body></html>

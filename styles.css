@@ -1218,3 +1218,8 @@ body{padding:0;overflow:hidden}.wrap{max-width:none;margin:0;gap:0}
 #kbdCard{display:none}@media (hover:hover) and (pointer:fine){#kbdCard{display:flex}}
 .kbd{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:12px}.kbd dt{font-family:var(--lcdf);color:var(--ontx,var(--on))}.kbd dd{margin:0}
 @media ((orientation:landscape) and (max-height:540px) and (min-width:600px)) or ((min-width:1100px) and (min-height:541px)){:root:is([data-tab="seq"],[data-tab="trk"],[data-tab="roll"]) #chipsCan{display:none}}
+/* ---------- v3.15: 16 patrones ---------- */
+.pchips>button{width:27px;position:relative}.pchips>button.us::after,.pts .seg.us>button:first-child::after{content:"";position:absolute;right:4px;top:4px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.8}
+.pchips>button.qd{background:color-mix(in srgb,var(--on) 45%,var(--key));color:var(--fg);box-shadow:inset 0 0 0 2px var(--on)}.pchips>[data-bk]{font-size:17px}
+.pts{gap:5px}.pts .seg{flex-direction:row}.pts .seg>button{min-height:36px;position:relative}.pts .seg>.pc{flex:0 0 34px;font-size:12px;padding:0}
+.spal{display:flex;flex-wrap:wrap;gap:4px}.spal .sc{flex:0 0 36px;height:36px}.spal .sc[aria-pressed="true"]{box-shadow:0 0 0 2px var(--dev),0 0 0 4px var(--fg)}
