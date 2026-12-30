@@ -1154,3 +1154,6 @@ input[type=range]::-moz-range-thumb,.fxc input[type=range]::-moz-range-thumb,.ms
 /* v3.9 */
 details.card[open]>*+*{margin-top:10px}
 #slib,#libRow{max-height:300px;overflow-y:auto}
+/* v3.10 editor de sample */
+.smed{display:flex;flex-direction:column;gap:10px}.smed[hidden]{display:none}.smed canvas{width:100%;height:72px;background:#0b0d10;border:1px solid var(--ln);border-radius:6px}
+#smpM.rec{background:#c21818;color:#fff}

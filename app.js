@@ -77,7 +77,7 @@ try{const r=localStorage.getItem('pulsostudio1')||localStorage.getItem('pocketsu
 if(!SKINS.some(s=>s[0]===S.skin))S.skin='stylo';
 P.forEach(fixP);fixSong();C.forEach(fixC);if(!['macro','canal'].includes(S.snd))S.snd='canal';S.dockOpen=!!S.dockOpen;if(!['interactive','balanced','playback'].includes(S.lat))S.lat='balanced';if(!XFD[S.xfade])S.xfade='normal';S.lights=!!S.lights;S.wbit=S.wbit===24?24:16;document.documentElement.dataset.lights=S.lights?'1':'0';S.dockH=Number.isFinite(+S.dockH)&&S.dockH>0?clamp(Math.round(S.dockH),110,900):0;
 S.meq=Object.assign({},EQD,S.meq);
-function fixC(c,i){eqMig(c,i);c.len=clamp(Math.round(+c.len)||16,1,i===ACI?32:16);const l=Math.round(+c.ly);c.ly=i<SUBI&&l>=0&&l<SUBI&&l!==i?l:-1;c.lo=i>=SUBI&&[12,-12,7,24].includes(Math.round(+c.lo))?Math.round(+c.lo):0;c.lv=clamp(Number.isFinite(+c.lv)?+c.lv:.4,0,1);const m=Math.round(+c.md);c.md=MDL[i]&&m>0&&m<MDL[i].length?m:0;c.ds=clamp(+c.ds||0,0,1);c.ct=CHRD[c.ct|0]?c.ct|0:0;if(c.sid!=null&&typeof c.sid!=='string')c.sid=''}
+function fixC(c,i){eqMig(c,i);c.len=clamp(Math.round(+c.len)||16,1,i===ACI?32:16);const l=Math.round(+c.ly);c.ly=i<SUBI&&l>=0&&l<SUBI&&l!==i?l:-1;c.lo=i>=SUBI&&[12,-12,7,24].includes(Math.round(+c.lo))?Math.round(+c.lo):0;c.lv=clamp(Number.isFinite(+c.lv)?+c.lv:.4,0,1);const m=Math.round(+c.md);c.md=MDL[i]&&m>0&&m<MDL[i].length?m:0;c.ds=clamp(+c.ds||0,0,1);c.ct=CHRD[c.ct|0]?c.ct|0:0;if(c.sid!=null&&typeof c.sid!=='string')c.sid='';if(c.sm){const m=c.sm,a=clamp(+m.a||0,0,.99),b=clamp(Number.isFinite(+m.b)?+m.b:1,a+.005,1);c.sm={a,b,rv:m.rv?1:0,lp:m.lp?1:0,st:clamp(Math.round(+m.st)||0,-24,24)}}else c.sm=null}
 function fixSong(){const g=S.song||{};S.song={on:!!g.on,len:[8,16,32].includes(g.len)?g.len:16,bars:ok16x32(g.bars)};
   const L=S.lanes||{};S.lanes={};LID.forEach(id=>{const x=L[id]||{},d=LANED();S.lanes[id]={...(typeof x.sid==='string'?{sid:x.sid}:{}),bpm:clamp(+x.bpm||120,40,240),loop:[1,2,4,8].includes(x.loop)?x.loop:4,vol:typeof x.vol==='number'?clamp(x.vol,0,1):.8,on:Array.from({length:32},(_,i)=>x.on&&x.on[i]?1:0)}})}
 function ok16x32(a){return Array.from({length:32},(_,i)=>{const v=a&&a[i];return typeof v==='number'&&v>=-1&&v<=3?Math.round(v):(a?-1:SONGD.bars[i])})}
@@ -324,8 +324,8 @@ function drum(i,t,v,dest,lay,semi){dest=dest==null?i:dest;if(!lay){const L=C[i];
   const smp=SMP[i];let buf=smp;
   if(!buf){const n=RRN(i),rr=n>1?(rrN[i]=(rrN[i]+1+(n>2&&Math.random()<.4?1:0))%n):0,k=vKey(i,ctx.sampleRate,lv)+'|'+rr;buf=VC.get(k);if(!buf){buf=mkDrum(i,ctx.sampleRate,lv,C[i],rr);VC.set(k,buf);queueWarm()}}
   const z=ctx.createBufferSource(),g=ctx.createGain();z.buffer=buf;
-  const rate=smp?Math.pow(2,(C[i].tn-.5)*2)*(1+(lv-2)*.008):1+(Math.random()-.5)*.006;z.playbackRate.value=rate*(semi?Math.pow(2,semi/12):1);
-  let dur=buf.duration/(rate*(semi?Math.pow(2,semi/12):1));const gv0=smp?v*.9:v*vg(i);g.gain.setValueAtTime(gv0,t);
+  const sm=smp&&C[i].sm,rate=smp?Math.pow(2,(C[i].tn-.5)*2+(sm?sm.st/12:0))*(1+(lv-2)*.008):1+(Math.random()-.5)*.006;z.playbackRate.value=rate*(semi?Math.pow(2,semi/12):1);
+  let dur=buf.duration/(rate*(semi?Math.pow(2,semi/12):1));if(sm&&sm.lp){z.loop=true;dur=.1+C[i].dc*C[i].dc*4}const gv0=smp?v*.9:v*vg(i);g.gain.setValueAtTime(gv0,t);
   if(smp&&C[i].dc<.97){const L=.03+C[i].dc*C[i].dc*2.2;if(L<dur){g.gain.setValueAtTime(gv0,t+L*.5);g.gain.exponentialRampToValueAtTime(gv0*.001+1e-5,t+L);dur=L+.01}}
   z.connect(g);g.connect(chs[dest].in);z.onended=()=>{try{g.disconnect()}catch(e){}};z.start(t);z.stop(t+dur+.01);
   if(i===4&&!lay)ohV={gs:[g],srcs:[z],end:t+dur};if(i===0&&!lay&&!smp){/* un solo bombo a la vez: la cola del anterior no ensucia el golpe siguiente */choke(kikV,t);kikV={gs:[g],srcs:[z],end:t+dur}}}
@@ -429,7 +429,7 @@ function lead(off,t,v,ac,lay){const p=C[LEI],leg=!lay&&!!(leV&&leV.end>t-.01&&la
     o.connect(lp);lp.connect(g);if(ctx.createStereoPanner){const pn=ctx.createStereoPanner();pn.pan.value=sd*.5;g.connect(pn);pn.connect(d)}else g.connect(d);gs.push(g);return o});
   if(!lay){lastLF=f;leV={gs,srcs:os,end}}}
 /* sample en un canal melódico: Do central del sample = grado 1 con Tono Do. Sub, Acid y Lead cortan la nota anterior; Stab suma */
-function smpMel(i,off,t,v,ac,lay){const b=SMP[i],V=M.smV||(M.smV={}),k=i+(lay?'b':'a');if(i!==STI)choke(V[k],t);const z=ctx.createBufferSource(),g=ctx.createGain(),rate=Math.pow(2,(S.root+off)/12),dc=C[i].dc,full=b.duration/rate,L=dc<.97?Math.min(full,.06+dc*dc*4):full,gv=v*(ac?1.15:.95);
+function smpMel(i,off,t,v,ac,lay){const b=SMP[i],V=M.smV||(M.smV={}),k=i+(lay?'b':'a');if(i!==STI)choke(V[k],t);const z=ctx.createBufferSource(),g=ctx.createGain(),sm=C[i].sm,rate=Math.pow(2,(S.root+off+(sm?sm.st:0))/12),dc=C[i].dc,full=sm&&sm.lp?(z.loop=true,.1+dc*dc*6):b.duration/rate,L=dc<.97?Math.min(full,.06+dc*dc*4):full,gv=v*(ac?1.15:.95);
   z.buffer=b;z.playbackRate.value=rate;g.gain.setValueAtTime(gv,t);if(L<full-.02){g.gain.setValueAtTime(gv,t+L*.6);g.gain.setTargetAtTime(0,t+L*.6,L*.1)}
   z.connect(g);g.connect(chs[i].in);z.onended=()=>{try{g.disconnect()}catch(e){}};z.start(t);z.stop(t+L+.02);V[k]={gs:[g],srcs:[z],end:t+L}}
 function mel(i,off,t,v,ac,sl,lay){if(SMP[i])smpMel(i,off,t,v,ac,lay);else if(i===SUBI)sub(off,t,v,ac,lay);else if(i===ACI)acid(off,t,v,ac,sl,lay);else if(i===LEI)lead(off,t,v,ac,lay);else stab(off,t,v,ac);
@@ -820,7 +820,11 @@ const idb=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('pocketsub',1);
 const idbDo=(mode,fn)=>idb().then(db=>new Promise((res,rej)=>{const tx=db.transaction('smp',mode),q=fn(tx.objectStore('smp'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)}));
 /* v3.9 biblioteca de samples. Cada audio se guarda una vez en 'lib:<id>' (el id sale del contenido, así no hay duplicados) y los
    canales y las pistas de audio solo guardan su id (c.sid, S.lanes[x].sid): '' = ninguno, undefined = proyecto antiguo */
-const SB=new Map();let LIBX=[];const SMAX=30;
+const SB=new Map();let LIBX=[];
+/* edición no destructiva del canal (c.sm): a-b recorte (0-1), rv invertir, lp bucle, st semitonos. smpCut devuelve el trozo que suena, con bordes de 2 ms sin clic */
+const SMD=()=>({a:0,b:1,rv:0,lp:0,st:0});
+function smpCut(b,m){if(!b||!m||(m.a<=0&&m.b>=1&&!m.rv))return b;const sr=b.sampleRate,n0=b.length,s0=Math.floor(m.a*n0),n=Math.max(64,Math.floor((m.b-m.a)*n0)),x=new AudioBuffer({numberOfChannels:b.numberOfChannels,length:n,sampleRate:sr}),fd=Math.min(n>>1,Math.floor(.002*sr));
+  for(let c=0;c<b.numberOfChannels;c++){const s=b.getChannelData(c),d=x.getChannelData(c);for(let i=0;i<n;i++)d[i]=s[s0+(m.rv?n-1-i:i)]||0;for(let i=0;i<fd;i++){const k=i/fd;if(m.a>0||m.rv)d[i]*=k;d[n-1-i]*=k}}return x}const SMAX=30;
 const abId=ab=>{const u=new Uint8Array(ab),n=u.length;let a=2166136261,b=5381;const st=n>4e6?4:1;for(let i=0;i<n;i+=st){a=Math.imul(a^u[i],16777619);b=Math.imul(b,33)+u[i]|0}return's'+(a>>>0).toString(36)+(b>>>0).toString(36)+n.toString(36)};
 let persAsk=false;const persist=()=>{if(persAsk)return;persAsk=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}};
 async function libAdd(name,ab,buf,big){const b=buf||await decodeAB(ab);if(!big&&b.duration>SMAX+.05)throw new Error('long');const id=abId(ab),old=LIBX.find(x=>x.id===id);if(!old){name=String(name||'Sample').slice(0,28);await idbDo('readwrite',st=>st.put({name,ab,dur:b.duration,size:ab.byteLength,big:big?1:0,date:Date.now()},'lib:'+id));persist();LIBX.unshift({id,name,dur:b.duration,size:ab.byteLength,big:big?1:0})}SB.set(id,b);return id}
@@ -828,13 +832,35 @@ async function libScan(){const L=[];try{await idb().then(db=>new Promise((res,re
 async function libBuf(id){if(SB.has(id))return SB.get(id);try{const r=await idbDo('readonly',st=>st.get('lib:'+id));if(r&&r.ab){const b=await decodeAB(r.ab);SB.set(id,b);return b}}catch(e){}return null}
 const libName=id=>{const x=LIBX.find(x=>x.id===id);return x?x.name:''};
 /* pone en memoria los audios que pide el proyecto actual */
-let synN=0;async function syncSmp(){const n=++synN,Q=[];C.forEach((c,i)=>Q.push([c.sid||'',b=>{SMP[i]=b;SMPN[i]=b?libName(c.sid):c.sid?'Falta el audio':''}]));LID.forEach(k=>{const id=S.lanes[k].sid||'';Q.push([id,b=>{LB[k]=b;LN[k]=b?libName(id):''}])});
+let synN=0;async function syncSmp(){const n=++synN,Q=[];C.forEach((c,i)=>Q.push([c.sid||'',b=>{SMP[i]=smpCut(b,c.sm);SMPN[i]=b?libName(c.sid):c.sid?'Falta el audio':''}]));LID.forEach(k=>{const id=S.lanes[k].sid||'';Q.push([id,b=>{LB[k]=b;LN[k]=b?libName(id):''}])});
   for(const [id,f] of Q){const b=id?await libBuf(id):null;if(n!==synN)return;f(b)}
   const use=new Set(Q.map(q=>q[0]));for(const k of [...SB.keys()])if(!use.has(k))SB.delete(k);
   if(sT()==='canal')renderCanal();if(S.tab==='song')renderSong();queueWarm()}
-function setSid(i,id){C[i].sid=id;const b=SB.get(id);SMP[i]=b||null;SMPN[i]=id?libName(id):'';save();renderCanal();queueWarm();if(id&&!b)syncSmp()}
+function setSid(i,id,sm){C[i].sm=sm||null;C[i].sid=id;const b=SB.get(id);SMP[i]=smpCut(b,C[i].sm)||null;SMPN[i]=id?libName(id):'';save();renderCanal();queueWarm();if(id&&!b)syncSmp()}
 const kb=n=>n>1e6?(n/1e6).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1e3))+' KB';
-function renderSmp(){const ch=S.ch;$('#smpN').textContent=SMPN[ch]||'Sintetizado';$('#smpX').disabled=!C[ch].sid;renderSlib()}
+function renderSmp(){const ch=S.ch;$('#smpN').textContent=SMPN[ch]||'Sintetizado';$('#smpX').disabled=!C[ch].sid;const raw=SB.get(C[ch].sid),e=$('#smpEd');e.hidden=!raw;if(raw){const m=C[ch].sm||SMD();$('#smA').value=Math.round(m.a*1000);$('#smB').value=Math.round(m.b*1000);$('#smS').value=m.st;$('#smRv').setAttribute('aria-pressed',!!m.rv);$('#smLp').setAttribute('aria-pressed',!!m.lp);smOut();drawSmp()}renderSlib()}
+function smOut(){const raw=SB.get(C[S.ch].sid),m=C[S.ch].sm||SMD();if(!raw)return;const f=x=>(x*raw.duration).toFixed(2).replace('.',',')+' s';$('#smAo').textContent=f(m.a);$('#smBo').textContent=f(m.b);$('#smSo').textContent=(m.st>0?'+':'')+m.st}
+function drawSmp(){const cv=$('#smWv'),raw=SB.get(C[S.ch].sid);if(!raw)return;const R=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,W=Math.round(R.width*d),H=Math.round(R.height*d);if(!W)return;cv.width=W;cv.height=H;const g=cv.getContext('2d'),x=raw.getChannelData(0),m=C[S.ch].sm||SMD(),q=x.length/W,cs=getComputedStyle(document.documentElement),hop=Math.max(1,Math.floor(q/60));
+  for(let i=0;i<W;i++){let mn=0,mx=0;for(let j=Math.floor(i*q);j<(i+1)*q&&j<x.length;j+=hop){if(x[j]<mn)mn=x[j];if(x[j]>mx)mx=x[j]}const on=i/W>=m.a&&i/W<=m.b;g.fillStyle=on?CHC[S.ch]:'#8a8f98';g.globalAlpha=on?1:.35;g.fillRect(i,(1-mx)*H/2,1,Math.max(d,(mx-mn)*H/2))}
+  g.globalAlpha=1;g.fillStyle=cs.getPropertyValue('--lcdfg').trim()||'#fff';[m.a,m.b].forEach(k=>g.fillRect(Math.min(W-2*d,k*W),0,2*d,H))}
+let smT=0;function smSet(o,now){const i=S.ch,c=C[i],raw=SB.get(c.sid);if(!raw)return;const m=Object.assign(SMD(),c.sm,o);if(o.a!=null)m.a=Math.min(o.a,m.b-.005);if(o.b!=null)m.b=Math.max(o.b,m.a+.005);c.sm=m;fixC(c,i);smOut();drawSmp();clearTimeout(smT);const go=()=>{SMP[i]=smpCut(raw,c.sm);if(now)audition()};now?go():smT=setTimeout(go,60);save()}
+$('#smpEd').addEventListener('input',e=>{const t=e.target;if(t.id==='smA')smSet({a:t.value/1000});else if(t.id==='smB')smSet({b:t.value/1000});else if(t.id==='smS')smSet({st:+t.value})});
+$('#smpEd').addEventListener('change',()=>{smSet({},true);renderSmp()});
+$('#smpEd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=C[S.ch].sm||SMD();if(b.id==='smRv')smSet({rv:m.rv?0:1},true);else if(b.id==='smLp')smSet({lp:m.lp?0:1},true);else if(b.id==='smX')smSet(SMD(),true);renderSmp()});
+$('#smpx').addEventListener('toggle',()=>{if($('#smpx').open)drawSmp()});
+/* grabar con el micro: sin filtros del sistema, 30 s como máximo; el silencio del principio queda recortado, sin borrar nada */
+let micR=null;
+const lead0=b=>{const x=b.getChannelData(0);let pk=0;for(let i=0;i<x.length;i+=4)pk=Math.max(pk,Math.abs(x[i]));if(pk<.003)return 0;for(let i=0;i<x.length;i++)if(Math.abs(x[i])>pk*.08)return Math.max(0,i/x.length-.008/b.duration);return 0};
+async function micGo(){if(micR){micR.stop();return}if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){flash('MICRO NO DISPONIBLE AQUÍ');return}ensure();const ch=S.ch,b=$('#smpM'),as=navigator.audioSession,old=as&&as.type;let str=null;
+  try{if(as)as.type='play-and-record';str=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t)),R=micR=new MediaRecorder(str,mt?{mimeType:mt,audioBitsPerSecond:192000}:undefined),parts=[];R.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+    const done=new Promise(q=>R.onstop=q);R.start();let n=0;const iv=setInterval(()=>{n++;b.textContent='■ Parar · '+n+' s';if(n>=SMAX&&micR)micR.stop()},1000);b.textContent='■ Parar · 0 s';b.classList.add('rec');await done;clearInterval(iv);
+    const x=await decodeAB(await new Blob(parts,{type:R.mimeType}).arrayBuffer()),ab=toWav(x,0,16),w=ab.buffer||ab;if(x.duration<.03)throw new Error('corto');const buf=await decodeAB(w),k=LIBX.filter(q=>/^Micro /.test(q.name)).length+1,id=await libAdd('Micro '+k,w,buf,x.duration>SMAX);
+    if(S.ch!==ch)setCh(ch);setSid(ch,id,{...SMD(),a:lead0(buf)});flash('GRABADO EN '+CH[ch][1]);audition()}
+  catch(e){flash(e&&e.name==='NotAllowedError'?'SIN PERMISO PARA EL MICRO':e&&e.name==='NotFoundError'?'NO HAY MICRÓFONO':'NO SE PUDO GRABAR')}
+  finally{if(str)str.getTracks().forEach(t=>t.stop());micR=null;b.textContent=MICT;b.classList.remove('rec');try{if(as)as.type=old||'playback'}catch(e){}}}
+const MICT='● Grabar micro';$('#smpM').addEventListener('click',micGo);
+/* remuestrear: el patrón actual (con mute, solo, efectos y master) se convierte en un sample que hace bucle exacto */
+let rsOn=false;$('#smpR').addEventListener('click',async()=>{if(rsOn||wavOn)return;rsOn=true;const b=$('#smpR'),ch=S.ch,o=b.textContent;b.textContent='Calculando…';flash('MUESTREANDO PATRÓN');try{ensure();if(S.play)stop();const bars=C.some((c,i)=>c.len>16&&!c.mute&&has(i))?2:1,w=await renderWav(bars,true),ab=w.buffer||w,buf=await decodeAB(ab),id=await libAdd('Patrón '+'ABCD'[S.pat]+' · '+S.bpm,ab,buf);if(S.ch!==ch)setCh(ch);setSid(ch,id);C[ch].dc=1;if(ch<SUBI)C[ch].tn=.5;applyCh(ch);renderCanal();save();flash('PATRÓN EN '+CH[ch][1])}catch(e){flash('NO SE PUDO MUESTREAR')}finally{rsOn=false;b.textContent=o}});
 function renderSlib(){const el=$('#slib'),L=LIBX.filter(x=>!x.big);$('#slibN').textContent=LIBX.length?LIBX.length+' · '+kb(LIBX.reduce((a,x)=>a+x.size,0)):'vacía';
   el.innerHTML=L.length?L.map((x,i)=>`<div class="lbi"><button type="button" class="pre lbn" data-u="${i}" aria-pressed="${C[S.ch].sid===x.id}"></button><button type="button" class="lbf" data-x="${i}" aria-label="Borrar de la biblioteca">✕</button></div>`).join(''):'<p class="empty">Aquí aparecerán los audios que cargues.</p>';
   $$('.lbi',el).forEach((r,i)=>{r.querySelector('.lbn').textContent=L[i].name+' · '+L[i].dur.toFixed(1).replace('.',',')+' s'});el._L=L}
@@ -1338,14 +1364,15 @@ const fmtDb=v=>v==null||!isFinite(v)?'–':v.toFixed(1).replace('.',',').replace
 /* el limitador (3 ms) y el recorte 4x (según navegador) retrasan la señal: se mide con un impulso y se descuenta, para que el WAV empiece en el golpe y encaje en bucle */
 async function chainLat(sr){let n=Math.max(32,Math.round(sr*.003));if(Math.round(S.pun*100)>0)try{const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,x=new OC(1,2048,sr),b=x.createBuffer(1,2048,sr),z=x.createBufferSource(),w=x.createWaveShaper();b.getChannelData(0)[256]=.25;z.buffer=b;w.curve=new Float32Array([-1,0,1]);w.oversample='4x';z.connect(w);w.connect(x.destination);z.start(0);
   const d=(await new Promise((res,rej)=>{x.oncomplete=e=>res(e.renderedBuffer);const p=x.startRendering();if(p&&p.then)p.then(res,rej)})).getChannelData(0);let k=256,m=0;for(let i=0;i<2048;i++){const a=Math.abs(d[i]);if(a>m){m=a;k=i}}n+=Math.max(0,k-256)}catch(e){}return n}
-async function renderWav(loops){const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OC)throw new Error('no offline');
-  const sr=LIVE?LIVE.sampleRate:48000,spb=60/S.bpm/4,steps=(S.song.on?S.song.len:loops)*16,lead=.15,tail=1.5,off=new OC(2,Math.ceil((lead+steps*spb+tail)*sr),sr);await loadCr(off);
+async function renderWav(loops,raw){const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OC)throw new Error('no offline');
+  const sr=LIVE?LIVE.sampleRate:48000,spb=60/S.bpm/4,song=S.song.on&&!raw,steps=(song?S.song.len:raw?loops*2:loops)*16,lead=.15,tail=raw?.1:1.5,off=new OC(2,Math.ceil((lead+steps*spb+tail)*sr),sr);await loadCr(off);
   await warmAll(sr);const skip=Math.floor(lead*sr)+await chainLat(sr);const sv={ctx,M,chs,noise,subV,ohV,kikV,lastF,acV,lastAF};
   try{ctx=off;M={};chs=[];subV=null;ohV=null;kikV=null;lastF=0;acV=null;lastAF=0;build();M.vol.disconnect(M.ana);
-    let pp=S.pat;for(let g=0;g<steps;g++){pp=patFor(g,pp);const t=lead+g*spb;if(S.song.on&&g%16===0)lanesAt(Math.floor(g/16)%S.song.len,t,off);
+    let pp=S.pat;for(let g=0;g<steps;g++){if(!raw)pp=patFor(g,pp);const t=lead+g*spb;if(song&&g%16===0)lanesAt(Math.floor(g/16)%S.song.len,t,off);
       if(pp>=0)playStep(g,t+((g%2)?S.swing*spb*.4:0),pp,spb)}}
   finally{({ctx,M,chs,noise,subV,ohV,kikV,lastF,acV,lastAF}=sv)}
   const buf=await new Promise((res,rej)=>{off.oncomplete=e=>res(e.renderedBuffer);const p=off.startRendering();if(p&&p.then)p.then(res,rej)});
+  if(raw){/* segunda vuelta: ya trae dentro las colas de la primera, y así el bucle encaja */const n=Math.round(steps/2*spb*sr),x=new AudioBuffer({numberOfChannels:2,length:n,sampleRate:sr}),f=Math.floor(.0015*sr);for(let c=0;c<2;c++){const d=x.getChannelData(c);d.set(buf.getChannelData(c).subarray(skip+n,skip+2*n));for(let i=0;i<f;i++){d[i]*=i/f;d[n-1-i]*=i/f}}return toWav(x,0,16)}
   const n=buf.length,fade=Math.floor(.05*sr);for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<fade;i++)d[n-1-i]*=i/fade}
   try{wavStat=wavStats(buf,skip)}catch(e){wavStat=null}
   return toWav(buf,skip,S.wbit)}

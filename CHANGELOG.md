@@ -649,6 +649,13 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Comprobado: migración, cargar, deshacer y rehacer, usar el mismo en dos canales, recargar la página, abrir otro proyecto y borrar.
 - Para revertir: git revert del commit v3.9.
 
+## v3.10 (2026-12-30) — Claude
+- **Grabar micro**: hasta 30 s, sin los filtros de voz del sistema. El silencio del principio queda recortado, sin borrarse.
+- **Muestrear patrón**: convierte lo que suena (con efectos y master) en un sample que hace bucle exacto. Medido: un compás a 132 BPM dura 1,8182 s y los bordes están a cero.
+- Editor en cada canal: inicio, final, semitonos, invertir y bucle, con la forma de onda. No modifica el audio original; los ajustes van en el proyecto (clave sm).
+- Comprobado con un micrófono simulado: grabar, muestrear, editar, recargar y exportar WAV. Falta probarlo con el micro de un móvil real.
+- Para revertir: git revert del commit v3.10.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.
