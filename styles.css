@@ -1180,3 +1180,41 @@ details.card[open]>*+*{margin-top:10px}
 .more>summary{gap:7px}.tg8 .step{height:clamp(54px,10.5dvh,96px)}
 .lane .seg>button{padding:0 7px;font-size:10px;letter-spacing:.02em}
 .lane .seg>button[data-la="load"]{flex:0 0 auto}
+
+/* ---------- v3.13 móvil horizontal: módulos y controles a la izquierda, secuenciador a la derecha, sin scroll ---------- */
+@media (orientation:landscape) and (max-height:540px) and (min-width:600px){
+:root{--lnav:58px;--lcol:clamp(270px,36vw,340px)}
+body{padding:0;overflow:hidden}.wrap{max-width:none;margin:0;gap:0}
+.device{display:grid;grid-template-columns:var(--lcol) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:8px;row-gap:5px;height:100dvh;min-height:0;padding:5px max(6px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) calc(var(--lnav) + 6px + env(safe-area-inset-left));border:0;border-radius:0;box-shadow:none}
+.head{grid-column:1;grid-row:1;position:static;padding:0;gap:5px}#subs{grid-column:1;grid-row:2;margin:0}
+.device>.tab{grid-column:2;grid-row:1/-1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0}
+.sdock{grid-column:1;grid-row:3;position:static;margin:0;min-height:0;overflow:hidden;box-shadow:none;border:1px solid var(--ln);border-radius:6px}
+.sdock .sdgrip,#sndTog,.device>.foot{display:none!important}.sdb{max-height:none!important;flex:1;min-height:0}.sdock .sdh{padding:4px}
+.tabs{left:0;top:0;bottom:0;right:auto;transform:none;width:calc(var(--lnav) + env(safe-area-inset-left));max-width:none;flex-direction:column;padding:0 0 env(safe-area-inset-bottom) env(safe-area-inset-left);border-top:0;border-right:1px solid var(--ln)}.tabs button{flex:1;min-height:0;border-left:0!important;border-right:0!important;letter-spacing:0;font-size:10px;padding:0 1px}
+.lcd,:root[data-dock] .lcd{min-height:0!important;height:40px;padding:3px 10px!important}.lcd .big,:root[data-dock] .lcd .big{font-size:22px!important}.lcd .lvol,.lcd .ldots{display:none}.lcd .big .ver{right:78px}.lcd canvas{height:34px!important}
+.trans{grid-template-columns:minmax(0,1fr)!important;display:grid;gap:3px;padding:4px}#aud{display:none}.trans .seg+.seg>button{height:27px;min-height:27px!important}#t-eq .seg>button{letter-spacing:0;font-size:10px}.trans .seg>button,.trans .seg .val{min-height:32px!important;height:32px}
+.prow{gap:4px}.prb,.modeb,.pchips button{min-height:30px;height:30px}.pchips button{min-width:28px;padding:0 4px}
+#t-seq{gap:4px}#t-seq .mtx{padding:4px}#t-seq .trk{min-height:0;max-height:none}#t-seq #grid .step{min-height:0}#t-seq .rh{gap:1px;flex-direction:row;align-items:center;flex-basis:86px;justify-content:space-between}#t-seq .rh .ms>button{height:20px;width:20px}
+#t-seq .more,#t-trk .more{flex:none}.tg8 .step{height:min(30dvh,120px)}.tg8:has(.step:nth-child(17)) .step{height:16dvh}
+#subs button{min-height:26px}
+}
+/* ---------- v3.14 ordenador: secuenciador, mixer y sonido a la vez ---------- */
+@media (min-width:1100px) and (min-height:541px){
+.wrap,:root[data-stage] .wrap{max-width:1560px}.tabs{max-width:900px}
+.device{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto auto auto 1fr;align-items:start;column-gap:12px;row-gap:8px}
+.device>.head{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;align-items:center;gap:12px}.head .prow{flex-wrap:wrap;gap:6px}
+#subs{grid-column:1;grid-row:2;margin:0;width:100%}.device>.tab{grid-column:1/-1;grid-row:3;min-width:0}
+:root:is([data-tab="seq"],[data-tab="trk"],[data-tab="pads"],[data-tab="roll"]) .device>.tab{grid-column:1}
+:root:is([data-tab="seq"],[data-tab="trk"],[data-tab="pads"],[data-tab="roll"]) .device>#t-mix{grid-row:4}
+#t-mix .mix{display:grid;grid-template-columns:6fr 4fr;gap:8px}
+.sdock{grid-column:2;grid-row:2/5;position:sticky;top:110px;bottom:auto;margin:0;max-height:calc(100dvh - 110px - var(--nav,47px) - 12px);overflow:hidden;box-shadow:none;border:1px solid var(--ln);border-radius:8px;align-self:start}
+.sdock .sdgrip,#sndTog{display:none!important}.sdb{max-height:none!important;flex:1;min-height:0}
+:root:not([data-tab="mix"]) #t-mix .help{display:none}
+#t-seq .trk{min-height:30px;max-height:48px}#t-seq .rh{flex-direction:row;align-items:center;justify-content:space-between;flex-basis:104px}
+:root[data-tab="roll"] #subs{display:none}.device>.foot{display:none}
+:is(#t-fx,#t-eq,#t-mst,#t-song,#t-file,#t-look){width:100%;max-width:1000px;justify-self:center}:root:is([data-tab="mix"],[data-tab="fx"],[data-tab="eq"],[data-tab="mst"],[data-tab="song"],[data-tab="file"],[data-tab="look"]) #subs{grid-column:1/-1;max-width:1000px;justify-self:center}
+.librow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#kbdCard{display:none}@media (hover:hover) and (pointer:fine){#kbdCard{display:flex}}
+.kbd{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:12px}.kbd dt{font-family:var(--lcdf);color:var(--ontx,var(--on))}.kbd dd{margin:0}
+@media ((orientation:landscape) and (max-height:540px) and (min-width:600px)) or ((min-width:1100px) and (min-height:541px)){:root:is([data-tab="seq"],[data-tab="trk"],[data-tab="roll"]) #chipsCan{display:none}}

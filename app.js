@@ -496,13 +496,13 @@ function loop(){const now=ctx?ctx.currentTime:0;
   let lit=false;for(let i=0;i<NCH;i++){fl[i]*=.8;if(fl[i]<.01)fl[i]=0;if(fl[i])lit=true}
   if(lit||chipsLit){const vis=sT()==='canal',pv=S.tab==='pads';for(let i=0;i<NCH;i++){const o=fl[i].toFixed(2);if(rnLed[i])rnLed[i].style.opacity=o;if(vis&&chipLed[i])chipLed[i].style.opacity=o;if(pv&&padEl[i])padEl[i].style.opacity=o}}chipsLit=lit;
   const tN=performance.now(),hv=tN-lastHv>=32;if(hv){lastHv=tN;if(S.lights||tN-lastLcd>=66){lastLcd=tN;drawLcd()}}
-  if(hv&&sT()==='mix'&&ctx&&tN-lastMt>=50){lastMt=tN;for(let i=0;i<=NCH;i++){const pk=peak(i<NCH?chs[i].ana:M.ana);lv[i]=Math.max(pk,lv[i]*.78);const h=Math.min(100,Math.pow(lv[i],.6)*100)/100;if(mtEl[i]&&Math.abs(h-(mtEl[i]._h||0))>.004){mtEl[i]._h=h;mtEl[i].style.transform=i===NCH?'scaleX('+(1-h).toFixed(3)+')':'scaleY('+h.toFixed(3)+')'}}
+  if(hv&&mixOn()&&ctx&&tN-lastMt>=50){lastMt=tN;for(let i=0;i<=NCH;i++){const pk=peak(i<NCH?chs[i].ana:M.ana);lv[i]=Math.max(pk,lv[i]*.78);const h=Math.min(100,Math.pow(lv[i],.6)*100)/100;if(mtEl[i]&&Math.abs(h-(mtEl[i]._h||0))>.004){mtEl[i]._h=h;mtEl[i].style.transform=i===NCH?'scaleX('+(1-h).toFixed(3)+')':'scaleY('+h.toFixed(3)+')'}}
     if(M.ana){M.ana.getFloatTimeDomainData(mpf);let m=0,sq=0;for(let j=0;j<mpf.length;j++){const a=Math.abs(mpf[j]);if(a>m)m=a;sq+=a*a}paintVu(m,Math.sqrt(sq/mpf.length));if(M.limA){M.limA.getFloatTimeDomainData(mpf);let lm=0;for(let j=0;j<1024;j++){const a=Math.abs(mpf[j]);if(a>lm)lm=a}limInLv=Math.max(lm,limInLv*.8);paintLimIn()}
     let pm=0;if(M.pre){M.pre.getFloatTimeDomainData(mpf);for(let j=0;j<mpf.length;j++){const a=Math.abs(mpf[j]);if(a>pm)pm=a}}
     if(m>.001&&performance.now()>mSkip){const cl=Math.max(pm>1?2:pm>.92?1:0,limGR>6?2:limGR>3?1:0);if(m>mPk||cl>mClip){mPk=Math.max(m,mPk);mClip=Math.max(mClip,cl);paintMpk()}}}}
   if(hv&&sT()==='eq'&&ctx&&tN-lastEq>=50){lastEq=tN;drawEq()}
   if(hv&&sT()==='fx'&&ctx&&tN-lastFxL>=50){lastFxL=tN;drawFxLive()}
-  if(S.play||sT()==='mix'||(sT()==='eq'&&ctx)||(sT()==='fx'&&ctx)||(S.lcdv!=='info'&&ctx)||pulse||chipsLit)requestAnimationFrame(loop);else looping=false}
+  if(S.play||(mixOn()&&ctx)||(sT()==='eq'&&ctx)||(sT()==='fx'&&ctx)||(S.lcdv!=='info'&&ctx)||pulse||chipsLit)requestAnimationFrame(loop);else looping=false}
 function kick(){if(!looping){looping=true;requestAnimationFrame(loop)}}
 
 /* ---------- views ---------- */
@@ -684,17 +684,20 @@ $('#paste').addEventListener('click',()=>{if(!CB)return;snap();if(CB.t==='pat')P
 const TG={groove:['seq','trk','pads'],synth:['roll'],mixer:['mix'],fx:['fx','eq'],master:['mst'],menu:['song','file','look']},TL={seq:'Todo',trk:'Pista',pads:'Pads',fx:'Efectos',eq:'Ecualizador',song:'Canción',file:'Proyecto',look:'Aspecto'},lastT={groove:'seq',fx:'fx',menu:'song'},TABS=['seq','trk','pads','roll','mix','fx','eq','mst','song','file','look'];
 /* v3.0: Mixer, FX, EQ y Master son módulos a pantalla completa; el panel fijo Sonido (Macro y Canal) acompaña a Groove y Synth.
    sT() dice qué vista de sonido está a la vista: decide qué medidores y gráficas se refrescan */
+/* v3.13-3.14: en horizontal y en ordenador el panel Sonido queda siempre abierto a un lado; en ordenador, además, el Mixer va debajo del secuenciador */
+const LAND=matchMedia('(orientation:landscape) and (max-height:540px) and (min-width:600px)'),WIDE=matchMedia('(min-width:1100px) and (min-height:541px)'),dkO=()=>S.dockOpen||LAND.matches||WIDE.matches,mixOn=()=>S.tab==='mix'||S.tab==='mst'||(WIDE.matches&&DTAB.includes(S.tab));
+[LAND,WIDE].forEach(q=>q.addEventListener&&q.addEventListener('change',()=>showTab(S.tab)));
 const SND=['macro','canal'],DTAB=['seq','trk','pads','roll'];
-const sT=()=>S.tab==='mix'||S.tab==='mst'?'mix':S.tab==='fx'||S.tab==='eq'?S.tab:DTAB.includes(S.tab)&&S.dockOpen?S.snd:null;
-function syncDock(){bumpLA();const vis=DTAB.includes(S.tab),dk=$('#soundDock');dk.hidden=!vis;anaOn(sT()==='mix'||sT()==='eq');if(!vis)return;
-  const open=!!S.dockOpen;dk.classList.toggle('open',open);document.documentElement.dataset.dock=open?'open':'closed';$('#sndTog').setAttribute('aria-expanded',open);$('#sndBody').hidden=!open;$('#sndBody').style.maxHeight=S.dockH?Math.min(S.dockH,Math.round(innerHeight*.66))+'px':'';
+const sT=()=>S.tab==='mix'||S.tab==='mst'?'mix':S.tab==='fx'||S.tab==='eq'?S.tab:DTAB.includes(S.tab)&&dkO()?S.snd:null;
+function syncDock(){bumpLA();const vis=DTAB.includes(S.tab),dk=$('#soundDock');dk.hidden=!vis;anaOn(mixOn()||sT()==='eq');if(!vis)return;
+  const open=dkO();dk.classList.toggle('open',open);document.documentElement.dataset.dock=open?'open':'closed';$('#sndTog').setAttribute('aria-expanded',open);$('#sndBody').hidden=!open;$('#sndBody').style.maxHeight=S.dockH?Math.min(S.dockH,Math.round(innerHeight*.66))+'px':'';
   SND.forEach(n=>{$('#t-'+n).hidden=!(open&&n===S.snd)});$$('#sndTabs button').forEach(b=>b.setAttribute('aria-pressed',open&&b.dataset.t===S.snd));
   $('#sndCh').textContent=CH[S.ch][1];
   if(open){if(S.snd==='macro')updMacro();else{renderCanal();renderKits()}}}
 function showTab(t){const snd=SND.includes(t);if(snd){S.snd=t;S.dockOpen=true;t=DTAB.includes(S.tab)?S.tab:'seq';saveSoon()}S.tab=t;document.documentElement.dataset.tab=t;$('#modeB').hidden=t!=='seq'&&t!=='trk';if(t!=='seq'&&t!=='trk')setSheet(false);else seqTools(t);if(!snd)window.scrollTo(0,0);const g=Object.keys(TG).find(k=>TG[k].includes(t));if(lastT[g])lastT[g]=t;
   $$('#tabs button').forEach(b=>{const active=b.dataset.g===g;b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1;b.setAttribute('aria-controls','t-'+(active?t:TG[b.dataset.g][0]));if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   const sb=$('#subs');sb.hidden=TG[g].length<2;sb.setAttribute('role','tablist');sb.setAttribute('aria-label','Vistas del módulo');sb.innerHTML=TG[g].map(n=>`<button type="button" role="tab" id="subtab-${n}" data-t="${n}" aria-controls="t-${n}" aria-selected="${n===t}" tabindex="${n===t?0:-1}">${TL[n]}</button>`).join('');
-  TABS.forEach(n=>{const p=$('#t-'+n);p.hidden=n!==t;p.setAttribute('role','tabpanel');if(n===t)p.setAttribute('aria-labelledby',TG[g].length>1?'subtab-'+t:'tab-'+g)});syncDock();if(t==='mix'||t==='mst'){updMixUI();kick()}else if(t==='fx'){FXDEF.forEach(d=>{fxCv[d.id]=null;drawFxG(d.id)});kick()}else if(t==='eq'){eqDirty=true;renderEq();kick()}if(t==='pads')renderPads();if(t==='roll')renderRoll();if(t==='trk')tgKey='';if(t==='song')renderSong();if(t==='file')renderSlots();upd()}
+  TABS.forEach(n=>{const p=$('#t-'+n);p.hidden=n!==t&&!(n==='mix'&&mixOn()&&t!=='mst');p.setAttribute('role','tabpanel');if(n===t)p.setAttribute('aria-labelledby',TG[g].length>1?'subtab-'+t:'tab-'+g)});syncDock();if(mixOn()){updMixUI();kick()}if(t==='mix'||t==='mst'){}else if(t==='fx'){FXDEF.forEach(d=>{fxCv[d.id]=null;drawFxG(d.id)});kick()}else if(t==='eq'){eqDirty=true;renderEq();kick()}if(t==='pads')renderPads();if(t==='roll')renderRoll();if(t==='trk')tgKey='';if(t==='song')renderSong();if(t==='file')renderSlots();upd()}
 $('#sndTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.snd=b.dataset.t;S.dockOpen=true;syncDock();saveSoon()});
 $('#sndTog').addEventListener('click',()=>{S.dockOpen=!S.dockOpen;syncDock();saveSoon()});
 /* asa: arrastra para cambiar la altura del panel Sonido (doble toque = altura normal) */
@@ -1149,6 +1152,23 @@ $('#undo').addEventListener('click',()=>hGo(UNDO,REDO,'DESHECHO'));
 $('#redo').addEventListener('click',()=>hGo(REDO,UNDO,'REHECHO'));
 document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||e.key.toLowerCase()!=='z')return;const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&t.type!=='range')return;
   e.preventDefault();e.shiftKey?hGo(REDO,UNDO,'REHECHO'):hGo(UNDO,REDO,'DESHECHO')});
+
+/* v3.14 atajos de teclado (ordenador). No actúan mientras se escribe ni sobre un control al que se ha llegado con Tab */
+const KSTEP='qwertyuiasdfghjk';
+document.addEventListener('keydown',e=>{const t=e.target,k=e.key.length===1?e.key.toLowerCase():e.key,cmd=e.ctrlKey||e.metaKey;if(e.altKey||(t&&(/^(TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable||(t.tagName==='INPUT'&&t.type!=='range'))))return;
+  if(cmd){if(e.shiftKey||String(getSelection()))return;if(k==='c'){e.preventDefault();$('#cpT').click()}else if(k==='v'&&CB){e.preventDefault();$('#paste').click()}return}
+  if(t&&t!==document.body&&t.matches(':focus-visible')&&(k===' '||k.startsWith('Arrow')))return;
+  const i='1234567890'.indexOf(k);
+  if(k===' '){e.preventDefault();if(!e.repeat)$('#play').click()}
+  else if(k==='Enter'&&t===document.body){if(S.play||paused)$('#stopb').click()}
+  else if(e.shiftKey&&(k==='m'||k==='s')){toggleMS(S.ch,k);flash((k==='m'?'MUTE ':'SOLO ')+CH[S.ch][1])}
+  else if(i>=0&&k.length===1){if(!e.repeat)selectCh(i)}
+  else if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();selectCh((S.ch+(k==='ArrowUp'?NCH-1:1))%NCH)}
+  else if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();goPat(k==='ArrowRight'?1:-1)}
+  else if(k==='Delete'||k==='Backspace'){e.preventDefault();$('#clear').click()}
+  else if(k==='+'||k==='-')stepK('bpm',k==='+'?1:-1);
+  else if(k.length===1&&KSTEP.includes(k)&&!e.repeat&&['seq','trk'].includes(S.tab))hit(S.ch,KSTEP.indexOf(k)+pgOff)});
+function goPat(d){S.pat=(S.pat+d+4)%4;upd();save()}
 
 function iosFix(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   try{const n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>{for(let i=0;i<s.length;i++)b[o+i]=s.charCodeAt(i)};

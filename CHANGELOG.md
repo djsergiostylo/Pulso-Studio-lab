@@ -674,6 +674,14 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Corregido: la versión ya no pisa el tempo en la pantalla y la escala de decibelios no invade el canal de al lado.
 - Para revertir: git revert del commit v3.12.
 
+## v3.14 (2026-12-30) — Claude
+- **Móvil en horizontal**: módulos en una tira a la izquierda, pantalla, transporte y sonido en una columna, y el secuenciador entero a la derecha. Groove cabe sin scroll en 844 × 390 y en 667 × 375.
+- **Ordenador** (desde 1100 px de ancho): secuenciador, mixer con medidores y panel de sonido a la vez, en Groove y en Synth.
+- **Atajos de teclado**: espacio, intro, números, flechas, Q-I y A-K para los pasos, Mayús+M/S, Ctrl+C/V/Z, Supr y +/−. La lista está en Menú, Aspecto.
+- Las dos distribuciones comparten código, por eso salen en una sola versión.
+- Comprobado en 667 × 375, 844 × 390, 1280 × 720 y 1440 × 900, en todos los módulos: sin textos cortados ni errores.
+- Para revertir: git revert del commit v3.14.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.
