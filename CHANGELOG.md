@@ -605,6 +605,14 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - OJO: los proyectos anteriores se abren igual, pero suenan distintos y mucho más fuertes (migPun: reciben Pegada 60 % menos lo que ya subían con la Entrada del limitador). Los samples propios del bombo no cambian.
 - Para revertir: git revert del commit v3.4.
 
+## v3.5 (2026-12-30) — Claude
+- Todas las baterías se calculan ahora muestra a muestra, como el bombo: más cuerpo, más aire y sin alias.
+- Cada golpe tiene entre 2 y 4 variantes que se van turnando, así que los golpes seguidos ya no son una copia.
+- Modelos nuevos: Snare Duro y House; Clap Sala y Seco (los claps ahora son estéreo); Hat Fino y Shaker; Open Ride y Crash; Tom Grave, Conga y Clave. Los que había conservan su sitio en la lista, con sonido rehecho.
+- La EQ de fábrica de Snare, Clap y Hat se abre para no apagar las voces nuevas. En los proyectos guardados solo cambia si seguía la de fábrica sin tocar (eqMig).
+- Medido: el patrón inicial queda en -9,4 LUFS y pico de -1,0 dBFS. En 16 hats seguidos, el parecido entre golpes es de 0,12 a 0,41 (1 sería una copia). No está escuchado.
+- Para revertir: git revert del commit v3.5.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.
