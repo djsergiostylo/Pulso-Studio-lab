@@ -3,7 +3,7 @@
 Documento vivo: qué se va a hacer, en qué orden, cómo se sabe que está bien y en qué punto vamos.
 Lo ya publicado se detalla en [CHANGELOG.md](CHANGELOG.md).
 
-**Ahora:** v4.5 en la rama de trabajo, sin publicar. **Siguiente:** v4.6, Mixer y canal unidos.
+**Ahora:** v4.6 en la rama de trabajo, sin publicar. **Siguiente:** v4.7, FX y Master ordenados.
 
 ## Objetivo
 
@@ -90,7 +90,7 @@ Se reparte mejor el espacio y cada control va en un solo sitio. Vale para los do
 |---|---|---|---|
 | 👂 | 4.4 | **Cabecera compacta y Herramientas.** Pantallita y transporte más bajos, botones grandes, y Azar, Borrar, copiar, largo, swing, humanizar y vista en un panel | La rejilla gana altura, nada peligroso queda junto a Play y no se pierde ninguna función |
 | 👂 | 4.5 | **Groove a pantalla completa.** Pads, Pista y Directo sin huecos, y botones M/S más grandes | M y S cómodos con el dedo a 360 px, y Directo entero sin desplazar |
-| ⬜ | 4.6 | **Mixer y canal unidos.** Tocar un canal en el Mixer abre su sonido, su EQ y sus envíos | Se llega al sonido y al EQ de un canal con un toque |
+| 👂 | 4.6 | **Mixer y canal unidos.** Tocar un canal en el Mixer abre su sonido, su EQ y sus envíos | Se llega al sonido y al EQ de un canal con un toque |
 | ⬜ | 4.7 | **FX y Master ordenados.** FX sin controles del Master; Master en medidores, tono, dinámica y limitador | Cada ajuste del Master está en un solo sitio |
 | ⬜ | 4.8 | **Canción, Proyecto y Ajustes.** El arreglo primero y todas las exportaciones juntas en Proyecto | El arreglo se ve al entrar, y Exportar se encuentra sin desplazar Master |
 | ⬜ | 4.9 | **Tumbado y ordenador.** Mixer entero en horizontal y barra que no tapa en ordenador | Sin columnas vacías ni contenido tapado en 844 × 390 y 1440 × 900 |
@@ -147,6 +147,7 @@ Una línea por versión publicada, la más reciente arriba.
 
 | Fecha | Versión | Resultado y medidas | Opinión del usuario |
 |---|---|---|---|
+| 2026-12-30 | 4.6 | Un toque en el nombre abre sonido y envíos; otro en EQ, su curva. El canal y el panel se ven a la vez a 390×844, 360×740 y 360×640 | |
 | 2026-12-30 | 4.5 | Pads de 68×86 a 115×108 px a 390 px. Directo entero sin desplazar a 390×844 y 360×740. M y S de 26×32 px a 390 y 26×24 a 360 | |
 | 2026-12-30 | 4.4 | En Groove la cabecera baja de 236 a unos 200 px a 390 px de ancho. Panel probado en cuatro tamaños y en los dos diseños | |
 | 2026-12-30 | 4.3 | Clásico comparado con la v4.0 en 12 vistas y 4 tamaños. Seis cambios de diseño con la música sonando, sin silencios | |

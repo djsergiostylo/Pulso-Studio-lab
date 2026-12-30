@@ -1190,7 +1190,7 @@ body{padding:0;overflow:hidden}.wrap{max-width:none;margin:0;gap:0}
 .sdock .sdgrip,#sndTog,.device>.foot{display:none!important}.sdb{max-height:none!important;flex:1;min-height:0}.sdock .sdh{padding:4px}
 .tabs{left:0;top:0;bottom:0;right:auto;transform:none;width:calc(var(--lnav) + env(safe-area-inset-left));max-width:none;flex-direction:column;padding:0 0 env(safe-area-inset-bottom) env(safe-area-inset-left);border-top:0;border-right:1px solid var(--ln)}.tabs button{flex:1;min-height:0;border-left:0!important;border-right:0!important;letter-spacing:0;font-size:10px;padding:0 1px}
 .lcd,:root[data-dock] .lcd{min-height:0!important;height:40px;padding:3px 10px!important}.lcd .big,:root[data-dock] .lcd .big{font-size:22px!important}.lcd .lvol,.lcd .ldots{display:none}.lcd .big .ver{right:78px}.lcd canvas{height:34px!important}
-.trans{grid-template-columns:minmax(0,1fr)!important;display:grid;gap:3px;padding:4px}.trans .seg+.seg>button{height:27px;min-height:27px!important}#t-eq .seg>button{letter-spacing:0;font-size:10px}.trans .seg>button,.trans .seg .val{min-height:32px!important;height:32px}
+.trans{grid-template-columns:minmax(0,1fr)!important;display:grid;gap:3px;padding:4px}.trans .seg+.seg>button{height:27px;min-height:27px!important}#eqBox .seg>button{letter-spacing:0;font-size:10px}.trans .seg>button,.trans .seg .val{min-height:32px!important;height:32px}
 .prow{gap:4px}.prb,.modeb,.pchips button{min-height:30px;height:30px}.pchips button{min-width:28px;padding:0 4px}
 #t-seq{gap:4px}#t-seq .mtx{padding:4px}#t-seq .trk{min-height:0;max-height:none}#t-seq #grid .step{min-height:0}#t-seq .rh{gap:1px;flex-direction:row;align-items:center;flex-basis:86px;justify-content:space-between}#t-seq .rh .ms>button{height:20px;width:20px}
 #t-seq .more,#t-trk .more{flex:none}.tg8 .step{height:min(30dvh,120px)}.tg8:has(.step:nth-child(17)) .step{height:16dvh}
@@ -1215,7 +1215,7 @@ body{padding:0;overflow:hidden}.wrap{max-width:none;margin:0;gap:0}
 }
 #kbdCard{display:none}@media (hover:hover) and (pointer:fine){#kbdCard{display:flex}}
 .kbd{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:12px}.kbd dt{font-family:var(--lcdf);color:var(--ontx,var(--on))}.kbd dd{margin:0}
-@media ((orientation:landscape) and (max-height:540px) and (min-width:600px)) or ((min-width:1100px) and (min-height:541px)){:root:is([data-tab="seq"],[data-tab="trk"],[data-tab="roll"]) #chipsCan{display:none}}
+@media ((orientation:landscape) and (max-height:540px) and (min-width:600px)) or ((min-width:1100px) and (min-height:541px)){:root:is([data-tab="seq"],[data-tab="trk"],[data-tab="roll"],[data-tab="mix"]) #chipsCan{display:none}}
 /* ---------- v3.15: 16 patrones ---------- */
 .pchips>button{width:27px;position:relative}.pchips>button.us::after,.pts .seg.us>button:first-child::after{content:"";position:absolute;right:4px;top:4px;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.8}
 .pchips>button.qd{background:color-mix(in srgb,var(--on) 45%,var(--key));color:var(--fg);box-shadow:inset 0 0 0 2px var(--on)}.pchips>[data-bk]{font-size:17px}
@@ -1412,3 +1412,16 @@ body{padding:0;overflow:hidden}.wrap{max-width:none;margin:0;gap:0}
 @media (max-width:700px) and (orientation:portrait) and (max-height:680px){.pfg .pf{height:38px}.dirm button{min-height:36px}}
 @media (orientation:landscape) and (max-height:540px) and (min-width:600px){#t-roll .roll{grid-auto-rows:minmax(16px,1fr)}#t-roll .roll .rc{min-height:16px}#t-roll .octr>button{min-height:32px}#t-roll .snd4 button{min-height:30px}}
 @media (min-width:1100px) and (min-height:541px){#pads.pads{grid-auto-rows:minmax(130px,1fr)}}
+/* ---------- v4.6 Mixer y canal unidos: el panel Sonido (Macro, Canal, EQ) también en el Mixer ---------- */
+#eqBox{display:flex;flex-direction:column;gap:10px}.sdb>#chipsCan{margin-bottom:8px}#chipsCan[hidden]{display:none}
+#t-eqd #eqT,#t-eqd .help,#t-eqd #eqCost:not(.eqcost),#t-eqd #eqStyle[aria-pressed="false"]{display:none}#t-eqd #eqBox{gap:8px}#t-eqd #eqc{height:150px}
+#mix .mc .nm2{min-height:32px;font-size:11px;border-radius:5px;touch-action:manipulation;cursor:pointer}
+#mix .mc.sel{border-color:var(--c)}#mix .mc .nm2[aria-pressed="true"]{background:var(--c);color:#0b0f17}
+#t-mix .mix{flex:1 1 auto;display:flex;flex-direction:column;gap:8px}#t-mix .mg{flex:1 1 auto;display:flex;flex-direction:column}#t-mix .mgr{flex:1 1 auto}#t-mix .mc .fw{flex:1 1 auto}#t-mix .mc .fad{height:auto;min-height:88px}#t-mix .mc{padding:5px 3px}
+@media (max-width:700px) and (orientation:portrait){:root[data-tab="mix"] .brand.foot{display:none}:root[data-tab="mix"] .sdb{max-height:40dvh}}
+@media (max-width:700px) and (orientation:portrait) and (max-height:790px){#t-mix{gap:5px}#t-mix .mix{gap:5px}#t-mix .mgt{display:none}#t-mix .mg{padding:5px}#t-mix .mc{gap:4px;padding:3px}}
+@media (orientation:landscape) and (max-height:540px) and (min-width:600px){#t-mix .mix{flex-direction:row;gap:5px;min-height:0}#t-mix .mg{padding:5px 3px;min-width:0;flex:4 1 0}#t-mix .mg:first-child{flex-grow:6}#t-mix .mgr{gap:2px}#t-mix .mc{padding:3px 1px;gap:4px}#t-mix .mc .dbs,#t-mix .help{display:none}#t-mix .mc .fw{justify-content:center;margin:0}#mix .mc .nm2{letter-spacing:-.02em}#t-mix .mc .fv{letter-spacing:-.06em}#t-mix .mc .seg>button{padding:0;min-width:0}}
+@media (min-width:1100px) and (min-height:541px){:root[data-tab="mix"] .device>#t-mix{grid-column:1;grid-row:3/5;align-self:stretch}#t-mix .mix{display:grid}:root[data-tab="mix"] #t-mix .mc .fad{min-height:300px}#t-eqd #eqc{height:200px}}
+@media (max-width:700px) and (orientation:portrait){#t-mix .mc .fw{gap:1px;margin-left:0}}
+#chipsCan .seg{display:none}#eqP>button{padding:0 2px;letter-spacing:-.02em;font-size:10px}
+@media (orientation:landscape) and (max-height:540px) and (min-width:600px) and (max-width:760px){#mix .mc .nm2{font-size:10px;letter-spacing:-.06em}#t-mix .mg{padding:5px 1px}#t-mix .mgr{gap:1px}#t-mix .mc{padding:3px 0}}

@@ -1,4 +1,4 @@
-<!doctype html><html data-ui="obs" data-skin="obs" data-bg="obs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11151f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=4.5">
+<!doctype html><html data-ui="obs" data-skin="obs" data-bg="obs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11151f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=4.6">
 <title>Pulso Studio · Tu groovebox en el móvil</title>
 <meta name="description" content="Secuenciador de 16 pasos y pads para crear ritmos desde el móvil. Por Pulso Lab.">
 <meta property="og:type" content="website">
@@ -26,7 +26,7 @@
     <div class="head">
       <div class="lcd" id="lcd" data-v="info" role="button" tabindex="0" aria-label="Cambiar pantalla: info, onda o espectro">
         <div class="l1" id="l1">■ KICK · PAT A</div>
-        <div class="big"><span id="lb">132</span><small>BPM</small></div><span class="ver" aria-label="Versión v4.5">v4.5</span>
+        <div class="big"><span id="lb">132</span><small>BPM</small></div><span class="ver" aria-label="Versión v4.6">v4.6</span>
         <div class="l2" id="l2">LISTO</div><div class="lsteps" id="lsteps" aria-hidden="true"></div><canvas id="scope" aria-hidden="true"></canvas><span class="md" id="md"></span><span class="ldots" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="lvol" id="lvol"><button type="button" id="lmute" aria-label="Silenciar" aria-pressed="false"><i data-ic="spk"></i></button><input id="lvr" type="range" min="0" max="100" step="1" value="100" aria-label="Volumen de escucha"><output id="lvo" for="lvr">100%</output></div>
       </div>
@@ -195,7 +195,7 @@
 
 <section id="t-mix" class="tab" hidden>
       <div class="mix" id="mix"></div>
-      <p class="note">Arrastra el fader y el pan; al lado tienes la escala en dB. Doble toque los reinicia. Toca el nombre para abrir el canal. El master y el limitador están en el módulo Master.</p>
+      <p class="note">Arrastra el fader y el pan; al lado tienes la escala en dB. Doble toque los reinicia. Toca el nombre de un canal para abrir debajo su sonido, sus envíos (Reverb y Delay) y su EQ. El master y el limitador están en el módulo Master.</p>
     </section>
 
     <section id="t-fx" class="tab" hidden>
@@ -206,6 +206,7 @@
     </section>
 
     <section id="t-eq" class="tab" hidden>
+    <div id="eqBox">
       <div class="eqt" id="eqT" role="group" aria-label="Canal a ecualizar"></div>
       <button id="eqStyle" class="fn" type="button" aria-pressed="false">EQ BYPASS · NO</button>
       <p class="note" id="eqCost" aria-live="polite"></p>
@@ -227,6 +228,7 @@
         </div>
       </div>
       <p class="note">Hasta 8 bandas por canal, como Pro-Q: doble toque en la curva crea una banda; arrastra el punto para frecuencia y ganancia (10 Hz–24 kHz). Tipos: campana, shelf, notch y cortes de graves/agudos hasta 96 dB/oct ("Sin graves" quita todo lo de abajo). La sombra es el espectro en vivo.</p>
+    </div>
     </section>
 
     <section id="t-mst" class="tab" hidden>
@@ -271,9 +273,11 @@
       <div class="sdgrip" id="sdGrip" role="separator" aria-orientation="horizontal" aria-label="Arrastra para cambiar la altura del panel Sonido" tabindex="0"><i></i></div>
       <div class="sdh">
         <button type="button" id="sndTog" aria-expanded="false" aria-controls="sndBody"><span class="chev">▴</span> Sonido · <b id="sndCh">KICK</b></button>
-        <div class="seg" id="sndTabs" role="group" aria-label="Qué editar"><button data-t="macro" aria-pressed="false">Macro</button><button data-t="canal" aria-pressed="true">Canal</button></div>
+        <div class="seg" id="sndTabs" role="group" aria-label="Qué editar"><button data-t="macro" aria-pressed="false">Macro</button><button data-t="canal" aria-pressed="true">Canal</button><button data-t="eqd" aria-pressed="false">EQ</button></div>
       </div>
       <div class="sdb" id="sndBody" hidden>
+      <div class="chips" id="chipsCan"></div>
+      <section id="t-eqd" class="tab" aria-label="Ecualizador del canal" hidden></section>
       <section id="t-macro" class="tab" hidden>
       <div class="card sbcard" id="sbCard">
         <div class="hd2"><h3>Subidón</h3><output id="sbO">0%</output></div>
@@ -288,7 +292,6 @@
       <div class="dock" id="dock"><div class="dkm" id="dkM"></div></div>
     </section>
       <section id="t-canal" class="tab" hidden>
-      <div class="chips" id="chipsCan"></div>
       <div class="card">
         <div class="hd2"><h3 id="canT">Canal · KICK</h3><button class="tg" id="scTog" aria-pressed="false">Sidechain</button></div>
         <div class="knobs" id="canKn"></div>
@@ -373,6 +376,6 @@
   
 </main>
 
-<script src="./app.js?v=4.5"></script>
+<script src="./app.js?v=4.6"></script>
 
 </body></html>

@@ -762,6 +762,14 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - **Pista** y el piano roll de **Synth** crecen hasta llenar el hueco que quedaba vacío.
 - Para revertir: git revert del commit v4.5.
 
+## v4.6 (2026-12-30) — Claude
+- **Toca el nombre de un canal en el Mixer** y se abre debajo su sonido, sus envíos a Reverb y Delay y su EQ, sin salir del Mixer. El canal elegido se marca con su color.
+- Nueva pestaña **EQ** en el panel Sonido: el ecualizador del canal a mano también en Groove y Synth. El del master y el bypass general siguen en FX → Ecualizador.
+- **Mixer** más grande: los faders llenan la pantalla. Tumbado se ven los diez canales en una fila, y en ordenador el panel va al lado.
+- Arreglado: dar a Play encendía Deshacer sin que hubieras cambiado nada.
+- Arreglado: en ordenador, los medidores de Groove no se movían hasta cambiar de módulo.
+- Para revertir: git revert del commit v4.6.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.

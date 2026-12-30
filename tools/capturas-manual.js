@@ -86,6 +86,8 @@ const PORT = 9333, sleep = ms => new Promise(r => setTimeout(r, ms));
   const top = sel => `(async()=>{window.scrollTo(0,document.querySelector('${sel}').getBoundingClientRect().top+scrollY-150);await wait(300)})()`;
   await ev(`go('mixer')`); await ev(`(async()=>{document.querySelector('#play').click();await wait(2600)})()`);
   await shot('12-mix.jpg');
+  await ev(`(async()=>{document.querySelector('#mc7 .nm2').click();document.querySelector('#sndTabs [data-t=eqd]').click();await wait(200);document.querySelector('#eqP [data-p=nosub]').click();await wait(900)})()`); await shot('12a-mix-canal.jpg');
+  await ev(`(async()=>{document.querySelector('#undo').click();document.querySelector('#sndTabs [data-t=canal]').click();document.querySelector('#sndTog').click();window.scrollTo(0,0);await wait(300)})()`);
   await ev(`go('master')`); await sleep(1200); await shot('12b-mix-master.jpg');
   await ev(top('#mixLim')); await shot('12c-master-limitador.jpg');
   await ev(`document.querySelector('#stopb').click()`);

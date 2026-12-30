@@ -56,7 +56,7 @@ La pantalla se divide en cuatro zonas:
 - **Pantallita (LCD):** muestra el canal y el patrón elegidos, el estado y el volumen de escucha. Desliza el dedo por ella para cambiar de patrón. Toca para cambiar entre información, osciloscopio y espectro.
 - **Transporte y patrones:** Stop, Play, deshacer, rehacer, tempo, los patrones (A a P), el modo y el botón **Herramientas**.
 - **Vistas de Groove:** debajo de los patrones hay cuatro vistas: **Todo** (la rejilla completa), **Pista** (un canal en grande), **Pads** (tocar) y **Directo** (efectos mientras mantienes el dedo). El **piano roll** está en el módulo **Synth**.
-- **Panel Sonido y barra de módulos:** el panel Sonido (Macro y Canal) y, abajo, los botones de módulo con su LED: **Groove** (secuenciador y pads), **Synth** (piano roll), **Mixer** (canales), **FX** (efectos y ecualizador), **Master** (medidores, master, limitador y exportar audio) y **Menú** (Canción, Proyecto y Aspecto).
+- **Panel Sonido y barra de módulos:** el panel Sonido (Macro, Canal y EQ) y, abajo, los botones de módulo con su LED: **Groove** (secuenciador y pads), **Synth** (piano roll), **Mixer** (canales), **FX** (efectos y ecualizador), **Master** (medidores, master, limitador y exportar audio) y **Menú** (Canción, Proyecto y Aspecto).
 
 > **Consejo:** para usarla como una app, añade la web a la pantalla de inicio desde el menú del navegador. Se abre sin barras y a pantalla casi completa. Después de abrirla una vez con internet, **funciona también sin conexión**: en Menú → Proyecto pone "Lista para usarse sin conexión".
 
@@ -243,7 +243,7 @@ Los proyectos guardados con versiones anteriores se abren sin problema: la app l
 
 ## 9. El panel Sonido y los módulos de mezcla
 
-Bajo la rejilla, los pads y el piano roll siempre está el panel **Sonido**. Tócalo (la flecha) para abrirlo o cerrarlo. Arrastra la **asa** de arriba para cambiar su altura; doble toque la deja en la altura normal. Tiene dos pestañas: **Macro y Canal**. La mezcla, los efectos, el ecualizador y el master tienen su propio módulo a pantalla completa en la barra de abajo: **Mixer, FX y Master**.
+Bajo la rejilla, los pads, el piano roll y el Mixer siempre está el panel **Sonido**. Tócalo (la flecha) para abrirlo o cerrarlo. Arrastra la **asa** de arriba para cambiar su altura; doble toque la deja en la altura normal. Tiene tres pestañas: **Macro, Canal y EQ**. La mezcla, los efectos y el master tienen su propio módulo a pantalla completa en la barra de abajo: **Mixer, FX y Master**.
 
 ### 9.1 Macro
 
@@ -312,6 +312,15 @@ El módulo **Mixer** muestra los canales. El módulo **Master** reúne los medid
 
 ![Módulo Mixer: canales de baterías y sintes](manual/img/12-mix.jpg)
 
+**Toca el nombre de un canal** y se abre debajo, sin salir del Mixer. El canal elegido se marca con su color.
+
+- **Canal:** su sonido y sus envíos a **Reverb** y **Delay**.
+- **EQ:** su ecualizador, con el sonido en vivo de fondo.
+
+Para cambiar de canal, toca otro nombre. Con el móvil tumbado y en ordenador, el panel está siempre abierto a un lado.
+
+![El Mixer con el EQ de un canal abierto debajo](manual/img/12a-mix-canal.jpg)
+
 **Medidores de salida (Master).** Dos barras de LEDs miden la salida real, después del limitador y del volumen: **PICO** (con una raya blanca que retiene el máximo 1,5 s) y **RMS** (el volumen medio, más parecido a lo que oyes). Si el número de PICO se pone rojo, has llegado a 0 dBFS: baja la Entrada del limitador o el volumen.
 
 ![Limitador y exportación en el módulo Master](manual/img/12c-master-limitador.jpg)
@@ -363,7 +372,10 @@ El módulo **FX** tiene dos vistas: **Efectos** y **Ecualizador**. Los efectos s
 
 ### 9.5 EQ
 
-El ecualizador, por canal y para el master. Está en **FX → Ecualizador**.
+El ecualizador, por canal y para el master. Se abre de dos maneras y es el mismo en las dos:
+
+- **Pestaña EQ del panel Sonido:** el del canal elegido, sin salir de Groove, Synth o Mixer.
+- **FX → Ecualizador:** a pantalla completa, con todos los canales, el master y el bypass general.
 
 ![Vista Ecualizador](manual/img/14-eq.jpg)
 
