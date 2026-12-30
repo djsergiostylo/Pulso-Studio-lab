@@ -96,6 +96,8 @@ Un solo canal con los pasos en grande: dos filas de 8 (cuatro si ACID tiene 32).
 
 **● Grabar movimiento:** con Play en marcha, lo que hagas con los mandos de Canal se apunta paso a paso. Al soltar, el mando vuelve a su sitio y el movimiento se queda grabado. **Borrar movimiento** lo quita del canal. Drive no se puede grabar; en ACID usa Distorsión.
 
+**Silenciar y Solo**, debajo de los pasos, actúan sobre la pista elegida. Son los mismos M y S de la rejilla, en grande.
+
 Un rombo marca los pasos con cambios propios. Todo se copia con la pista, se puede deshacer y sale igual en el WAV.
 
 ### Modos de paso
@@ -152,9 +154,9 @@ Deshacer y rehacer guardan **todo el proyecto**, no solo las notas: secuencia, c
 
 La vista **Pads** es para tocar en directo. Tiene dos modos: **Batería** y **Notas**.
 
-![Pads en modo Batería: diez pads pequeños y el filtro DJ](manual/img/05-pads.jpg)
+![Pads en modo Batería: seis baterías, cuatro sintes y el filtro DJ](manual/img/05-pads.jpg)
 
-- **Batería:** diez pads, uno por canal. Cada pad toca su sonido.
+- **Batería:** diez pads, uno por canal: las seis baterías arriba y los cuatro sintes abajo. Cada pad toca su sonido.
 - **● REC:** con Play activo, lo que toques se **graba** en el patrón que suena. Toda la grabación se deshace de una vez.
 - **Cuantizar:** ajusta lo grabado al paso más cercano. Apagado, guarda la posición exacta.
 - **Filtro DJ:** a la izquierda es un filtro de agudos (low pass) y a la derecha un filtro de graves (high pass). Doble toque lo centra.

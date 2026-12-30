@@ -1385,3 +1385,30 @@ body{padding:0;overflow:hidden}.wrap{max-width:none;margin:0;gap:0}
 @media (max-width:700px) and (orientation:portrait){:root:not([data-stage]) .device{padding-top:max(4px,env(safe-area-inset-top));gap:5px}:root:not([data-stage]) .head{padding:0;gap:4px}#subs{margin:0}#subs button{height:34px!important;min-height:34px!important}}
 :root[data-bg="acero"] .toolsh h3 b{color:color-mix(in srgb,var(--ch) 40%,#fff)}:root[data-bg="plata"] .toolsh h3 b{color:color-mix(in srgb,var(--ch) 35%,#000)}
 :root:not([data-stage]) .lcd.fl[data-v="info"] .l2{grid-column:1/-1;grid-row:2;letter-spacing:0}.lcd.fl[data-v="info"] :is(.lvol,.ldots){visibility:hidden}
+/* ---------- v4.5 Groove y Synth llenan la pantalla; M y S más grandes (los dos diseños) ---------- */
+#t-seq .rh{flex-basis:62px;gap:2px;justify-content:space-between;padding:1px 0 0 5px}
+#t-seq .rh .ms{flex:1 1 auto;width:100%;gap:3px;min-height:0;align-items:stretch}
+#t-seq .rh .ms>button{flex:1 1 0;width:auto;height:auto;min-height:22px;max-height:34px;font-size:12px;font-weight:700;touch-action:manipulation}
+#t-seq .rn{flex:0 0 auto;font-size:11px}
+.trkr{display:grid;gap:6px}#trkMS>button,#mrRow>button{min-height:42px}
+#trkM[aria-pressed="true"]{background:var(--fg);color:var(--dev)}#trkS[aria-pressed="true"]{background:var(--ch);color:#0b0f17}
+#t-trk .tg8{flex:1 1 auto;grid-auto-rows:minmax(54px,1fr);min-height:0}#t-trk .tg8 .step{height:auto;min-height:54px;max-height:170px}
+#t-pads .snd4,#t-pads .octr{margin:0}#t-pads{gap:8px}#t-pads>.seg:first-child>button{min-height:42px}
+#pads.pads{flex:1 1 auto;min-height:0;gap:7px;grid-auto-rows:minmax(74px,1fr);max-height:560px}
+#pads.pads .pad,#pads.pads.keys .pad{height:auto;min-height:74px;padding:10px}
+#pads.pads.drum{grid-template-columns:repeat(12,1fr)}#pads.pads.drum .pad:nth-child(-n+6){grid-column:span 4}#pads.pads.drum .pad:nth-child(n+7){grid-column:span 3}
+#pads.pads .pad b:not(.led){font-size:15px}#pads.pads .pad small{font-size:12px}
+#t-dir{gap:8px}#t-dir .xy{flex:1 1 auto;min-height:140px;height:auto}.dirb>span{display:block;margin:0 0 4px 2px;font-size:10.5px;line-height:1.2;color:var(--mute)}.dirm button{min-height:44px}
+#t-roll .roll{flex:1 1 auto;grid-template-rows:14px;grid-auto-rows:minmax(24px,1fr);max-height:520px}#t-roll .roll .rc{height:auto;min-height:24px}#t-roll .octr>button{min-height:42px}
+@media (max-width:700px) and (orientation:portrait){.pfg .pf{height:clamp(44px,7dvh,72px)}}
+@media (max-width:700px) and (orientation:portrait) and (max-height:700px){.dirb>span{display:none}.dirm button{min-height:38px}.pfg .pf{height:44px}}
+@media (orientation:landscape) and (max-height:540px) and (min-width:600px){
+#t-seq .rh{flex-basis:104px;flex-direction:row;align-items:stretch;padding:0 0 0 4px;gap:4px}#t-seq .rh .rn{align-self:center;min-width:34px}#t-seq .rh .ms{flex:0 0 62px}#t-seq .rh .ms>button{height:auto;width:auto;min-height:0;max-height:none}
+#pads.pads.drum .pad:nth-child(-n+6){grid-column:span 2}.trkr{grid-template-columns:.8fr 1.2fr}#trkMS>button,#mrRow>button{min-height:36px;font-size:10px;padding:0 3px}#t-trk .tg8 .step{max-height:none}#t-trk .tch button{min-height:34px}
+#t-dir:not([hidden]){display:grid;grid-template:"p x" minmax(0,1fr) "d d" auto "h h" auto/minmax(0,1fr) minmax(0,1.15fr)}#pfG{grid-area:p;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(44px,1fr);min-height:0}#t-dir .pfg .pf{grid-column:auto!important;height:auto;min-height:0}#t-dir .xy{grid-area:x;height:auto;min-height:0}.dirb{grid-area:d}.dirb>span{display:none}#t-dir>.help{grid-area:h}.dirm button{min-height:38px}}
+@media (min-width:1100px) and (min-height:541px){#pads.pads.drum .pad:nth-child(-n+6){grid-column:span 2}#pads.pads{grid-auto-rows:minmax(130px,1fr)}#t-seq .rh{flex-basis:112px;flex-direction:row;align-items:stretch;gap:6px}#t-seq .rh .rn{align-self:center}#t-seq .rh .ms{flex:0 0 62px}#t-seq .rh .ms>button{max-height:none}.trkr{grid-template-columns:.8fr 1.2fr}#t-trk .tg8{grid-auto-rows:minmax(110px,1fr)}#t-dir .xy{min-height:220px}#t-roll .roll{grid-auto-rows:minmax(30px,1fr)}}
+:root[data-tab="trk"] .brand.foot{display:none}#t-pads>.seg:first-child>button{display:flex;align-items:center;justify-content:center;gap:5px}#pads.pads{grid-auto-rows:minmax(68px,1fr)}#pads.pads .pad,#pads.pads.keys .pad{min-height:68px}
+@media (max-width:700px) and (orientation:portrait) and (max-height:790px){#t-seq .mtx{padding:5px;gap:2px}#t-seq .rh .ms>button{min-height:20px}.pfg{gap:5px}.pfg .pf{height:44px}.pf small{letter-spacing:-.06em;white-space:nowrap}.dirb>span{display:none}.dirm button{min-height:38px}#t-dir .xy{min-height:110px}}
+@media (max-width:700px) and (orientation:portrait) and (max-height:680px){.pfg .pf{height:38px}.dirm button{min-height:36px}}
+@media (orientation:landscape) and (max-height:540px) and (min-width:600px){#t-roll .roll{grid-auto-rows:minmax(16px,1fr)}#t-roll .roll .rc{min-height:16px}#t-roll .octr>button{min-height:32px}#t-roll .snd4 button{min-height:30px}}
+@media (min-width:1100px) and (min-height:541px){#pads.pads{grid-auto-rows:minmax(130px,1fr)}}
