@@ -3,7 +3,7 @@
 Documento vivo: qué se va a hacer, en qué orden, cómo se sabe que está bien y en qué punto vamos.
 Lo ya publicado se detalla en [CHANGELOG.md](CHANGELOG.md).
 
-**Ahora:** v3.10 hecha. **Siguiente:** v3.11, copia de seguridad.
+**Ahora:** v3.11 hecha, fase de samples completa. **Siguiente:** v3.12, móvil vertical.
 
 ## Objetivo
 
@@ -55,7 +55,7 @@ Estados: ⬜ pendiente · 🔨 en curso · 👂 falta que el usuario lo escuche 
 |---|---|---|---|
 | 👂 | 3.9 | **Biblioteca propia.** Lista con nombres, disponible en cualquier proyecto | Un sample cargado una vez se usa en otro proyecto |
 | 👂 | 3.10 | **Grabar y editar.** Micro o la propia app; recortar, invertir, afinar y bucle | Se graba, se recorta y se coloca en una pista sin salir de la app |
-| ⬜ | 3.11 | **Copia de seguridad.** Proyecto y samples en un solo archivo | El archivo se abre en otro móvil y suena igual |
+| 👂 | 3.11 | **Copia de seguridad.** Proyecto y samples en un solo archivo | El archivo se abre en otro móvil y suena igual |
 
 ### Fase 3 · Pantalla
 
@@ -126,6 +126,7 @@ Una línea por versión publicada, la más reciente arriba.
 
 | Fecha | Versión | Resultado y medidas | Opinión del usuario |
 |---|---|---|---|
+| 2026-12-30 | 3.11 | Archivo .pulso. En un navegador limpio el proyecto suena igual al exportarlo | |
 | 2026-12-30 | 3.10 | Micro, remuestreo con bucle exacto (1,8182 s a 132 BPM) y editor. Falta el micro de un móvil real | |
 | 2026-12-30 | 3.9 | Biblioteca propia para los 10 canales y las pistas. Migración desde versiones anteriores comprobada | |
 | 2026-12-30 | 3.8 | 109 sonidos y 15 kits. Los 109 suenan en la prueba automática | |

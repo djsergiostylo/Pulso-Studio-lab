@@ -656,6 +656,14 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Comprobado con un micrófono simulado: grabar, muestrear, editar, recargar y exportar WAV. Falta probarlo con el micro de un móvil real.
 - Para revertir: git revert del commit v3.10.
 
+## v3.11 (2026-12-30) — Claude
+- **Exportar proyecto con sus audios**: un archivo .pulso con el proyecto y los samples y pistas que usa.
+- **Copia completa** y **Recuperar copia** (Menú, Proyecto): todos los proyectos, samples, kits y favoritos. Recuperar no borra nada: añade lo que falte y, si un nombre se repite con otro contenido, lo guarda como "(copia)".
+- El botón de cargar admite .json y .pulso.
+- El límite de proyectos guardados pasa de 30 a 100.
+- Comprobado: el proyecto abierto en un navegador limpio exporta el mismo sonido; repetir la copia no duplica nada; un archivo cortado se rechaza sin tocar lo guardado.
+- Para revertir: git revert del commit v3.11.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.

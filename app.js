@@ -1276,7 +1276,7 @@ function renderSlots(){const a=getSlots(),el=$('#plist');
     r.querySelector('small').textContent=new Date(x.date||0).toLocaleString('es-ES',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+((x.data&&x.data.S&&x.data.S.bpm)||'?')+' BPM'})}
 $('#psave').addEventListener('click',()=>{const a=getSlots(),name=($('#pname').value.trim()||'Proyecto '+(a.length+1)).slice(0,40);$('#pname').value=name;
   const i=a.findIndex(x=>x.name===name),item={name,date:Date.now(),data:project(name)};if(i>=0)a[i]=item;else a.unshift(item);
-  flash(putSlots(a.slice(0,30))?(i>=0?'ACTUALIZADO':'GUARDADO'):'SIN ESPACIO');renderSlots()});
+  flash(putSlots(a.slice(0,100))?(i>=0?'ACTUALIZADO':'GUARDADO'):'SIN ESPACIO');renderSlots()});
 $('#plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=getSlots(),i=+b.dataset.i;if(!a[i])return;
   if(b.classList.contains('ld')){try{snap();loadProject(a[i].data);flash('CARGADO: '+a[i].name.toUpperCase().slice(0,14))}catch(err){flash('PROYECTO DAÑADO')}}
   else if(b.hasAttribute('data-arm')){a.splice(i,1);putSlots(a);renderSlots();flash('PROYECTO BORRADO')}
@@ -1285,14 +1285,31 @@ $('#plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 let DL=null;const EXT=!window.claude;const canRec=!!window.MediaRecorder&&!!((window.AudioContext||window.webkitAudioContext||{}).prototype||{}).createMediaStreamDestination;
 $('#pexp').disabled=true;$('#reccard').hidden=true;$('#prec').hidden=!canRec;
 (async()=>{try{if(window.claude&&window.claude.use)DL=await window.claude.use('downloads')}catch(e){DL=null}
-  $('#pexp').disabled=!(DL||EXT);$('#reccard').hidden=!(DL||EXT);if(!DL&&!EXT)$('#dlnote').textContent='Exportar no está disponible en esta vista. Cargar .json sí funciona.'})();
+  $('#pexp').disabled=!(DL||EXT);$('#pexA').disabled=$('#bakAll').disabled=!(DL||EXT);$('#reccard').hidden=!(DL||EXT);if(!DL&&!EXT)$('#dlnote').textContent='Exportar no está disponible en esta vista. Cargar .json sí funciona.'})();
 function dlBlob(filename,data){const b=data instanceof Blob?data:new Blob([data],{type:'application/octet-stream'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);flash('EXPORTADO')}
 async function saveFile(filename,data){if(!DL){if(EXT)dlBlob(filename,data);return}try{await DL.save({filename,data});flash('EXPORTADO')}
   catch(e){const c=e&&e.code;flash(c==='declined'?'CANCELADO':c==='rate_limited'?'ESPERA UN MOMENTO':(c==='rejected_extension'||c==='extension_not_enabled')?'FORMATO NO PERMITIDO':'NO SE PUDO EXPORTAR')}}
 $('#pexp').addEventListener('click',()=>saveFile(fname()+'.json',JSON.stringify(project($('#pname').value.trim()||'Pulso Studio'),null,1)));
 $('#pimp').addEventListener('click',()=>$('#pfile').click());
 $('#pfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
-  try{const o=JSON.parse(await f.text());snap();loadProject(o);flash('CARGADO')}catch(err){flash('ARCHIVO NO VÁLIDO')}});
+  if(await isBak(f))return bakIn(f);try{const o=JSON.parse(await f.text());snap();loadProject(o);flash('CARGADO')}catch(err){flash('ARCHIVO NO VÁLIDO')}});
+/* v3.11 copia con audio (.pulso): 'PULSO1', longitud de la cabecera (uint32 LE), cabecera JSON y los audios seguidos. kind: 'project' o 'all' */
+const BMAG='PULSO1',isBak=async f=>{try{return await f.slice(0,6).text()===BMAG}catch(e){return false}},bMsg=t=>{const e=$('#bakSt');e.textContent=t;e.hidden=!t};
+async function bakOut(all){const it=[],bl=[],have=new Set(),add=(id,name,ab,x)=>{if(have.has(id))return;have.add(id);it.push({id,name,size:ab.byteLength,...x});bl.push(ab)};let miss=0;
+  const ids=all?LIBX.map(x=>x.id):[...C.map(c=>c.sid),...LID.map(k=>S.lanes[k].sid)].filter(Boolean);
+  for(const id of new Set(ids)){const v=await idbDo('readonly',st=>st.get('lib:'+id));if(v&&v.ab)add(id,v.name,v.ab,{dur:v.dur,big:v.big?1:0});else miss++}
+  const h={app:'pulso-studio',kind:all?'all':'project',v:1,date:Date.now(),project:project($('#pname').value.trim()||'Pulso Studio')};
+  if(all){h.slots=getSlots();h.fav=S.fav;h.kits=[];const ks=(await idbDo('readonly',st=>st.getAllKeys())||[]).filter(k=>typeof k==='string'&&k.startsWith('kit:'));for(const k of ks){const v=await idbDo('readonly',st=>st.get(k));if(!v)continue;h.kits.push({name:v.name,sound:v.sound,date:v.date,smp:(v.smp||[]).map(x=>{if(!x||!x.ab)return null;const id=abId(x.ab);add(id,x.name,x.ab,{kit:1});return id})})}}
+  h.items=it;const u=new TextEncoder().encode(JSON.stringify(h)),n=new Uint8Array(4);new DataView(n.buffer).setUint32(0,u.length,true);return{blob:new Blob([BMAG,n,u,...bl],{type:'application/octet-stream'}),n:it.length,miss}}
+async function bakIn(f){bMsg('Leyendo la copia…');try{const n=new DataView(await f.slice(6,10).arrayBuffer()).getUint32(0,true);if(!n||n>f.size||n>60e6)throw new Error('bad');const h=JSON.parse(await f.slice(10,10+n).text());if(h.app!=='pulso-studio'||!Array.isArray(h.items)||!h.project)throw new Error('bad');
+  let o=10+n,ok=0,bad=0;const map={},raw={};for(const x of h.items){const ab=await f.slice(o,o+x.size).arrayBuffer();o+=x.size;if(ab.byteLength!==x.size)throw new Error('corta');if(x.kit)raw[x.id]={name:x.name,ab};if(x.kit&&!(x.dur>0))continue;try{map[x.id]=await libAdd(x.name,ab,null,!!x.big||x.dur>SMAX);if(!C.some(c=>c.sid===map[x.id]))SB.delete(map[x.id]);ok++}catch(e){if(e&&e.name==='QuotaExceededError')throw e;bad++}}
+  let np=0;if(h.kind==='all'){const a=getSlots();(Array.isArray(h.slots)?h.slots:[]).forEach(x=>{if(!x||!x.data||typeof x.name!=='string')return;const y=a.find(z=>z.name===x.name);if(y&&JSON.stringify(y.data)===JSON.stringify(x.data))return;let nm=x.name;while(a.some(z=>z.name===nm))nm+=' (copia)';a.push({...x,name:nm});np++});if(!putSlots(a))throw Object.assign(new Error('q'),{name:'QuotaExceededError'});
+    if(Array.isArray(h.fav))S.fav=[...new Set(S.fav.concat(h.fav.filter(x=>typeof x==='string')))].slice(0,200);
+    for(const k of h.kits||[]){if(!k||!k.name)continue;const key='kit:'+String(k.name).slice(0,32);if(await idbDo('readonly',st=>st.getKey(key)))continue;await idbDo('readwrite',st=>st.put({name:k.name,sound:k.sound,date:k.date,smp:(k.smp||[]).map(id=>id&&raw[id]?raw[id]:null)},key))}renderKits();renderSlots()}
+  snap();loadProject(h.project);save();flash('COPIA CARGADA');bMsg('Copia cargada: '+ok+(ok===1?' audio':' audios')+(h.kind==='all'?' y '+np+(np===1?' proyecto nuevo':' proyectos nuevos'):'')+'.'+(bad?' '+bad+' no se pudieron leer.':''))}
+  catch(e){flash('NO SE PUDO CARGAR');bMsg(e&&e.name==='QuotaExceededError'?'No hay espacio en este dispositivo para toda la copia. Lo que ya estaba guardado sigue igual.':'Este archivo no es una copia válida o está incompleto.')}}
+async function bakGo(all,b){const t=b.textContent;b.disabled=true;b.textContent='Preparando…';try{const r=await bakOut(all),d=new Date(),nm=all?'pulso-copia-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):fname();await saveFile(nm+'.pulso',r.blob);bMsg((all?'Copia completa':'Proyecto con audio')+': '+r.n+(r.n===1?' audio':' audios')+', '+kb(r.blob.size)+'.'+(r.miss?' Faltaban '+r.miss+' que ya no están en la biblioteca.':''))}catch(e){flash('NO SE PUDO EXPORTAR')}b.disabled=false;b.textContent=t}
+$('#pexA').addEventListener('click',e=>bakGo(false,e.currentTarget));$('#bakAll').addEventListener('click',e=>bakGo(true,e.currentTarget));$('#bakIn').addEventListener('click',()=>$('#pfile').click());
 
 const b64e=u=>{let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const b64d=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const r=atob(t),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u};
