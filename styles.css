@@ -1150,3 +1150,7 @@ input[type=range]::-moz-range-thumb,.fxc input[type=range]::-moz-range-thumb,.ms
 .lbi{display:flex;min-width:0}.lbi .lbn{flex:1;min-width:0;padding:0 8px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-top-right-radius:0;border-bottom-right-radius:0}
 .lbf{flex:0 0 40px;min-height:40px;border:1px solid var(--ln);border-left:0;border-radius:0 5px 5px 0;background:var(--key);color:var(--fg);font-size:17px;line-height:1}
 .lbf[aria-pressed="true"]{color:var(--on)}
+
+/* v3.9 */
+details.card[open]>*+*{margin-top:10px}
+#slib,#libRow{max-height:300px;overflow-y:auto}

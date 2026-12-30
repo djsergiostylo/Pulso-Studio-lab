@@ -3,7 +3,7 @@
 Documento vivo: qué se va a hacer, en qué orden, cómo se sabe que está bien y en qué punto vamos.
 Lo ya publicado se detalla en [CHANGELOG.md](CHANGELOG.md).
 
-**Ahora:** v3.8 hecha, fase de sonido completa. **Siguiente:** v3.9, biblioteca de samples.
+**Ahora:** v3.9 hecha. **Siguiente:** v3.10, grabar y editar samples.
 
 ## Objetivo
 
@@ -53,7 +53,7 @@ Estados: ⬜ pendiente · 🔨 en curso · 👂 falta que el usuario lo escuche 
 
 | Estado | Versión | Qué se hace | Terminado cuando |
 |---|---|---|---|
-| ⬜ | 3.9 | **Biblioteca propia.** Lista con nombres, disponible en cualquier proyecto | Un sample cargado una vez se usa en otro proyecto |
+| 👂 | 3.9 | **Biblioteca propia.** Lista con nombres, disponible en cualquier proyecto | Un sample cargado una vez se usa en otro proyecto |
 | ⬜ | 3.10 | **Grabar y editar.** Micro o la propia app; recortar, invertir, afinar y bucle | Se graba, se recorta y se coloca en una pista sin salir de la app |
 | ⬜ | 3.11 | **Copia de seguridad.** Proyecto y samples en un solo archivo | El archivo se abre en otro móvil y suena igual |
 
@@ -126,6 +126,7 @@ Una línea por versión publicada, la más reciente arriba.
 
 | Fecha | Versión | Resultado y medidas | Opinión del usuario |
 |---|---|---|---|
+| 2026-12-30 | 3.9 | Biblioteca propia para los 10 canales y las pistas. Migración desde versiones anteriores comprobada | |
 | 2026-12-30 | 3.8 | 109 sonidos y 15 kits. Los 109 suenan en la prueba automática | |
 | 2026-12-30 | 3.7 | 6 motores nuevos y 8 acordes en Stab y Lead. Patrón inicial −9,5 LUFS | |
 | 2026-12-30 | 3.6 | Acid con motor propio y 5 modelos de SUB. Patrón inicial −9,5 LUFS. El nivel del acid varía 3,5 dB en todo el recorrido de la resonancia | |

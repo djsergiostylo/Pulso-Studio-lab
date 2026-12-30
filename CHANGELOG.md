@@ -639,6 +639,16 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Comprobado: los 109 suenan. No están escuchados.
 - Para revertir: git revert del commit v3.8.
 
+## v3.9 (2026-12-30) — Claude
+- Cada audio cargado se guarda una vez en "Mi biblioteca" y se puede poner en cualquier canal y en cualquier proyecto. Se ve el espacio que ocupa y se puede borrar.
+- El proyecto recuerda qué sample lleva cada canal (clave sid) y qué audio lleva cada pista de Canción. Antes los samples eran del móvil y se mezclaban entre proyectos.
+- Sub, Acid, Stab y Lead también aceptan samples, y siguen las notas. Límite: de 8 a 30 segundos.
+- Los samples y audios que ya hubiera pasan solos a la biblioteca; las claves antiguas no se borran. Un proyecto anterior conserva los samples que estén cargados, como antes.
+- Los kits guardan también el modelo de sonido y el filtro.
+- La app pide al navegador que no borre estos datos (persist).
+- Comprobado: migración, cargar, deshacer y rehacer, usar el mismo en dos canales, recargar la página, abrir otro proyecto y borrar.
+- Para revertir: git revert del commit v3.9.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.
