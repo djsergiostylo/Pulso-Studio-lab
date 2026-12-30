@@ -1,6 +1,6 @@
 # Pulso Studio
 
-Estación de techno para el móvil con diseño de hardware STYLO, organizada en módulos: Groove (secuenciador de 10 pistas y pads), Synth (piano roll), Mixer, FX (8 efectos y EQ de 8 bandas por canal), Master (medidores, limitador y WAV de 16/24 bits) y modo canción con pistas de audio.
+Estación de techno para el móvil con diseño de hardware STYLO, organizada en módulos: Groove (secuenciador de 10 pistas, 16 patrones, cambios por paso, pads y efectos de directo), Synth (piano roll), Mixer, FX (8 efectos y EQ de 8 bandas por canal), Master (medidores, limitador y WAV de 16/24 bits y pistas separadas) y modo canción con pistas de audio.
 
 Abre `index.html` en Chrome. Para publicarlo: GitHub → Settings → Pages → rama `main`.
 

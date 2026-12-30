@@ -3,7 +3,7 @@
 Documento vivo: qué se va a hacer, en qué orden, cómo se sabe que está bien y en qué punto vamos.
 Lo ya publicado se detalla en [CHANGELOG.md](CHANGELOG.md).
 
-**Ahora:** v3.17 hecha. **Siguiente:** v4.0, listo para tocar.
+**Ahora:** plan completo, v4.0 en la rama de trabajo. **Siguiente:** prueba en el móvil real y, con el visto bueno, publicar.
 
 ## Objetivo
 
@@ -43,7 +43,7 @@ Estados: ⬜ pendiente · 🔨 en curso · 👂 falta que el usuario lo escuche 
 
 | Estado | Versión | Qué se hace | Terminado cuando |
 |---|---|---|---|
-| 👂 | 3.4 | **Bombo y pegada.** Bombos duro, rumble, distorsionado y house. Más nivel con saturación, compresión y limitador | El patrón inicial exporta entre −9 y −10 LUFS, con pico máximo de −1 dBFS, y el bombo no pierde pegada en la comparación |
+| ✅ | 3.4 | **Bombo y pegada.** Bombos duro, rumble, distorsionado y house. Más nivel con saturación, compresión y limitador | El patrón inicial exporta entre −9 y −10 LUFS, con pico máximo de −1 dBFS, y el bombo no pierde pegada en la comparación |
 | 👂 | 3.5 | **Baterías.** Hats, clap, caja y percusión nuevos, con variación entre golpes | 16 hats seguidos no suenan a copia, y cada voz se distingue en la mezcla |
 | 👂 | 3.6 | **Acid y bajo.** Filtro estilo 303, distorsión propia, bajo rumble | La resonancia alta canta sin saltos de volumen, y slide y acento se notan |
 | 👂 | 3.7 | **Sintetizadores.** FM, supersaw, órgano, piano house, pads y ruido, a elegir en Stab y Lead | Cada motor tiene sus controles y se guarda en el proyecto |
@@ -72,7 +72,7 @@ Estados: ⬜ pendiente · 🔨 en curso · 👂 falta que el usuario lo escuche 
 | 👂 | 3.15 | **16 patrones**, con cambio a compás | Los proyectos de 4 patrones se abren igual, y el cambio entra a tiempo |
 | 👂 | 3.16 | **Movimiento por paso.** Mantener un paso y girar un control solo para él. Grabar movimientos | El movimiento se ve en el paso, se borra fácil y sale igual en el WAV |
 | 👂 | 3.17 | **Efectos de directo.** Repetición, corte, filtro y eco mientras se mantiene el dedo | Al soltar vuelve al sonido normal, a tiempo y sin clics |
-| ⬜ | 4.0 | **Listo para tocar.** Sin internet, MIDI donde el navegador lo permita y pistas separadas en WAV | Se abre en modo avión, y las pistas exportadas quedan alineadas |
+| 👂 | 4.0 | **Listo para tocar.** Sin internet, MIDI donde el navegador lo permita y pistas separadas en WAV | Se abre en modo avión, y las pistas exportadas quedan alineadas |
 
 Si una versión resulta demasiado grande, se divide y se actualiza esta tabla. Una versión sigue siendo un solo cambio.
 
@@ -126,6 +126,7 @@ Una línea por versión publicada, la más reciente arriba.
 
 | Fecha | Versión | Resultado y medidas | Opinión del usuario |
 |---|---|---|---|
+| 2026-12-30 | 4.0 | Abre y suena sin red; 7 pistas exportadas del mismo largo; MIDI probado con un teclado simulado | |
 | 2026-12-30 | 3.17 | 10 efectos de directo. En reposo y 60 ms después de soltar, la señal es idéntica a la original | |
 | 2026-12-30 | 3.16 | Un paso con volumen 0 queda en silencio en el WAV; el movimiento grabado se copia, se deshace y se borra | |
 | 2026-12-30 | 3.15 | 16 patrones. El cambio entra en el paso 1. Proyectos de v3.3 abiertos sin cambios | |

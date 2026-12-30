@@ -19,8 +19,13 @@ Este manual explica cada pantalla con capturas. Las capturas usan la carátula *
 </tr>
 <tr>
 <td align="center" width="33%"><a href="#modo-notas"><img src="manual/img/05b-pads-notas.jpg" width="150" alt="Pads · Notas"><br>Pads · Notas</a></td>
-<td align="center" width="33%"><a href="#5-piano-roll"><img src="manual/img/05c-piano-roll.jpg" width="150" alt="Piano roll · Melódico"><br>Piano roll · Melódico</a></td>
-<td align="center" width="33%"><a href="#5-piano-roll"><img src="manual/img/05d-piano-roll-bateria.jpg" width="150" alt="Piano roll · Batería"><br>Piano roll · Batería</a></td>
+<td align="center" width="33%"><a href="#6-piano-roll"><img src="manual/img/05c-piano-roll.jpg" width="150" alt="Piano roll · Melódico"><br>Piano roll · Melódico</a></td>
+<td align="center" width="33%"><a href="#6-piano-roll"><img src="manual/img/05d-piano-roll-bateria.jpg" width="150" alt="Piano roll · Batería"><br>Piano roll · Batería</a></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="#vista-pista"><img src="manual/img/03b-pista.jpg" width="150" alt="Pista"><br>Pista</a></td>
+<td align="center" width="33%"><a href="#5-directo"><img src="manual/img/05e-directo.jpg" width="150" alt="Directo"><br>Directo</a></td>
+<td align="center" width="33%"><a href="#biblioteca-de-sonidos"><img src="manual/img/11b-sonidos.jpg" width="150" alt="Biblioteca de sonidos"><br>Biblioteca de sonidos</a></td>
 </tr>
 </table>
 
@@ -28,14 +33,14 @@ Este manual explica cada pantalla con capturas. Las capturas usan la carátula *
 
 <table>
 <tr>
-<td align="center" width="33%"><a href="#81-macro"><img src="manual/img/09-macro.jpg" width="150" alt="Macro (Subidón)"><br>Macro (Subidón)</a></td>
-<td align="center" width="33%"><a href="#82-canal"><img src="manual/img/11-canal.jpg" width="150" alt="Canal"><br>Canal</a></td>
-<td align="center" width="33%"><a href="#83-mixer-y-master"><img src="manual/img/12-mix.jpg" width="150" alt="Mixer"><br>Mixer</a></td>
+<td align="center" width="33%"><a href="#91-macro"><img src="manual/img/09-macro.jpg" width="150" alt="Macro (Subidón)"><br>Macro (Subidón)</a></td>
+<td align="center" width="33%"><a href="#92-canal"><img src="manual/img/11-canal.jpg" width="150" alt="Canal"><br>Canal</a></td>
+<td align="center" width="33%"><a href="#93-mixer-y-master"><img src="manual/img/12-mix.jpg" width="150" alt="Mixer"><br>Mixer</a></td>
 </tr>
 <tr>
-<td align="center" width="33%"><a href="#83-mixer-y-master"><img src="manual/img/12b-mix-master.jpg" width="150" alt="Master"><br>Master</a></td>
-<td align="center" width="33%"><a href="#84-fx"><img src="manual/img/13-fx.jpg" width="150" alt="FX"><br>FX</a></td>
-<td align="center" width="33%"><a href="#85-eq"><img src="manual/img/14-eq.jpg" width="150" alt="EQ"><br>EQ</a></td>
+<td align="center" width="33%"><a href="#93-mixer-y-master"><img src="manual/img/12b-mix-master.jpg" width="150" alt="Master"><br>Master</a></td>
+<td align="center" width="33%"><a href="#94-fx"><img src="manual/img/13-fx.jpg" width="150" alt="FX"><br>FX</a></td>
+<td align="center" width="33%"><a href="#95-eq"><img src="manual/img/14-eq.jpg" width="150" alt="EQ"><br>EQ</a></td>
 </tr>
 </table>
 <!--/galeria-->
@@ -48,12 +53,18 @@ Abre la web en el navegador del móvil. Verás el módulo **Groove**: arriba la 
 
 La pantalla se divide en cuatro zonas:
 
-- **Pantallita (LCD):** muestra el canal y el patrón elegidos, el estado y el tempo en BPM. Desliza el dedo por ella para cambiar de patrón A–D. Toca para cambiar entre onda y espectro.
-- **Transporte y patrones:** Stop, Play, Azar, Borrar, deshacer, rehacer, tempo y los patrones A B C D.
-- **Vistas de Groove:** debajo de los patrones hay dos vistas: **Secuenciador** (la rejilla) y **Pads** (tocar en directo). El **piano roll** está en el módulo **Synth**.
+- **Pantallita (LCD):** muestra el canal y el patrón elegidos, el estado y el tempo en BPM. Desliza el dedo por ella para cambiar de patrón. Toca para cambiar entre onda y espectro.
+- **Transporte y patrones:** Stop, Play, Azar, Borrar, deshacer, rehacer, tempo y los patrones (A a P).
+- **Vistas de Groove:** debajo de los patrones hay cuatro vistas: **Todo** (la rejilla completa), **Pista** (un canal en grande), **Pads** (tocar) y **Directo** (efectos mientras mantienes el dedo). El **piano roll** está en el módulo **Synth**.
 - **Panel Sonido y barra de módulos:** el panel Sonido (Macro y Canal) y, abajo, los botones de módulo con su LED: **Groove** (secuenciador y pads), **Synth** (piano roll), **Mixer** (canales), **FX** (efectos y ecualizador), **Master** (medidores, master, limitador y exportar audio) y **Menú** (Canción, Proyecto y Aspecto).
 
-> **Consejo:** para usarla como una app, añade la web a la pantalla de inicio desde el menú del navegador. Se abre sin barras y a pantalla casi completa.
+> **Consejo:** para usarla como una app, añade la web a la pantalla de inicio desde el menú del navegador. Se abre sin barras y a pantalla casi completa. Después de abrirla una vez con internet, **funciona también sin conexión**: en Menú → Proyecto pone "Lista para usarse sin conexión".
+
+**En horizontal y en ordenador.** Con el móvil tumbado, los módulos y el sonido quedan a la izquierda y el secuenciador entero a la derecha. En un ordenador se ven a la vez el secuenciador, el mixer y el sonido, y hay atajos de teclado (la lista está en Menú → Aspecto).
+
+![Groove con el móvil en horizontal](manual/img/15-horizontal.jpg)
+
+![Groove en un ordenador](manual/img/16-ordenador.jpg)
 
 ## 2. El secuenciador
 
@@ -63,10 +74,27 @@ La rejilla tiene **10 pistas**, una por fila: seis baterías (**KICK, SNRE, CLAP
 
 - **Tocar un paso** lo enciende o lo apaga.
 - **Arrastrar en horizontal** pinta varios pasos de una pasada.
-- **Mantener pulsado** un paso encendido cambia su fuerza (suave, normal o fuerte).
+- **Mantener pulsado** un paso encendido cambia su fuerza (suave, normal o fuerte). En la vista Pista abre el editor del paso.
 - **M** silencia la pista (mute) y **S** la deja sola (solo).
 - **Tocar el nombre** de la pista la elige: los controles del panel Sonido, el color del botón Azar y el ecualizador pasan a ese canal.
 - En las pistas melódicas, la fila **NOTA** debajo de la rejilla elige la nota de cada paso.
+
+### Vista Pista
+
+Un solo canal con los pasos en grande: dos filas de 8 (cuatro si ACID tiene 32). Elige el canal con los botones de arriba.
+
+![Vista Pista con el editor de un paso abierto](manual/img/03b-pista.jpg)
+
+**Mantén pulsado un paso** para abrir su editor. Lo que cambies ahí **solo afecta a ese paso**:
+
+- **Fuerza, Acento, Redoble** y, en ACID, **Slide**.
+- **Suena:** siempre, 1 de cada 2 vueltas, 1 de cada 4, 25 %, 50 %… Sirve para que el patrón varíe sin hacer otro.
+- **Ajustes del canal:** caída, tono, filtro, envíos, volumen, panorama… El ajuste cambiado se ve en color y la **×** lo quita. Filtro, envíos, volumen y panorama duran hasta el siguiente golpe del canal.
+- También puedes **mantener un paso con un dedo y girar un mando de Canal con otro**.
+
+**● Grabar movimiento:** con Play en marcha, lo que hagas con los mandos de Canal se apunta paso a paso. Al soltar, el mando vuelve a su sitio y el movimiento se queda grabado. **Borrar movimiento** lo quita del canal. Drive no se puede grabar; en ACID usa Distorsión.
+
+Un rombo marca los pasos con cambios propios. Todo se copia con la pista, se puede deshacer y sale igual en el WAV.
 
 ### Modos de paso
 
@@ -99,7 +127,7 @@ Bajo la rejilla, **Más herramientas** guarda funciones menos frecuentes:
 - **Borrar:** vacía la pista elegida del patrón actual.
 - **Deshacer y rehacer:** ver más abajo.
 - **Tempo:** `−` y `+` cambian el BPM de uno en uno. Toca el número varias veces al ritmo que quieras para marcar el tempo (**TAP**). El tempo por defecto es **132**.
-- **A B C D:** los cuatro patrones. El patrón que suena lleva una marca.
+- **A B C D ›:** hay **16 patrones** (A a P) en cuatro bancos; **›** pasa al siguiente banco. Un punto marca los que tienen notas. Con la música en marcha, el patrón que elijas entra al empezar el compás siguiente.
 - **Altavoz:** si está resaltado, el sonido de pulsar un paso está apagado.
 - **Escenario:** esconde herramientas para tocar en directo con las casillas grandes. Se sale con **Salir**.
 - **Pantalla completa:** oculta las barras del navegador. **En iPhone no existe**, porque Apple no lo permite en páginas web; usa «Añadir a pantalla de inicio».
@@ -128,7 +156,7 @@ La vista **Pads** es para tocar en directo. Tiene dos modos: **Batería** y **No
 
 ### Modo Notas
 
-**🎹 Notas** convierte los pads en un teclado de ocho notas de la escala.
+**Notas** convierte los pads en un teclado de ocho notas de la escala.
 
 ![Pads en modo Notas: elige el sonido y la octava](manual/img/05b-pads-notas.jpg)
 
@@ -136,7 +164,22 @@ La vista **Pads** es para tocar en directo. Tiene dos modos: **Batería** y **No
 - **OCT − / OCT +:** sube o baja una octava. SUB no baja de la octava 0, porque sonaría por debajo de lo audible.
 - Con **REC**, la octava elegida se graba también.
 
-## 5. Piano roll
+## 5. Directo
+
+Efectos que suenan **mientras mantienes el dedo**. Al soltar, la música sigue por donde iba.
+
+![Vista Directo: repetir, corte, filtro, eco y freno](manual/img/05e-directo.jpg)
+
+- **Repetir** (1/4, 1/8, 1/16, 1/32): repite el último trozo, a tiempo.
+- **Corte** (1/8, 1/16): abre y cierra el sonido al ritmo.
+- **Filtro** (solo graves, solo agudos) y **Eco:** sube o baja el dedo para dar más o menos.
+- **Freno:** para la música como una cinta.
+- Se pueden combinar varios con más dedos.
+- Debajo, los diez canales: toca uno para silenciarlo o devolverlo.
+
+Estos efectos no salen en el WAV exportado, pero sí en **Grabar en tiempo real**.
+
+## 6. Piano roll
 
 El piano roll sirve para **escribir** melodías y ritmos viendo las notas. Se abre con el botón **Synth** de la barra de módulos; al entrar elige el último sinte que usaste.
 
@@ -145,7 +188,7 @@ El piano roll sirve para **escribir** melodías y ritmos viendo las notas. Se ab
 - **Elige el sonido** en los diez botones de arriba: cuatro melódicos y seis baterías.
 - Cada **fila** es una nota de la escala del proyecto y cada **columna** un paso. En ACID, con 32 pasos, aparecen dos páginas (1–16 y 17–32).
 - **Tocar una casilla** pone o quita la nota. **Arrastrar** pinta o borra varias seguidas.
-- Hay **una nota por paso** y cada nota dura un paso. No hay acordes.
+- Hay **una nota por paso** y cada nota dura un paso. En STAB, la tarjeta **Acorde** de Canal convierte cada nota en un acorde.
 - **OCT − / OCT +** cambia el rango de octavas que ves. Si una nota queda fuera, se ve atenuada en la fila más cercana.
 - Con Play, un cursor recorre las columnas.
 
@@ -157,7 +200,7 @@ El piano roll sirve para **escribir** melodías y ritmos viendo las notas. Se ab
 
 > **Azar y Borrar** de arriba actúan sobre el sonido elegido. Dentro del piano roll, Azar usa la fuerza de la barra para las notas nuevas.
 
-## 6. Canción
+## 7. Canción
 
 Está en **Menú → Canción**.
 
@@ -166,13 +209,13 @@ Aquí se monta el tema encadenando patrones.
 ![Pantalla Canción](manual/img/06-cancion.jpg)
 
 - **Reproducción:** **PATRÓN** repite el patrón elegido; **CANCIÓN** toca el arreglo compás a compás. El largo es de 8, 16 o 32 compases.
-- **Arreglo:** cada casilla es un compás. Tócala para cambiar de patrón (A → B → C → D → vacío). **Mantén pulsada** una casilla para abrir ese patrón y editarlo.
-- **Rellenar A·B·C·D** y **Vaciar** rellenan o limpian el arreglo entero.
+- **Arreglo:** cada casilla es un compás. Elige un patrón en la fila de colores y toca los compases donde quieras ponerlo. **Mantén pulsada** una casilla para abrir ese patrón y editarlo.
+- **Repartir patrones usados** y **Vaciar** rellenan o limpian el arreglo entero.
 - **Editar compases:** copiar, mover o repetir un compás. Cada acción se puede deshacer ahí mismo.
-- **Cadena A-D:** encadena los cuatro patrones sin entrar en el modo canción.
+- **Cadena:** encadena patrones sin entrar en el modo canción.
 - **Pistas de audio:** puedes cargar audios que suenan en los compases que marques y se ajustan al tempo según su BPM original.
 
-## 7. Proyecto
+## 8. Proyecto
 
 Está en **Menú → Proyecto**.
 
@@ -181,18 +224,20 @@ Guarda, comparte y exporta lo que has hecho.
 ![Pantalla Proyecto](manual/img/07-proyecto.jpg)
 
 - **Guardar en este móvil:** ponle nombre y pulsa **Guardar**. Además la app se guarda sola en este dispositivo cada vez que cambias algo.
-- **Exportar .json / Cargar .json:** copia de seguridad del proyecto, o para pasarlo a otro móvil.
+- **Exportar proyecto con sus audios:** un archivo **.pulso** con el proyecto y los samples que usa. Es lo mejor para pasarlo a otro móvil.
+- **Exportar .json:** solo el proyecto, sin audios. El botón de cargar admite .json y .pulso.
+- **Copia completa y Recuperar copia:** todos tus proyectos, samples, kits y favoritos en un archivo. Recuperar no borra nada: añade lo que falte. **Haz una de vez en cuando.**
 - **Código y Enlace:** genera un código o un enlace que puedes mandar por WhatsApp. Quien lo abra o pegue tendrá tu beat. No incluye samples propios.
 - **Importar:** carga el código pegado en el cuadro.
 - **Exportar audio** (WAV y grabación en tiempo real) está ahora en el módulo **Master**.
 
 Los proyectos guardados con versiones anteriores se abren sin problema: la app los adapta sola al abrirlos.
 
-## 8. El panel Sonido y los módulos de mezcla
+## 9. El panel Sonido y los módulos de mezcla
 
 Bajo la rejilla, los pads y el piano roll siempre está el panel **Sonido**. Tócalo (la flecha) para abrirlo o cerrarlo. Arrastra la **asa** de arriba para cambiar su altura; doble toque la deja en la altura normal. Tiene dos pestañas: **Macro y Canal**. La mezcla, los efectos, el ecualizador y el master tienen su propio módulo a pantalla completa en la barra de abajo: **Mixer, FX y Master**.
 
-### 8.1 Macro
+### 9.1 Macro
 
 Dos cosas: el **subidón** y los **seis macros**.
 
@@ -217,7 +262,7 @@ Debajo hay **cinco ajustes** para dejar el subidón a tu gusto:
 
 **Los seis macros** (DJ, Reverb, Delay, Drive, Sidechain y Master) están plegados bajo el nombre **Macros**. Tócalo para desplegarlos. Doble toque en un deslizador lo reinicia.
 
-### 8.2 Canal
+### 9.2 Canal
 
 Todo sobre el canal que has elegido.
 
@@ -225,16 +270,35 @@ Todo sobre el canal que has elegido.
 
 - **Chips de canales:** cambia de canal. Cada uno tiene su **M** y su **S**.
 - **Controles:** **Caída** (cuánto dura el sonido), **Tono**, **Filtro**, **Drive**, **Reverb** y **Delay** (los dos últimos son envíos).
-- **Kits de sonido:** para las baterías, cambian tono, caída, filtro, drive y envíos de las 6 a la vez (Original, 808, 909, Lo-fi, Seco, Techno).
-- **Presets:** en los sintes (SUB, ACID, STAB, LEAD) hay presets de sonido.
+- **Kits de sonido:** cambian las seis baterías a la vez, con su modelo: Original, 808, 909, Lo-fi, Seco, Techno, Hard, Industrial, Minimal, Dub, Techno duro, Bodega, Acid, Lento y House.
 - **Capas:** suma una segunda voz al canal (por ejemplo Kick + Tom, o un sinte con su octava).
-- **Sample propio:** carga un audio de hasta 8 segundos. Se guarda en este móvil.
 - **Mis kits guardados:** guarda y recupera tus ajustes de baterías.
 - **SUB y sintes:** onda (Sin, Tri, Saw, Sqr), tono y escala, y **Capa +1 octava**.
 - **Modelo de sonido (baterías):** cada batería puede cambiar de timbre sin cambiar de canal. **Kick:** Clásico, Duro (más pegada y clic), Largo (más grave y con cola), Rumble (cola grave que respira al tempo entre golpes), Distorsión (roto por arriba, con el grave limpio) o House (corto y redondo). Un golpe nuevo corta la cola del anterior. **Snare:** Clásico o Rimshot. **Hat y Open:** Metal o Ruido (más suave). **Tom:** Tom o Cencerro. Clásico, Metal y Tom son los sonidos de partida. El modelo viaja con el proyecto; si el canal tiene un sample propio, suena el sample.
-- **Kits y presets:** además de Original, 808, 909, Lo-fi, Seco y Techno hay cuatro kits nuevos (**Hard, Industrial, Minimal y Dub**) que también eligen el modelo de cada batería. Sub, Acid, Stab y Lead tienen tres presets nuevos cada uno.
+- **Modelo de sonido (sintes):** **SUB:** Clásico, Rumble, Reese, FM u Órgano. **STAB y LEAD:** además del clásico, FM, Supersaw, Órgano, Piano, Pad y Ruido; los nombres de los mandos cambian con cada uno. **ACID** tiene filtro estilo 303 y un mando propio de **Distorsión**.
+- **Acorde (STAB):** cada nota suena como el acorde que elijas.
 
-### 8.3 Mixer y Master
+#### Biblioteca de sonidos
+
+La tarjeta **Sonidos** tiene 109 sonidos listos, entre 8 y 15 por canal.
+
+![Tarjeta Sonidos en Canal](manual/img/11b-sonidos.jpg)
+
+- Filtra por estilo (**Duro, Acid, Lento, House**) o por favoritos (la estrella).
+- Tocar un sonido lo pone y lo hace sonar, también con la música en marcha.
+- **Volver al sonido anterior** recupera el que tenías antes de probar.
+
+#### Samples propios
+
+![Editor de sample](manual/img/11c-sample.jpg)
+
+- **Cargar audio:** hasta 30 segundos, en cualquier canal. En SUB, ACID, STAB y LEAD el sample sigue las notas.
+- **Grabar micro:** hasta 30 segundos. El navegador pide permiso la primera vez.
+- **Muestrear patrón:** convierte lo que suena en un sample que hace bucle exacto.
+- **Editor:** inicio, final, semitonos, invertir y bucle. No modifica el audio original.
+- **Mi biblioteca:** cada audio se guarda una vez en este móvil y sirve para cualquier canal y proyecto.
+
+### 9.3 Mixer y Master
 
 El módulo **Mixer** muestra los canales. El módulo **Master** reúne los medidores de salida, la placa del master con sus ajustes, el limitador y la exportación de audio.
 
@@ -262,7 +326,8 @@ El módulo **Mixer** muestra los canales. El módulo **Master** reúne los medid
 - **NIVEL y PICO:** el pico es el valor más alto que ha pasado por el master desde la última vez. El botón **↺** lo reinicia. Solo mide con el módulo Mixer o Master abierto.
 - **Abrir el EQ del master:** lleva al ecualizador con el master ya elegido.
 - **Exportar audio:** elige 1, 2, 4 u 8 vueltas, **16 o 24 bits**, y pulsa **Exportar WAV**. Se calcula al instante, sin cortes, a la frecuencia de tu móvil; debajo sale el volumen (LUFS) y el pico del archivo. 16 bits lleva dither; 24 bits es para seguir trabajando el audio en otro programa.
-- **Grabar en tiempo real (.webm):** graba lo que suena mientras suena.
+- **Exportar pistas separadas (ZIP):** un WAV por canal, todos con el mismo inicio y duración, para mezclarlos en otro programa. Llevan el EQ, los envíos y el sidechain de cada canal, pero no los efectos ni el volumen del Master.
+- **Grabar en tiempo real (.webm):** graba lo que suena mientras suena, con los efectos de Directo.
 
 **Canales.** Baterías y Sintes tienen cada uno su tira:
 
@@ -272,7 +337,7 @@ El módulo **Mixer** muestra los canales. El módulo **Master** reúne los medid
 - **Toca el nombre** para abrir ese canal en Groove, con el panel Sonido en Canal.
 - **Doble toque** en un fader o en el pan lo reinicia.
 
-### 8.4 FX
+### 9.4 FX
 
 El módulo **FX** tiene dos vistas: **Efectos** y **Ecualizador**. Los efectos se organizan como una cadena de módulos.
 
@@ -288,7 +353,7 @@ El módulo **FX** tiene dos vistas: **Efectos** y **Ecualizador**. Los efectos s
 - **Master:** filtros (con **Resonancia LP** y **Resonancia HP**), medios, brillo, ancho estéreo, drive, swing, humanizar, **Limitador: techo**, **Limitador: entrada**, **Pegada** y volumen.
 - **Doble toque** en un control lo devuelve a su valor. Por defecto el drive del master está en 0 % y la ganancia del compresor en 0 dB.
 
-### 8.5 EQ
+### 9.5 EQ
 
 El ecualizador, por canal y para el master. Está en **FX → Ecualizador**.
 
@@ -304,7 +369,7 @@ El ecualizador, por canal y para el master. Está en **FX → Ecualizador**.
 - **Sin bandas, sin filtros:** un canal sin bandas no gasta recursos. Al añadir o encender una banda, el bypass se apaga solo.
 - **EQ BYPASS** apaga toda la ecualización para comparar.
 
-## 9. Aspecto
+## 10. Aspecto
 
 Está en **Menú → Aspecto**. Cambia cómo se ve la app y da acceso a este manual.
 
@@ -314,11 +379,12 @@ Está en **Menú → Aspecto**. Cambia cómo se ve la app y da acceso a este man
 - **Fondo (chasis):** el tono del aparato: **Negro**, **Grafito**, **Azul noche**, **Gris acero** y **Plata** (claro, con letras oscuras). Se combina con cualquier color de luces. La pantalla y las ranuras de los controles siguen oscuras en todos. Se recuerda en este dispositivo; no viaja en el proyecto.
 - **Luces extra:** destellos al sonar en pads, nombres y pantalla. Gastan batería, así que viene **apagado**. Si el audio suena entrecortado, déjalo apagado.
 - **Audio:** **Rápido**, **Equilibrado** o **Estable**. Es el tamaño del búfer de audio: más búfer, más retraso al tocar pero menos cortes. El cambio se aplica **al recargar** la página.
+- **MIDI:** conecta un teclado o controlador. Las notas tocan el canal elegido y las del canal MIDI 10 tocan las baterías; con REC en Pads y Play en marcha, se graban. **Asignar mando:** mueve un control de la app y después el mando de tu controlador. Funciona en Chrome y Edge (Android y ordenador); en iPhone no.
 - **Ayuda · Abrir el manual:** el botón que abre este manual, al final de la pestaña.
 
 ![Al final de Aspecto está el botón del manual](manual/img/08b-aspecto-manual.jpg)
 
-## 10. Consejos y problemas habituales
+## 11. Consejos y problemas habituales
 
 **El audio se corta o chisporrotea.**
 - En Aspecto, pon **Audio: Estable** y recarga la página.
@@ -346,12 +412,12 @@ Está en **Menú → Aspecto**. Cambia cómo se ve la app y da acceso a este man
 - Apple no la permite en páginas web. Usa «Añadir a pantalla de inicio» desde el botón de compartir de Safari.
 
 **¿Se pierde mi trabajo?**
-- La app guarda sola en este móvil. Si cambias de móvil o borras los datos del navegador, **exporta un .json** o un código antes.
-- Los samples propios no entran en el .json ni en el código.
+- La app guarda sola en este móvil. Si cambias de móvil o borras los datos del navegador, haz antes una **Copia completa** (Menú → Proyecto).
+- Los samples propios no entran en el .json ni en el código; sí en el archivo **.pulso** y en la copia completa.
 
 **Me equivoqué con un deslizador o con un cambio.**
 - Usa **Deshacer** (la flecha). Guarda hasta 100 pasos de todo el proyecto.
 
 ---
 
-El código y el historial de cambios están en GitHub: <https://github.com/djsergiostylo/pulso-studio-claude>.
+El código y el historial de cambios están en GitHub: <https://github.com/djsergiostylo/Pulso-Studio-lab>.

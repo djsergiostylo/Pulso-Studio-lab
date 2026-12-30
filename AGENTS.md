@@ -1,7 +1,7 @@
 # Instrucciones para IA y editores de código
 
 Pulso Studio es una groovebox web para móvil (Web Audio, sin librerías). Interfaz en español.
-Archivos: `index.html`, `app.js` (toda la lógica), `styles.css`, `tools/` (scripts), `manual*` (manual con capturas), `versions/` (copias antiguas).
+Archivos: `index.html`, `app.js` (toda la lógica), `styles.css`, `sw.js` (uso sin conexión; no hace falta tocarlo al subir de versión), `tools/` (scripts), `manual*` (manual con capturas), `versions/` (copias antiguas).
 
 ## Cómo trabajar
 - El usuario trabaja casi siempre desde el móvil y no es programador experto: respuestas cortas, cambios pequeños, una tarea por versión.
@@ -23,7 +23,7 @@ Sigue la sección *Versionado* de [README.md](README.md). Siempre con `tools/bum
 - Escribe los archivos en **UTF-8 sin BOM** y sin pasar por `Set-Content` de PowerShell, que rompe los acentos. Los avisos "LF will be replaced by CRLF" de git son normales.
 
 ## Decisiones del usuario que se respetan
-- Navegación por módulos (v3.0): Groove, Synth, Mixer, FX (Efectos y Ecualizador), Master y Menú (Canción, Proyecto, Aspecto). El panel fijo "Sonido" (Macro y Canal) acompaña a Groove y Synth. Cada canal conserva su color en Canal, Mixer y EQ.
+- Navegación por módulos (v3.0): Groove (vistas Todo, Pista, Pads y Directo), Synth, Mixer, FX (Efectos y Ecualizador), Master y Menú (Canción, Proyecto, Aspecto). El panel fijo "Sonido" (Macro y Canal) acompaña a Groove y Synth. Cada canal conserva su color en Canal, Mixer y EQ.
 - Diseño STYLO de hardware. En Aspecto se eligen por separado las **Luces** (Stylo, Acid, Hielo, Rojo 909; `data-skin`) y el **Fondo** del chasis (Negro, Grafito, Azul noche, Gris acero, Plata; `data-bg`, clave `bg` en `SAVE`). Son solo variables de color al final de `styles.css`. La pantalla y las ranuras siguen oscuras en todos los fondos. No se añaden más sin pedirlo.
 - Al reproducir solo se anima el cursor del secuenciador (luces extra apagadas por defecto), para gastar poco.
 - Botones y letras deben leerse bien en todas las carátulas (contraste mínimo 4,5:1).

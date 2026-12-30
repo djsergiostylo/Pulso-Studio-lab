@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0d0f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=3.17">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0d0f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=4.0">
 <title>Pulso Studio · Tu groovebox en el móvil</title>
 <meta name="description" content="Secuenciador de 16 pasos y pads para crear ritmos desde el móvil. Por Pulso Lab.">
 <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
     <div class="head">
       <div class="lcd" id="lcd" data-v="info" role="button" tabindex="0" aria-label="Cambiar pantalla: info, onda o espectro">
         <div class="l1" id="l1">■ KICK · PAT A</div>
-        <div class="big"><span id="lb">132</span><small>BPM</small><span class="ver" aria-label="Versión v3.17">v3.17</span></div>
+        <div class="big"><span id="lb">132</span><small>BPM</small><span class="ver" aria-label="Versión v4.0">v4.0</span></div>
         <div class="l2" id="l2">LISTO</div><div class="lsteps" id="lsteps" aria-hidden="true"></div><canvas id="scope" aria-hidden="true"></canvas><span class="md" id="md"></span><span class="ldots" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="lvol" id="lvol"><button type="button" id="lmute" aria-label="Silenciar" aria-pressed="false"><i data-ic="spk"></i></button><input id="lvr" type="range" min="0" max="100" step="1" value="100" aria-label="Volumen de escucha"><output id="lvo" for="lvr">100%</output></div>
       </div>
@@ -144,6 +144,7 @@
       <div class="card" id="saveCard">
         <h3>Guardar en este móvil</h3>
         <div class="saverow"><input id="pname" type="text" maxlength="40" placeholder="Nombre del proyecto" autocomplete="off"><button class="fn" id="psave"><i data-ic="save"></i> Guardar</button></div>
+        <p id="offSt" class="note" role="status"></p>
         <p id="saveState" class="note">Se guarda automáticamente en este dispositivo.</p>
         <div class="plist" id="plist"></div>
       </div>
@@ -181,6 +182,12 @@
         <button class="sk vt" id="latB"></button>
         <button class="sk vt" id="fadeB"></button>
       </div>
+      </div>
+      <div class="card" id="midCard">
+        <h3>MIDI</h3>
+        <div class="seg"><button type="button" id="midB" aria-pressed="false">MIDI: no</button><button type="button" id="midL" aria-pressed="false" disabled>Asignar mando</button><button type="button" id="midX" disabled>Borrar</button></div>
+        <p class="note" id="midSt" role="status"></p>
+        <p class="note">Las notas tocan el canal elegido; las del canal MIDI 10 tocan las baterías. Con REC en Pads y Play en marcha, se graban. "Asignar mando": mueve un control de la app y después el mando de tu controlador.</p>
       </div>
       <div class="card" id="kbdCard">
         <h3>Atajos de teclado</h3>
@@ -244,6 +251,7 @@
         <div class="seg" id="recN" role="group" aria-label="Vueltas a grabar"><button data-n="1">1 vuelta</button><button data-n="2">2</button><button data-n="4">4</button><button data-n="8">8</button></div>
         <div class="seg" id="wavBit" role="group" aria-label="Resolución del WAV"><button data-b="16">16 bits</button><button data-b="24">24 bits</button></div>
         <button class="fn" id="pwav">Exportar WAV (calidad máxima)</button>
+        <button class="fn" id="pstem">Exportar pistas separadas (ZIP)</button>
         <button class="fn" id="prec">● Grabar en tiempo real (.webm)</button>
         <p class="note">El WAV se calcula al instante, sin cortes, a la frecuencia de tu móvil (normalmente 48 kHz), en 16 o 24 bits.</p>
         <p class="note" id="wavStat" aria-live="polite" hidden></p>
@@ -364,6 +372,6 @@
   
 </main>
 
-<script src="./app.js?v=3.17"></script>
+<script src="./app.js?v=4.0"></script>
 
 </body></html>

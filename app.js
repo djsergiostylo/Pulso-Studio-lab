@@ -81,7 +81,7 @@ const migLim=so=>{if(!so||typeof so.lim!=='number'||so.limv===3)return;if(so.lim
 /* v3.4: Pegada (pun) sustituye al margen que antes quedaba sin usar. Los proyectos sin esa clave la reciben; lo que ya subían con la Entrada del limitador se descuenta para no sumar dos veces.
    El volumen del master ya no lleva el x0,9 oculto: 0 dB en pantalla son 0 dB; el valor de fábrica anterior (.8) pasa a 0 dB */
 const migPun=so=>{if(!so||typeof so.pun==='number')return;so.pun=clamp(.6-(+so.lig||0),0,1);if(typeof so.mvol==='number')so.mvol=so.mvol===.8?1:so.mvol*.9};
-const SAVE=['fav','bg','wbit','ovol','omute','scv','lat','xfade','dcomp','lights','snd','dockOpen','dockH','mfold','sb','awave','lwave','song','lanes','hum','mres','mhp','mhres','mmid','mmf','mair','mwid','aud','cho','flt','cr','cmp','bpm','swing','mdrive','mcut','pun','mvol','lim','lig','limv','root','scale','wave','layer','chain','chainSet','rev','dly','sc','skin','style','lcdv','ui3','meq'];
+const SAVE=['fav','midi','mmap','bg','wbit','ovol','omute','scv','lat','xfade','dcomp','lights','snd','dockOpen','dockH','mfold','sb','awave','lwave','song','lanes','hum','mres','mhp','mhres','mmid','mmf','mair','mwid','aud','cho','flt','cr','cmp','bpm','swing','mdrive','mcut','pun','mvol','lim','lig','limv','root','scale','wave','layer','chain','chainSet','rev','dly','sc','skin','style','lcdv','ui3','meq'];
 function saveMessage(t){const e=$('#saveState');if(e)e.textContent=t}
 /* guardar es costoso (JSON + localStorage): se agrupa en una sola escritura 400 ms después del último cambio y se fuerza al salir de la página */
 const saveNow=()=>{try{const s={};SAVE.forEach(k=>{s[k]=S[k]});localStorage.setItem('pulsostudio1',JSON.stringify({P:packP(P),C,S:s}));saveMessage('Guardado en este dispositivo · '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}))}catch(e){saveMessage('No se pudo guardar en este dispositivo')}};
@@ -500,7 +500,7 @@ function playStep(g,t,pi,spb){spb=spb||60/S.bpm/4;const p=P[pi],hum=S.hum||0;let
     if(hum){t0+=(Math.random()*2-1)*hum*.012;v*=1+(Math.random()*2-1)*hum*.22}
     if(i===ACI){const q=(st+1)%c.len;acHold=rt<2&&p.an[q]>=0&&p.asl[q]?1:0}
     let sv=null;if(L)for(const k of VLK)if(L[k]!=null){(sv||(sv={}))[k]=c[k];c[k]=L[k]}
-    for(let r=0;r<rt;r++){const tr=t0+r*spb/rt,vr=v*(r?1-.1*r:1);if(i<SUBI){drum(i,tr,vr,undefined,false,p.dn[i][st]);if(i===0)duck(tr)}else mel(i,note,tr,vr,!!ac,i===ACI&&!r&&!!p.asl[st])}
+    for(let r=0;r<rt;r++){const tr=t0+r*spb/rt,vr=v*(r?1-.1*r:1);if(i<SUBI){if(stemCh<0||stemCh===i)drum(i,tr,vr,undefined,false,p.dn[i][st]);if(i===0)duck(tr)}else if(stemCh<0||stemCh===i)mel(i,note,tr,vr,!!ac,i===ACI&&!r&&!!p.asl[st])}
     if(sv)Object.assign(c,sv);h|=1<<i}
   acHold=0;return h}
 function sched(g,t){const h=S.playPat>=0?playStep(g,t,S.playPat):0;queue.push({g,t,pp:S.playPat,h,b:S.song.on?Math.floor(g/16)%S.song.len:-1});if(queue.length>96)queue.splice(0,queue.length-96)}
@@ -1405,7 +1405,7 @@ async function saveFile(filename,data){if(!DL){if(EXT)dlBlob(filename,data);retu
   catch(e){const c=e&&e.code;flash(c==='declined'?'CANCELADO':c==='rate_limited'?'ESPERA UN MOMENTO':(c==='rejected_extension'||c==='extension_not_enabled')?'FORMATO NO PERMITIDO':'NO SE PUDO EXPORTAR')}}
 $('#pexp').addEventListener('click',()=>saveFile(fname()+'.json',JSON.stringify(project($('#pname').value.trim()||'Pulso Studio'),null,1)));
 $('#pimp').addEventListener('click',()=>$('#pfile').click());
-$('#pfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+$('#pfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;bMsg('');
   if(await isBak(f))return bakIn(f);try{const o=JSON.parse(await f.text());snap();loadProject(o);flash('CARGADO')}catch(err){flash('ARCHIVO NO VÁLIDO')}});
 /* v3.11 copia con audio (.pulso): 'PULSO1', longitud de la cabecera (uint32 LE), cabecera JSON y los audios seguidos. kind: 'project' o 'all' */
 const BMAG='PULSO1',isBak=async f=>{try{return await f.slice(0,6).text()===BMAG}catch(e){return false}},bMsg=t=>{const e=$('#bakSt');e.textContent=t;e.hidden=!t};
@@ -1495,14 +1495,25 @@ const fmtDb=v=>v==null||!isFinite(v)?'–':v.toFixed(1).replace('.',',').replace
 /* el limitador (3 ms) y el recorte 4x (según navegador) retrasan la señal: se mide con un impulso y se descuenta, para que el WAV empiece en el golpe y encaje en bucle */
 async function chainLat(sr){let n=Math.max(32,Math.round(sr*.003));if(Math.round(S.pun*100)>0)try{const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,x=new OC(1,2048,sr),b=x.createBuffer(1,2048,sr),z=x.createBufferSource(),w=x.createWaveShaper();b.getChannelData(0)[256]=.25;z.buffer=b;w.curve=new Float32Array([-1,0,1]);w.oversample='4x';z.connect(w);w.connect(x.destination);z.start(0);
   const d=(await new Promise((res,rej)=>{x.oncomplete=e=>res(e.renderedBuffer);const p=x.startRendering();if(p&&p.then)p.then(res,rej)})).getChannelData(0);let k=256,m=0;for(let i=0;i<2048;i++){const a=Math.abs(d[i]);if(a>m){m=a;k=i}}n+=Math.max(0,k-256)}catch(e){}return n}
-async function renderWav(loops,raw){const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OC)throw new Error('no offline');
+/* v4.0 pistas separadas: se calcula cada canal solo (con su EQ, envíos y sidechain, sin los efectos ni el volumen del Master), todas con el mismo inicio y largo */
+let stemCh=-1;
+function zipN(files){const te=new TextEncoder(),out=[],cd=[];let o=0,cs=0;for(const [name,data] of files){const nm=te.encode(name),c=crc32(data),sz=data.length,h=new Uint8Array(30+nm.length),v=new DataView(h.buffer);v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint16(12,33,true);v.setUint32(14,c,true);v.setUint32(18,sz,true);v.setUint32(22,sz,true);v.setUint16(26,nm.length,true);h.set(nm,30);
+    const d=new Uint8Array(46+nm.length),w=new DataView(d.buffer);w.setUint32(0,0x02014b50,true);w.setUint16(4,20,true);w.setUint16(6,20,true);w.setUint16(8,0x800,true);w.setUint16(14,33,true);w.setUint32(16,c,true);w.setUint32(20,sz,true);w.setUint32(24,sz,true);w.setUint16(28,nm.length,true);w.setUint32(42,o,true);d.set(nm,46);out.push(h,data);cd.push(d);o+=h.length+sz;cs+=d.length}
+  const e=new Uint8Array(22),x=new DataView(e.buffer);x.setUint32(0,0x06054b50,true);x.setUint16(8,files.length,true);x.setUint16(10,files.length,true);x.setUint32(12,cs,true);x.setUint32(16,o,true);return new Blob([...out,...cd,e],{type:'application/zip'})}
+let stOn=false;$('#pstem').addEventListener('click',async()=>{if(stOn||wavOn||!(DL||EXT))return;stOn=true;const b=$('#pstem'),t0=b.textContent;try{ensure();if(S.play)stop();const pats=S.song.on?[...new Set(S.song.bars.slice(0,S.song.len).filter(v=>v>=0))]:S.chain?S.chainSet.map((v,i)=>v?i:-1).filter(i=>i>=0):[S.pat],any=C.some(c=>c.solo),L=[];
+    for(let i=0;i<NCH;i++)if(!(C[i].mute||(any&&!C[i].solo))&&pats.some(k=>Array.from({length:NST},(_,q)=>velAt(P[k],i,q)).some(v=>v>0)))L.push([i,CH[i][0]]);if(S.song.on)LID.forEach((id,k)=>{if(LB[id]&&S.lanes[id].on.slice(0,S.song.len).some(Boolean))L.push([id,'Audio '+(k+1)])});
+    if(!L.length){flash('NO HAY NADA QUE EXPORTAR');return}const R=[];let pk=0;for(const [i,n] of L){b.textContent='Calculando '+n+' ('+(R.length+1)+' de '+L.length+')…';const x=await renderWav(recN,false,i);for(let c=0;c<2;c++){const d=x.getChannelData(c);for(let k=0;k<d.length;k++){const a=Math.abs(d[k]);if(a>pk)pk=a}}R.push([n,x])}
+    /* misma ganancia para todas: sumadas conservan la mezcla */const g=pk>0?Math.min(2,.89/pk):1,nm=fname(),F=R.map(([n,x],k)=>{for(let c=0;c<2;c++){const d=x.getChannelData(c);for(let q=0;q<d.length;q++)d[q]*=g}const w=toWav(x,0,S.wbit);return[String(k+1).padStart(2,'0')+' '+n+'.wav',w instanceof Uint8Array?w:new Uint8Array(w.buffer||w)]});
+    await saveFile(nm+' pistas.zip',zipN(F))}catch(e){flash('NO SE PUDO EXPORTAR')}finally{stOn=false;stemCh=-1;b.textContent=t0}});
+async function renderWav(loops,raw,stem){const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OC)throw new Error('no offline');
   const sr=LIVE?LIVE.sampleRate:48000,spb=60/S.bpm/4,song=S.song.on&&!raw,steps=(song?S.song.len:raw?loops*2:loops)*16,lead=.15,tail=raw?.1:1.5,off=new OC(2,Math.ceil((lead+steps*spb+tail)*sr),sr);await loadCr(off);
-  await warmAll(sr);const skip=Math.floor(lead*sr)+await chainLat(sr);const sv={ctx,M,chs,noise,subV,ohV,kikV,lastF,acV,lastAF};
-  try{ctx=off;M={};chs=[];subV=null;ohV=null;kikV=null;lastF=0;acV=null;lastAF=0;build();M.vol.disconnect(M.ana);
+  await warmAll(sr);const skip=Math.floor(lead*sr)+(stem!=null?0:await chainLat(sr));const sv={ctx,M,chs,noise,subV,ohV,kikV,lastF,acV,lastAF};
+  try{ctx=off;M={};chs=[];subV=null;ohV=null;kikV=null;lastF=0;acV=null;lastAF=0;build();M.vol.disconnect(M.ana);if(stem!=null){stemCh=typeof stem==='number'?stem:99;M.in.disconnect();M.in.gain.value=.5;M.in.connect(ctx.destination);chs.forEach((c,j)=>{if(j!==stem)c.pan.disconnect()});LID.forEach(id=>{if(id!==stem)M.lg[id].disconnect()})}
     let pp=S.pat;for(let g=0;g<steps;g++){if(!raw)pp=patFor(g,pp);const t=lead+g*spb;if(song&&g%16===0)lanesAt(Math.floor(g/16)%S.song.len,t,off);
       if(pp>=0)playStep(g,t+((g%2)?S.swing*spb*.4:0),pp,spb)}}
-  finally{({ctx,M,chs,noise,subV,ohV,kikV,lastF,acV,lastAF}=sv)}
+  finally{stemCh=-1;({ctx,M,chs,noise,subV,ohV,kikV,lastF,acV,lastAF}=sv)}
   const buf=await new Promise((res,rej)=>{off.oncomplete=e=>res(e.renderedBuffer);const p=off.startRendering();if(p&&p.then)p.then(res,rej)});
+  if(stem!=null){const n=buf.length-skip,x=new AudioBuffer({numberOfChannels:2,length:n,sampleRate:sr}),f=Math.floor(.05*sr);for(let c=0;c<2;c++){const d=x.getChannelData(c);d.set(buf.getChannelData(c).subarray(skip));for(let i=0;i<f;i++)d[n-1-i]*=i/f}return x}
   if(raw){/* segunda vuelta: ya trae dentro las colas de la primera, y así el bucle encaja */const n=Math.round(steps/2*spb*sr),x=new AudioBuffer({numberOfChannels:2,length:n,sampleRate:sr}),f=Math.floor(.0015*sr);for(let c=0;c<2;c++){const d=x.getChannelData(c);d.set(buf.getChannelData(c).subarray(skip+n,skip+2*n));for(let i=0;i<f;i++){d[i]*=i/f;d[n-1-i]*=i/f}}return toWav(x,0,16)}
   const n=buf.length,fade=Math.floor(.05*sr);for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<fade;i++)d[n-1-i]*=i/fade}
   try{wavStat=wavStats(buf,skip)}catch(e){wavStat=null}
@@ -1565,6 +1576,22 @@ window.addEventListener('blur',pfAll);document.addEventListener('visibilitychang
 $('#dirM').innerHTML=CH.map((c,i)=>`<button type="button" data-i="${i}" style="--c:${CHC[i]}" aria-label="Silenciar ${c[0]}">${c[1]}</button>`).join('');
 $('#dirM').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();toggleMS(+b.dataset.i,'m')});
 function paintDir(){if(S.tab!=='dir')return;const any=C.some(c=>c.solo);$$('#dirM button').forEach((b,i)=>b.setAttribute('aria-pressed',!(C[i].mute||(any&&!C[i].solo))))}
+/* ---------- MIDI (v4.0): notas y mandos de un teclado o controlador, donde el navegador lo permita ---------- */
+let midiA=null,midLearn=0,midSel=null;const MGM={35:0,36:0,37:1,38:1,40:1,39:2,42:3,44:3,46:4,49:4,51:4,41:5,43:5,45:5,47:5,48:5,50:5},MDEF={74:'k_c_tn',71:'k_c_br',72:'k_c_dc',91:'k_c_rev',93:'k_c_dly',7:'lvr'};
+const midSt=t=>{$('#midSt').textContent=t};
+function midNote(ch,n,v){if(!ensure())return;const t=ctx.currentTime+.002,vv=.3+v/127*.75;let i,off=0;if(ch===9){i=MGM[n];if(i==null)return}else if(!MEL(S.ch)&&ch===0&&DTAB.includes(S.tab)&&S.tab!=='roll'&&!padMel){i=S.ch;off=clamp(n-60,-24,24)}else{i=melCh();off=n-NBASE[i]-S.root;while(off<0)off+=12;while(off>24)off-=12}
+  if(i<SUBI){drum(i,t,vv,undefined,false,off)}else mel(i,off,t,vv,v>115,false);padRecord(i,off);const b=$$('#pads .pad')[i];if(b&&S.tab==='pads'&&!padMel){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),110)}}
+function midCC(ch,cc,v){const k=ch+':'+cc;if(midLearn===2&&midSel){S.mmap[k]=midSel;const l=document.querySelector('label[for="'+midSel+'"]');midLearn=0;midSel=null;paintMidi();midSt('Asignado al mando '+cc+': '+(l?l.firstChild.textContent.trim():'control')+'.');save();return}
+  const el=document.getElementById(S.mmap[k]||MDEF[cc]||'');if(!el||el.type!=='range')return;const a=+el.min,b=+el.max;el.value=a+(b-a)*v/127;el.dispatchEvent(new Event('input',{bubbles:true}));if(mrB){clearTimeout(midCC.t);midCC.t=setTimeout(mrEnd,350)}}
+function midMsg(e){const [s,a,b]=e.data,t=s&0xf0,ch=s&15;if(t===0x90&&b>0)midNote(ch,a,b);else if(t===0xb0)midCC(ch,a,b);else if(s===0xfa||s===0xfb){if(!S.play)$('#play').click()}else if(s===0xfc){if(S.play)$('#stopb').click()}}
+function midBind(){if(!midiA)return;const n=[];midiA.inputs.forEach(i=>{i.onmidimessage=S.midi?midMsg:null;if(i.state!=='disconnected')n.push(i.name||'MIDI')});if(S.midi)midSt(n.length?'Conectado: '+n.join(', ')+'.':'MIDI activado. Conecta un teclado o controlador.')}
+async function midOn(q){if(!navigator.requestMIDIAccess){midSt('Este navegador no admite MIDI. Funciona en Chrome y Edge (Android y ordenador).');S.midi=false;paintMidi();return}try{midiA=midiA||await navigator.requestMIDIAccess();midiA.onstatechange=midBind;midBind()}catch(e){S.midi=false;midSt(q?'':'El navegador no ha dado permiso para usar MIDI.')}paintMidi()}
+function paintMidi(){$('#midB').setAttribute('aria-pressed',!!S.midi);$('#midB').textContent=S.midi?'MIDI: sí':'MIDI: no';$('#midL').disabled=!S.midi;$('#midL').setAttribute('aria-pressed',midLearn>0);$('#midX').disabled=!Object.keys(S.mmap).length;document.documentElement.toggleAttribute('data-learn',midLearn===1)}
+$('#midB').addEventListener('click',()=>{S.midi=!S.midi;save();if(S.midi)midOn();else{midBind();midSt('');paintMidi()}});
+$('#midL').addEventListener('click',()=>{midLearn=midLearn?0:1;midSel=null;paintMidi();if(midLearn){midSt('Ve a la pantalla que quieras y mueve un control.');flash('MUEVE UN CONTROL DE LA APP')}});
+$('#midX').addEventListener('click',()=>{S.mmap={};paintMidi();save();midSt('Asignaciones borradas: vuelven las de fábrica.')});
+document.addEventListener('input',e=>{if(midLearn!==1||!e.isTrusted||e.target.type!=='range'||!e.target.id)return;midSel=e.target.id;midLearn=2;paintMidi();flash('AHORA MUEVE EL MANDO MIDI')},true);
+if(!S.mmap||typeof S.mmap!=='object')S.mmap={};paintMidi();if(S.midi)midOn(true);
 /* ---------- PIANO ROLL: una nota por paso y pista melodica; mismas notas que la fila NOTA ---------- */
 let rollOct=0,rollPg=0,rollPh=-1,rollDrag=null,rollLast=null,rollXY=[0,0],rollVel=2;const VNAME=['','SUAVE · 45%','NORMAL · 75%','FUERTE · 100%'];
 function rollChips(){const el=$('#rollSnd');el.innerHTML=CH.map((c,i)=>`<button type="button" data-i="${i}" style="--c:${CHC[i]}" aria-pressed="${S.ch===i}">${c[1]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;setCh(+b.dataset.i);updLcd();rollPg=0;renderRoll()}}
@@ -1714,4 +1741,6 @@ $('#t-song').addEventListener('input',e=>{const id=e.target.dataset.lv;if(!id)re
 function upd(){updLcd();renderChips();renderNotes();updGrid();renderPbar();updSteppers();if(S.tab==='roll')renderRoll()}
 rs.value=S.root;ss.value=S.scale;
 paintEqStyle();renderKits();buildMix();buildDock();renderFx();renderMsBar();renderMixLim();renderMstFx();renderCanal();bgSet(S.bg);upd();setLcd(S.lcdv);showTab(S.tab);setTimeout(fromHash,0);histCur=histSer();hBtn();
+/* v4.0 sin conexión: sw.js guarda la app. No se activa dentro de otras páginas ni al abrir el archivo suelto */
+if('serviceWorker'in navigator&&!window.claude&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window)addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(g=>{const f=()=>performance.getEntriesByType('resource').map(x=>x.name).filter(x=>/fonts\.(googleapis|gstatic)\.com/.test(x));const go=()=>{g.active&&g.active.postMessage({fonts:f()});const o=$('#offSt');if(o)o.textContent='Lista para usarse sin conexión.'};(document.fonts&&document.fonts.ready||Promise.resolve()).then(go)}).catch(()=>{})});
 })();

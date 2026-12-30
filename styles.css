@@ -1240,3 +1240,8 @@ body{padding:0;overflow:hidden}.wrap{max-width:none;margin:0;gap:0}
 .dirm{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.dirm button{min-height:40px;border:1px solid var(--ln);border-radius:5px;background:var(--key);color:var(--fg);font-family:var(--disp);font-size:11.5px;font-weight:700;text-decoration:line-through;opacity:.75}.dirm button[aria-pressed="true"]{background:var(--c);color:#0b0f17;text-decoration:none;opacity:1}
 @media (orientation:landscape) and (max-height:540px) and (min-width:600px){.pf{height:18dvh}.dirm{grid-template-columns:repeat(10,1fr)}.dirm button{font-size:10px;padding:0}#subs button{letter-spacing:0;font-size:10px;padding:0 2px}}
 @media (max-width:480px){#subs button{letter-spacing:.04em;padding:0 4px}}
+/* ---------- v4.0 ---------- */
+:root[data-learn] input[type="range"]{outline:2px dashed var(--on);outline-offset:3px}#midSt:empty,#offSt:empty{display:none}
+:root:is([data-bg="acero"],[data-bg="plata"]) .mc .nm2{color:color-mix(in srgb,var(--c) 40%,var(--fg))}:root #rollVo{color:var(--fg)}
+:root .trans .seg .val small{opacity:.9}
+:root[data-bg="plata"] .mc .nm2{color:var(--fg)}

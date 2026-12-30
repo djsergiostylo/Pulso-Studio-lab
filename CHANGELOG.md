@@ -709,6 +709,15 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - No salen en el WAV exportado; sí en la grabación en tiempo real.
 - Para revertir: git revert del commit v3.17.
 
+## v4.0 (2026-12-30) — Claude
+- **Sin conexión**: después de abrirla una vez con internet, la app se abre y suena sin red (sw.js). Con internet siempre se pide lo último, así que las versiones nuevas llegan igual que antes.
+- **MIDI** (Menú, Aspecto): tocar y grabar con un teclado, baterías por el canal 10, Play y Stop, y asignar cualquier mando a cualquier control. En iPhone el navegador no lo permite.
+- **Pistas separadas**: un ZIP con un WAV por canal, todos alineados y del mismo largo, con su EQ, envíos y sidechain.
+- Contraste corregido en los nombres del Mixer con los fondos Gris acero y Plata, y en la etiqueta TAP.
+- Manual rehecho para todo lo nuevo desde la v3.4, con capturas de Pista, Directo, Sonidos, Samples, horizontal y ordenador.
+- Comprobado: abrir y reproducir sin red, llegada de una versión nueva con una copia vieja guardada, un teclado MIDI simulado y 7 pistas exportadas del mismo largo. Falta probarlo con un controlador y un móvil reales.
+- Para revertir: git revert del commit v4.0.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.

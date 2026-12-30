@@ -45,6 +45,13 @@ const PORT = 9333, sleep = ms => new Promise(r => setTimeout(r, ms));
   await ev(`document.querySelector('#modeB').click()`); await sleep(500);
   await shot('04-modos.jpg');
   await load();
+  await ev(`(async()=>{await go('groove','trk','closed');$$('#tch button').find(b=>b.textContent==='ACID').click();await wait(200);window.scrollTo(0,0)})()`);
+  const st = await ev(`(()=>{const r=$$('#tg .step')[3].getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`), mouse = type => send('Input.dispatchMouseEvent', { type, x: st.x, y: st.y, button: 'left', clickCount: 1 });
+  await mouse('mousePressed'); await sleep(700); await mouse('mouseReleased');
+  await ev(`(async()=>{await wait(200);const k=document.querySelector('#lk_tn');k.value=80;k.dispatchEvent(new Event('input',{bubbles:true}));await wait(200);window.scrollTo(0,0)})()`);
+  await shot('03b-pista.jpg');
+  await load(); await ev('localStorage.clear()'); await load();
+  await ev(`go('groove','dir','closed')`); await shot('05e-directo.jpg');
 
   // 2. Pads y piano roll
   await ev(`go('groove','pads','closed')`); await shot('05-pads.jpg');
@@ -67,6 +74,10 @@ const PORT = 9333, sleep = ms => new Promise(r => setTimeout(r, ms));
   await dock('macro'); await shot('09-macro.jpg');
   await ev(`(async()=>{const b=document.querySelector('#sndBody');b.scrollTop=b.scrollHeight;await wait(300)})()`); await shot('10-macro-ajustes.jpg');
   await dock('canal'); await shot('11-canal.jpg');
+  await ev(`(async()=>{const b=document.querySelector('#sndBody'),c=document.querySelector('#libCard');b.scrollTop+=c.getBoundingClientRect().top-b.getBoundingClientRect().top-8;await wait(300)})()`); await shot('11b-sonidos.jpg');
+  await ev(`(async()=>{const c=new OfflineAudioContext(1,48000,48000),n=48000,w=new DataView(new ArrayBuffer(44+n*2)),t=(o,s)=>[...s].forEach((x,i)=>w.setUint8(o+i,x.charCodeAt(0)));t(0,'RIFF');w.setUint32(4,36+n*2,true);t(8,'WAVEfmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);w.setUint32(24,48000,true);w.setUint32(28,96000,true);w.setUint16(32,2,true);w.setUint16(34,16,true);t(36,'data');w.setUint32(40,n*2,true);for(let i=0;i<n;i++)w.setInt16(44+i*2,Math.sin(i/30)*Math.exp(-i/9000)*26000,true);
+    const d=new DataTransfer();d.items.add(new File([w.buffer],'Mi golpe.wav',{type:'audio/wav'}));const f=document.querySelector('#smpF');f.files=d.files;f.dispatchEvent(new Event('change',{bubbles:true}));await wait(1200);const s=document.querySelector('#smpx');s.open=true;await wait(300);const b=document.querySelector('#sndBody');b.scrollTop+=s.getBoundingClientRect().top-b.getBoundingClientRect().top-8;await wait(400)})()`); await shot('11c-sample.jpg');
+  await load(); await ev('localStorage.clear()'); await load();
   // 5. Módulos Mixer, Master y FX (pantalla completa)
   const top = sel => `(async()=>{window.scrollTo(0,document.querySelector('${sel}').getBoundingClientRect().top+scrollY-150);await wait(300)})()`;
   await ev(`go('mixer')`); await ev(`(async()=>{document.querySelector('#play').click();await wait(2600)})()`);
@@ -78,6 +89,10 @@ const PORT = 9333, sleep = ms => new Promise(r => setTimeout(r, ms));
   await shot('13-fx.jpg');
   await ev(`go('fx','eq')`); await sleep(300);
   await shot('14-eq.jpg');
+
+  // 6. Horizontal y ordenador
+  await send('Emulation.setDeviceMetricsOverride', { width: 844, height: 390, deviceScaleFactor: 2, mobile: true }); await load(); await ev(`go('groove','seq')`); await sleep(400); await shot('15-horizontal.jpg');
+  await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 720, deviceScaleFactor: 1.5, mobile: false }); await load(); await ev(`go('groove','seq')`); await sleep(400); await shot('16-ordenador.jpg');
 
   ws.close(); ch.kill();
   try { fs.rmSync(prof, { recursive: true, force: true }) } catch (e) {}
