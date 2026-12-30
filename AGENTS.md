@@ -9,6 +9,9 @@ Archivos: `index.html`, `app.js` (toda la lógica), `styles.css`, `tools/` (scri
 - Prueba a 390 y 360 px de ancho, sin errores en consola, y sin letras desbordadas en la fila de transporte.
 - Para probar en local: `python -m http.server` en la carpeta del proyecto. El navegador cachea `app.js?v=X.Y`: recarga con fetch `cache:'reload'` o cambia la versión.
 
+## Plan
+Antes de empezar una versión, lee [PLAN.md](PLAN.md): orden, criterios y control de calidad. Al terminarla, actualiza allí el estado, la línea "Ahora" y el registro.
+
 ## Versiones
 Sigue la sección *Versionado* de [README.md](README.md). Siempre con `tools/bump-version.py`; nunca edites la versión a mano. Sube con `git push <remoto> main --tags` al repositorio Pulso-Studio-lab. No uses `push --force` y no toques el repositorio antiguo `pulso-studio`.
 

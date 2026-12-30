@@ -10,7 +10,7 @@ Abre `index.html` en Chrome. Para publicarlo: GitHub → Settings → Pages → 
 - **En la app:** **Menú** → **Aspecto** → **Abrir el manual** (carga `manual.html`, que lee `MANUAL.md`).
 - Las capturas están en `manual/img/`. Al cambiar la interfaz hay que rehacerlas y actualizar `MANUAL.md`.
 
-El historial de versiones está en [CHANGELOG.md](CHANGELOG.md).
+El historial de versiones está en [CHANGELOG.md](CHANGELOG.md). Lo que viene, con su estado, está en [PLAN.md](PLAN.md).
 
 ## Versionado (leer antes de subir una versión)
 

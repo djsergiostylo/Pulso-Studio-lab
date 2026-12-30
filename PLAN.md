@@ -1,0 +1,129 @@
+# Plan de Pulso Studio: de v3.3 a v4.0
+
+Documento vivo: qué se va a hacer, en qué orden, cómo se sabe que está bien y en qué punto vamos.
+Lo ya publicado se detalla en [CHANGELOG.md](CHANGELOG.md).
+
+**Ahora:** plan escrito, sin cambios en la app. **Siguiente:** v3.4 (pendiente de visto bueno).
+
+## Objetivo
+
+Que alguien que trabaja a diario con Ableton, Push o FL Studio se quede impresionado:
+
+1. **Al darle a Play**, suena con pegada y con carácter propio.
+2. **A los 30 segundos**, ya está tocando sin leer instrucciones.
+3. **A los 5 minutos**, el patrón evoluciona y no parece un bucle.
+4. **En directo**, responde al dedo, no se corta y no pierde nada.
+
+## Para quién y para qué
+
+Recogido de lo hablado con el usuario. Si algo no es correcto, se corrige aquí primero.
+
+- **Estilo:** techno contundente, duro y rápido. También más lento, y con salida hacia house.
+- **Uso:** tocar en directo y guardar samples propios.
+- **Pantallas:** móvil primero, en vertical y en horizontal. En ordenador, bien colocado y dimensionado.
+- **Sonido:** más calidad, más instrumentos y más sintetizadores. Los proyectos guardados pueden sonar distinto, pero deben abrirse sin perder datos.
+
+## Punto de partida (v3.3)
+
+| Qué | Valor | Cómo se obtuvo |
+|---|---|---|
+| Nivel del patrón inicial | −19,3 LUFS, pico −5,5 dBFS | Dato "Último WAV" al exportar |
+| Tamaño de un paso | 17 × 41 px | Pantalla de 390 px de ancho |
+| Letra más pequeña | 7 a 8 px | Módulos Mixer, FX, Master y Menú |
+| Patrones | 4 (A a D) | |
+| Notas por paso | 1 por pista | |
+| Samples propios | Solo en las 6 baterías, 8 s máximo | |
+| Ordenador | Columna de 760 px centrada | Pantalla de 1440 px |
+
+## Hoja de ruta
+
+Estados: ⬜ pendiente · 🔨 en curso · 👂 falta que el usuario lo escuche o lo pruebe · ✅ terminado
+
+### Fase 1 · Sonido
+
+| Estado | Versión | Qué se hace | Terminado cuando |
+|---|---|---|---|
+| ⬜ | 3.4 | **Bombo y pegada.** Bombos duro, rumble, distorsionado y house. Más nivel con saturación, compresión y limitador | El patrón inicial exporta entre −9 y −10 LUFS, con pico máximo de −1 dBFS, y el bombo no pierde pegada en la comparación |
+| ⬜ | 3.5 | **Baterías.** Hats, clap, caja y percusión nuevos, con variación entre golpes | 16 hats seguidos no suenan a copia, y cada voz se distingue en la mezcla |
+| ⬜ | 3.6 | **Acid y bajo.** Filtro estilo 303, distorsión propia, bajo rumble | La resonancia alta canta sin saltos de volumen, y slide y acento se notan |
+| ⬜ | 3.7 | **Sintetizadores.** FM, supersaw, órgano, piano house, pads y ruido, a elegir en Stab y Lead | Cada motor tiene sus controles y se guarda en el proyecto |
+| ⬜ | 3.8 | **Biblioteca.** Unos 100 sonidos por estilo e instrumento, escucha previa y favoritos. Kits de techno duro, acid, lento y house | Se encuentra y se cambia un sonido sin parar la música |
+
+### Fase 2 · Samples propios
+
+| Estado | Versión | Qué se hace | Terminado cuando |
+|---|---|---|---|
+| ⬜ | 3.9 | **Biblioteca propia.** Lista con nombres, disponible en cualquier proyecto | Un sample cargado una vez se usa en otro proyecto |
+| ⬜ | 3.10 | **Grabar y editar.** Micro o la propia app; recortar, invertir, afinar y bucle | Se graba, se recorta y se coloca en una pista sin salir de la app |
+| ⬜ | 3.11 | **Copia de seguridad.** Proyecto y samples en un solo archivo | El archivo se abre en otro móvil y suena igual |
+
+### Fase 3 · Pantalla
+
+| Estado | Versión | Qué se hace | Terminado cuando |
+|---|---|---|---|
+| ⬜ | 3.12 | **Móvil vertical.** Vista de pista con 2 filas de 8 pasos grandes, iconos propios, menos adornos, ayuda en "?" | Pasos de unos 40 px o más en la vista de pista a 360 px, y ninguna letra menor de 10 px |
+| ⬜ | 3.13 | **Móvil horizontal.** Secuenciador a lo ancho y controles a un lado | Groove se usa entero sin scroll en 844 × 390 |
+| ⬜ | 3.14 | **Ordenador.** Secuenciador, sonido y mixer a la vez, con atajos de teclado | Aprovecha el ancho a 1280 y 1440 px sin cambiar de módulo para lo básico |
+
+### Fase 4 · Directo
+
+| Estado | Versión | Qué se hace | Terminado cuando |
+|---|---|---|---|
+| ⬜ | 3.15 | **16 patrones**, con cambio a compás | Los proyectos de 4 patrones se abren igual, y el cambio entra a tiempo |
+| ⬜ | 3.16 | **Movimiento por paso.** Mantener un paso y girar un control solo para él. Grabar movimientos | El movimiento se ve en el paso, se borra fácil y sale igual en el WAV |
+| ⬜ | 3.17 | **Efectos de directo.** Repetición, corte, filtro y eco mientras se mantiene el dedo | Al soltar vuelve al sonido normal, a tiempo y sin clics |
+| ⬜ | 4.0 | **Listo para tocar.** Sin internet, MIDI donde el navegador lo permita y pistas separadas en WAV | Se abre en modo avión, y las pistas exportadas quedan alineadas |
+
+Si una versión resulta demasiado grande, se divide y se actualiza esta tabla. Una versión sigue siendo un solo cambio.
+
+## Control de calidad de cada versión
+
+**Sonido**
+- [ ] Audio de antes y después igualado en volumen: más fuerte no cuenta como mejor.
+- [ ] LUFS y pico medidos y anotados en el registro.
+- [ ] Sin clics, cortes ni distorsión no buscada. Lo que suena en vivo coincide con el WAV.
+- [ ] Escuchado por el usuario en altavoz de móvil y en auriculares. La IA mide, pero no juzga de oído.
+
+**Pantalla**
+- [ ] Probado a 390 y 360 px, y desde la v3.13 también en horizontal y en ordenador.
+- [ ] Sin errores en consola ni letras desbordadas. Contraste mínimo de 4,5:1 en todas las luces y fondos.
+
+**Datos y rendimiento**
+- [ ] Se abren un proyecto guardado, un `.json` y un código `PS1:` anteriores.
+- [ ] Los datos nuevos tienen migración en `fixP` / `fixSong` y están en `SAVE` o `PROJ`, según corresponda.
+- [ ] Sin cortes en un móvil real con todas las pistas sonando.
+
+**Cierre**
+- [ ] Pasos de la sección *Versionado* de [README.md](README.md).
+- [ ] Manual y capturas rehechos si cambia la interfaz.
+- [ ] Estado de la tabla, línea "Ahora" y registro de este documento actualizados.
+
+## Lo que no cambia
+
+- Diseño STYLO, color de cada canal y los 6 módulos: Groove, Synth, Mixer, FX, Master y Menú.
+- Sin librerías externas.
+- Sin perder proyectos: se puede cambiar cómo suenan, nunca borrar o dejar de abrir sus datos.
+
+## Riesgos
+
+| Riesgo | Qué se hace |
+|---|---|
+| Más calidad gasta más batería o provoca cortes | Preparar los sonidos por adelantado, como ya hacen las baterías, y probar en móvil real |
+| Más nivel aplasta la mezcla | Comparar a igual volumen y dejar margen al bombo |
+| Los samples llenan la memoria del móvil | Mostrar el espacio usado y ofrecer copia de seguridad |
+| El navegador borra datos guardados | Pedir almacenamiento persistente y recordar la copia |
+| MIDI no disponible en algunos navegadores | Es un extra: todo debe funcionar sin él |
+
+## Decisiones
+
+| Fecha | Decisión |
+|---|---|
+| 2026-12-30 | Se empieza por el sonido, después samples, pantalla y directo |
+
+## Registro de avances
+
+Una línea por versión publicada, la más reciente arriba.
+
+| Fecha | Versión | Resultado y medidas | Opinión del usuario |
+|---|---|---|---|
+| 2026-12-30 | Plan | Documento creado. Medidas de partida tomadas en v3.3 | |
