@@ -24,7 +24,8 @@ Sigue la sección *Versionado* de [README.md](README.md). Siempre con `tools/bum
 
 ## Decisiones del usuario que se respetan
 - Navegación por módulos (v3.0): Groove (vistas Todo, Pista, Pads y Directo), Synth, Mixer, FX (Efectos y Ecualizador), Master y Menú (Canción, Proyecto, Aspecto). El panel fijo "Sonido" (Macro y Canal) acompaña a Groove y Synth. Cada canal conserva su color en Canal, Mixer y EQ.
-- Diseño STYLO de hardware. En Aspecto se eligen por separado las **Luces** (Stylo, Acid, Hielo, Rojo 909; `data-skin`) y el **Fondo** del chasis (Negro, Grafito, Azul noche, Gris acero, Plata; `data-bg`, clave `bg` en `SAVE`). Son solo variables de color al final de `styles.css`. La pantalla y las ranuras siguen oscuras en todos los fondos. No se añaden más sin pedirlo.
+- Diseño de fábrica desde la v4.1: **Obsidiana**, híbrido de DAW móvil y hardware (letra JetBrains Mono, knobs, faders con ranura, medidores de LED verdes, espectro violeta, ámbar en Directo). Los knobs son los mismos `<input type=range>` con clase `kn`: no los sustituyas por otro elemento.
+- En Aspecto se eligen por separado las **Luces** (Obsidiana, Stylo, Acid, Hielo, Rojo 909; `data-skin`) y el **Fondo** del chasis (Obsidiana, Negro, Grafito, Azul noche, Gris acero, Plata; `data-bg`, clave `bg` en `SAVE`). Son solo variables de color en `styles.css`. La pantalla y las ranuras siguen oscuras en todos los fondos. No se añaden más sin pedirlo.
 - Al reproducir solo se anima el cursor del secuenciador (luces extra apagadas por defecto), para gastar poco.
 - Botones y letras deben leerse bien en todas las carátulas (contraste mínimo 4,5:1).
 - Si cambias la interfaz, rehaz las capturas de `manual/img/` (script `tools/capturas-manual.js`) y actualiza `MANUAL.md`.

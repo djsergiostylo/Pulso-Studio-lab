@@ -718,6 +718,17 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Comprobado: abrir y reproducir sin red, llegada de una versión nueva con una copia vieja guardada, un teclado MIDI simulado y 7 pistas exportadas del mismo largo. Falta probarlo con un controlador y un móvil reales.
 - Para revertir: git revert del commit v4.0.
 
+## v4.1 (2026-12-30) — Claude
+- Aspecto nuevo de fábrica: fondo obsidiana, tarjetas con borde de cristal ahumado, textura de aluminio mate y letra JetBrains Mono con números de ancho fijo.
+- **Knobs**: los ajustes de Canal, FX, Master, Macros, Subidón y del editor de paso son mandos estriados con anillo de luz. Se arrastran arriba o abajo. Por dentro son los mismos controles, así que doble toque, deshacer, MIDI y cambios por paso siguen igual.
+- Faders con ranura y capuchón de aluminio. Medidores de LED por segmentos con el color según el nivel real y raya de pico retenido en cada canal.
+- Osciloscopio con retícula y trazo con halo; espectro por bloques en violeta con guías de frecuencia. Ocupan todo el ancho de la pantalla. El área del EQ también pasa a violeta.
+- Colores de canal nuevos: baterías cálidas desde ámbar y sintes fríos, con LEAD en cian. Directo se enciende en ámbar.
+- Luces y fondos anteriores siguen en Aspecto. Quien tenía el aspecto de fábrica pasa al nuevo una sola vez; una elección propia se respeta (clave v41 en SAVE).
+- Comprobado: seis tamaños de pantalla sin textos cortados, contraste de 4,5:1 en las 30 combinaciones y consumo parecido al de la v4.0.
+- El sonido no cambia.
+- Para revertir: git revert del commit v4.1.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.

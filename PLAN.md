@@ -3,7 +3,7 @@
 Documento vivo: qué se va a hacer, en qué orden, cómo se sabe que está bien y en qué punto vamos.
 Lo ya publicado se detalla en [CHANGELOG.md](CHANGELOG.md).
 
-**Ahora:** plan completo, v4.0 en la rama de trabajo. **Siguiente:** prueba en el móvil real y, con el visto bueno, publicar.
+**Ahora:** v4.1 en la rama de trabajo. **Siguiente:** v4.2, pad XY.
 
 ## Objetivo
 
@@ -74,6 +74,13 @@ Estados: ⬜ pendiente · 🔨 en curso · 👂 falta que el usuario lo escuche 
 | 👂 | 3.17 | **Efectos de directo.** Repetición, corte, filtro y eco mientras se mantiene el dedo | Al soltar vuelve al sonido normal, a tiempo y sin clics |
 | 👂 | 4.0 | **Listo para tocar.** Sin internet, MIDI donde el navegador lo permita y pistas separadas en WAV | Se abre en modo avión, y las pistas exportadas quedan alineadas |
 
+### Fase 5 · Aspecto Obsidiana
+
+| Estado | Versión | Qué se hace | Terminado cuando |
+|---|---|---|---|
+| 👂 | 4.1 | **Rediseño visual.** Paleta obsidiana, letra monoespaciada, knobs, faders, medidores, osciloscopio y espectro, sin cambiar funciones | Todo sigue funcionando igual, sin textos cortados y con contraste de 4,5:1 |
+| ⬜ | 4.2 | **Pad XY** en Directo: filtro y eco con un dedo | Al soltar vuelve al sonido normal, sin clics |
+
 Si una versión resulta demasiado grande, se divide y se actualiza esta tabla. Una versión sigue siendo un solo cambio.
 
 ## Control de calidad de cada versión
@@ -126,6 +133,7 @@ Una línea por versión publicada, la más reciente arriba.
 
 | Fecha | Versión | Resultado y medidas | Opinión del usuario |
 |---|---|---|---|
+| 2026-12-30 | 4.1 | Knobs probados con táctil: arrastre, doble toque, deshacer y MIDI. Contraste correcto en 30 combinaciones | |
 | 2026-12-30 | 4.0 | Abre y suena sin red; 7 pistas exportadas del mismo largo; MIDI probado con un teclado simulado | |
 | 2026-12-30 | 3.17 | 10 efectos de directo. En reposo y 60 ms después de soltar, la señal es idéntica a la original | |
 | 2026-12-30 | 3.16 | Un paso con volumen 0 queda en silencio en el WAV; el movimiento grabado se copia, se deshace y se borra | |
