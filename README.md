@@ -1,6 +1,6 @@
 # Pulso Studio
 
-Estación de techno para el móvil con aspecto de hardware, organizada en módulos: Groove (secuenciador de 10 pistas, 16 patrones, cambios por paso, pads y efectos de directo), Synth (piano roll), Mixer, FX (8 efectos y EQ de 8 bandas por canal), Master (medidores, tono, dinámica y limitador), modo canción con pistas de audio y exportación a WAV de 16/24 bits o pistas separadas.
+Estación de techno para el móvil con aspecto de hardware, organizada en módulos: Groove (secuenciador de 10 pistas, 16 patrones, cambios por paso, pads y efectos de directo), Synth (piano roll), Mixer, FX (8 efectos y EQ de 8 bandas por canal), Master (medidores, tono, dinámica y limitador), modo canción con pistas de audio, 24 ritmos de fábrica (8 temas y 16 loops) y exportación a WAV de 16/24 bits o pistas separadas.
 
 Abre `index.html` en Chrome. Para publicarlo: GitHub → Settings → Pages → rama `main`.
 
@@ -19,7 +19,7 @@ La versión se escribe en **tres sitios de `index.html`** y en el **CHANGELOG**.
 | Dónde | Qué es |
 |---|---|
 | `index.html` → `<span class="ver" aria-label="Versión vX.Y">vX.Y</span>` | Etiqueta que se ve en pantalla, encima de las letras BPM |
-| `index.html` → `app.js?v=X.Y` y `styles.css?v=X.Y` | Rompen la caché del navegador. Si no suben, el móvil sigue con el código viejo |
+| `index.html` → `app.js?v=X.Y`, `ritmos.js?v=X.Y` y `styles.css?v=X.Y` | Rompen la caché del navegador. Si no suben, el móvil sigue con el código viejo |
 | `CHANGELOG.md` → `## vX.Y (fecha) — autor` | Entrada de la versión nueva (la más reciente va justo antes de la sección "Manual") |
 
 **Pasos para cada versión nueva:**

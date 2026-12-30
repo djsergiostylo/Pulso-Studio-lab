@@ -67,6 +67,8 @@ const PORT = 9333, sleep = ms => new Promise(r => setTimeout(r, ms));
   await shot('05d-piano-roll-bateria.jpg');
 
   // 3. Canción, proyecto y aspecto
+  await ev(`go('menu','rit')`); await ev(`(async()=>{document.querySelector('#ritT .rit').click();await wait(4500)})()`); await shot('01b-ritmos.jpg');
+  await load(); await ev('localStorage.clear()'); await load();
   await ev(`go('menu','song')`); await shot('06-cancion.jpg');
   await ev(`go('menu','file')`); await shot('07-proyecto.jpg');
   await ev(`(async()=>{window.scrollTo(0,document.querySelector('#reccard').getBoundingClientRect().top+scrollY-125);await wait(300)})()`); await shot('07b-exportar.jpg'); await ev(`window.scrollTo(0,0)`);

@@ -56,7 +56,7 @@ La pantalla se divide en cuatro zonas:
 - **Pantallita (LCD):** muestra el canal y el patrón elegidos, el estado y el volumen de escucha. Desliza el dedo por ella para cambiar de patrón. Toca para cambiar entre información, osciloscopio y espectro.
 - **Transporte y patrones:** Stop, Play, deshacer, rehacer, tempo, los patrones (A a P), el modo y el botón **Herramientas**.
 - **Vistas de Groove:** debajo de los patrones hay cuatro vistas: **Todo** (la rejilla completa), **Pista** (un canal en grande), **Pads** (tocar) y **Directo** (efectos mientras mantienes el dedo). El **piano roll** está en el módulo **Synth**.
-- **Panel Sonido y barra de módulos:** el panel Sonido (Macro, Canal y EQ) y, abajo, los botones de módulo con su LED: **Groove** (secuenciador y pads), **Synth** (piano roll), **Mixer** (canales), **FX** (efectos y ecualizador), **Master** (medidores, tono, dinámica y limitador) y **Menú** (Canción, Proyecto y Ajustes).
+- **Panel Sonido y barra de módulos:** el panel Sonido (Macro, Canal y EQ) y, abajo, los botones de módulo con su LED: **Groove** (secuenciador y pads), **Synth** (piano roll), **Mixer** (canales), **FX** (efectos y ecualizador), **Master** (medidores, tono, dinámica y limitador) y **Menú** (Ritmos, Canción, Proyecto y Ajustes).
 
 > **Consejo:** para usarla como una app, añade la web a la pantalla de inicio desde el menú del navegador. Se abre sin barras y a pantalla casi completa. Después de abrirla una vez con internet, **funciona también sin conexión**: en Menú → Proyecto pone "Lista para usarse sin conexión".
 
@@ -74,6 +74,20 @@ La pantalla se divide en cuatro zonas:
 ![Los siete efectos en un ordenador](manual/img/16b-ordenador-fx.jpg)
 
 **Los mandos giratorios (knobs).** Arrastra **hacia arriba** para subir y **hacia abajo** para bajar; el anillo de luz marca el nivel. **Doble toque** devuelve el valor de fábrica en FX, Master y Macros. Con ratón, mantén **Mayús** para ajustar fino.
+
+### Ritmos de fábrica
+
+La forma más rápida de oír lo que hace la app. Están en **Menú → Ritmos**.
+
+![Pantalla Ritmos, con un tema sonando](manual/img/01b-ritmos.jpg)
+
+- **Temas completos:** ocho temas de 32 compases con intro, subida, corte y drop. Cada uno tiene sus sonidos, mezcla, efectos y arreglo. La tira de colores es el arreglo: un color por patrón, y la casilla blanca es el compás que suena.
+- **Loops:** dieciséis ritmos de un patrón para arrancar una idea. Varios cambian algún golpe cada 2 o 4 vueltas.
+- **Todos, Techno, Acid, House y Otros** filtran la lista. En Otros hay trance, drum & bass, electro, breakbeat y trap.
+
+Toca uno para cargarlo y oírlo; tócalo otra vez para pararlo. Se carga como un proyecto normal: cambia pasos en Groove, sonidos en el panel Sonido, la mezcla en Mixer y el orden en Menú → Canción.
+
+**Lo que tenías no se pierde.** Si habías cambiado algo, se guarda solo en Menú → Proyecto con el nombre «… · antes de …» y un aviso lo indica. **Deshacer** también vuelve a lo anterior.
 
 ## 2. El secuenciador
 

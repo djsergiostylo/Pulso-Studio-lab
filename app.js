@@ -82,7 +82,7 @@ const migLim=so=>{if(!so||typeof so.lim!=='number'||so.limv===3)return;if(so.lim
 /* v3.4: Pegada (pun) sustituye al margen que antes quedaba sin usar. Los proyectos sin esa clave la reciben; lo que ya subían con la Entrada del limitador se descuenta para no sumar dos veces.
    El volumen del master ya no lleva el x0,9 oculto: 0 dB en pantalla son 0 dB; el valor de fábrica anterior (.8) pasa a 0 dB */
 const migPun=so=>{if(!so||typeof so.pun==='number')return;so.pun=clamp(.6-(+so.lig||0),0,1);if(typeof so.mvol==='number')so.mvol=so.mvol===.8?1:so.mvol*.9};
-const SAVE=['v41','ui','look','fav','midi','mmap','bg','wbit','ovol','omute','scv','lat','xfade','dcomp','lights','snd','dockOpen','dockH','mfold','sb','awave','lwave','song','lanes','hum','mres','mhp','mhres','mmid','mmf','mair','mwid','aud','cho','flt','cr','cmp','bpm','swing','mdrive','mcut','pun','mvol','lim','lig','limv','root','scale','wave','layer','chain','chainSet','rev','dly','sc','skin','style','lcdv','ui3','meq'];
+const SAVE=['v41','rtH','rtN','ui','look','fav','midi','mmap','bg','wbit','ovol','omute','scv','lat','xfade','dcomp','lights','snd','dockOpen','dockH','mfold','sb','awave','lwave','song','lanes','hum','mres','mhp','mhres','mmid','mmf','mair','mwid','aud','cho','flt','cr','cmp','bpm','swing','mdrive','mcut','pun','mvol','lim','lig','limv','root','scale','wave','layer','chain','chainSet','rev','dly','sc','skin','style','lcdv','ui3','meq'];
 function saveMessage(t){const e=$('#saveState');if(e)e.textContent=t}
 /* guardar es costoso (JSON + localStorage): se agrupa en una sola escritura 400 ms después del último cambio y se fuerza al salir de la página */
 const saveNow=()=>{try{const s={};SAVE.forEach(k=>{s[k]=S[k]});localStorage.setItem('pulsostudio1',JSON.stringify({P:packP(P),C,S:s}));saveMessage('Guardado en este dispositivo · '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}))}catch(e){saveMessage('No se pudo guardar en este dispositivo')}};
@@ -521,8 +521,8 @@ function lanesAt(bar,t,x){x=x||ctx;LID.forEach(id=>{const L=S.lanes[id],b=LB[id]
 function audioWatch(){const c=ctx,t0=c.currentTime,w0=performance.now();setTimeout(()=>{if(ctx!==c||!S.play)return;const dt=(c.currentTime-t0)*1000,dw=performance.now()-w0;if(c.state!=='running'||dt<dw*.5){flash('SIN AUDIO: REVISA SALIDA DE SONIDO');setTimeout(()=>flash(c.state+' · '+c.sampleRate+' Hz'),1700)}},1500)}
 /* la primera vez espera (máx. .6 s) a que carguen el limitador y el compresor, para que el primer Play suene igual que los demás y que el WAV */
 let startW=false;
-function start(){if(!ensure())return;const c1=ctx;if(!c1._rdy&&c1._ld){if(!startW){startW=true;Promise.race([c1._ld,new Promise(r=>setTimeout(r,600))]).then(()=>{c1._rdy=true;if(startW){startW=false;start()}})}return}audioWatch();cur=paused?pcur:0;paused=false;lastF=0;lastAF=0;queue=[];S.pp=S.pat;if(!S.song.on&&!S.chain)S.playPat=S.pat;nextT=ctx.currentTime+.06;S.play=true;if(wk)wk.postMessage(25);else timer=setInterval(tick,25);S.bar=S.song.on?Math.floor(cur/16)%S.song.len:0;tick();kick();upd();if(S.tab==='song')paintSongPH()}
-function stop(){startW=false;paused=false;if(wk)wk.postMessage(0);clearInterval(timer);timer=null;S.play=false;queue=[];liveSrc.forEach(s=>{try{s.stop()}catch(e){}});liveSrc.clear();if(ctx){busStop();acStop(ctx.currentTime);for(const k in M.smV||{})choke(M.smV[k],ctx.currentTime);if(acV)choke(acV,ctx.currentTime)}if(ctx&&subV)choke(subV,ctx.currentTime);if(ctx&&ctx._pend){ctx._pend=0;setTimeout(()=>{if(!S.play){swapCr();swapLim();swapGlue();swapPerf()}},120)}upd();if(S.tab==='song')paintSongPH()}
+function start(){if(!ensure())return;const c1=ctx;if(!c1._rdy&&c1._ld){if(!startW){startW=true;Promise.race([c1._ld,new Promise(r=>setTimeout(r,600))]).then(()=>{c1._rdy=true;if(startW){startW=false;start()}})}return}audioWatch();cur=paused?pcur:0;paused=false;lastF=0;lastAF=0;queue=[];S.pp=S.pat;if(!S.song.on&&!S.chain)S.playPat=S.pat;nextT=ctx.currentTime+.06;S.play=true;if(wk)wk.postMessage(25);else timer=setInterval(tick,25);S.bar=S.song.on?Math.floor(cur/16)%S.song.len:0;tick();kick();upd();if(S.tab==='song')paintSongPH();else if(S.tab==='rit')paintRit()}
+function stop(){startW=false;paused=false;if(wk)wk.postMessage(0);clearInterval(timer);timer=null;S.play=false;queue=[];liveSrc.forEach(s=>{try{s.stop()}catch(e){}});liveSrc.clear();if(ctx){busStop();acStop(ctx.currentTime);for(const k in M.smV||{})choke(M.smV[k],ctx.currentTime);if(acV)choke(acV,ctx.currentTime)}if(ctx&&subV)choke(subV,ctx.currentTime);if(ctx&&ctx._pend){ctx._pend=0;setTimeout(()=>{if(!S.play){swapCr();swapLim();swapGlue();swapPerf()}},120)}upd();if(S.tab==='song')paintSongPH();else if(S.tab==='rit')paintRit()}
 let wk=null;try{wk=new Worker(URL.createObjectURL(new Blob(['let t=0;onmessage=e=>{clearInterval(t);if(e.data>0)t=setInterval(()=>postMessage(0),e.data)}'],{type:'text/javascript'})));wk.onmessage=()=>{if(S.play&&ctx)tick()}}catch(e){wk=null}
 
 /* ---------- ui loop + meters ---------- */
@@ -536,7 +536,7 @@ let looping=false,lastHv=0,lastLcd=0,lastMt=0,lastEq=0,lastFxL=0;const lv=new Ar
 const peak=a=>{a.getByteTimeDomainData(mb);let m=0;for(let i=0;i<256;i++){const x=Math.abs(mb[i]-128);if(x>m)m=x}return m/128};
 let pulse=0,glowOn=false,chipsLit=false,glowEl=null,rnLed=[],chipLed=[],mtEl=[],mkEl=[];const fl=new Array(NCH).fill(0),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function loop(){const now=ctx?ctx.currentTime:0;
-  while(queue.length&&queue[0].t<=now){const q=queue.shift();S.g=q.g;S.gt=q.t;S.pp=q.pp;if(mrK)mrPut();if(q.b!==S.bar){S.bar=q.b;if(S.tab==='song')paintSongPH()}if(!RM&&S.lights){if(q.h&1)pulse=1;for(let i=0;i<NCH;i++)if(q.h>>i&1)fl[i]=1}ph()}
+  while(queue.length&&queue[0].t<=now){const q=queue.shift();S.g=q.g;S.gt=q.t;S.pp=q.pp;if(mrK)mrPut();if(q.b!==S.bar){S.bar=q.b;if(S.tab==='song')paintSongPH();else if(S.tab==='rit')ritPH()}if(!RM&&S.lights){if(q.h&1)pulse=1;for(let i=0;i<NCH;i++)if(q.h>>i&1)fl[i]=1}ph()}
   if(pulse||glowOn){pulse*=.86;if(pulse<.02)pulse=0;glowEl.style.opacity=(pulse*.55).toFixed(2);glowOn=!!pulse}
   let lit=false;for(let i=0;i<NCH;i++){fl[i]*=.8;if(fl[i]<.01)fl[i]=0;if(fl[i])lit=true}
   if(lit||chipsLit){const vis=sT()==='canal',pv=S.tab==='pads';for(let i=0;i<NCH;i++){const o=fl[i].toFixed(2);if(rnLed[i])rnLed[i].style.opacity=o;if(vis&&chipLed[i])chipLed[i].style.opacity=o;if(pv&&padEl[i])padEl[i].style.opacity=o}}chipsLit=lit;
@@ -767,7 +767,7 @@ $('#paste').addEventListener('click',()=>{if(!CB)return;snap();if(CB.t==='pat')P
   flash('PEGADO EN '+(CB.t==='pat'?'PAT '+PL[S.pat]:CH[S.ch][1])+' · ↶');upd();save()});
 
 /* ---------- tabs ---------- */
-const TG={groove:['seq','trk','pads','dir'],synth:['roll'],mixer:['mix'],fx:['fx','eq'],master:['mst'],menu:['song','file','look']},TL={seq:'Todo',trk:'Pista',pads:'Pads',dir:'Directo',fx:'Efectos',eq:'Ecualizador',song:'Canción',file:'Proyecto',look:'Ajustes'},lastT={groove:'seq',fx:'fx',menu:'song'},TABS=['seq','trk','pads','dir','roll','mix','fx','eq','mst','song','file','look'];
+const TG={groove:['seq','trk','pads','dir'],synth:['roll'],mixer:['mix'],fx:['fx','eq'],master:['mst'],menu:['rit','song','file','look']},TL={rit:'Ritmos',seq:'Todo',trk:'Pista',pads:'Pads',dir:'Directo',fx:'Efectos',eq:'Ecualizador',song:'Canción',file:'Proyecto',look:'Ajustes'},lastT={groove:'seq',fx:'fx',menu:'song'},TABS=['seq','trk','pads','dir','roll','mix','fx','eq','mst','rit','song','file','look'];
 /* v3.0: Mixer, FX, EQ y Master son módulos a pantalla completa; el panel fijo Sonido (Macro y Canal) acompaña a Groove y Synth.
    sT() dice qué vista de sonido está a la vista: decide qué medidores y gráficas se refrescan */
 /* v3.13-3.14: en horizontal y en ordenador el panel Sonido queda siempre abierto a un lado; en ordenador, además, el Mixer va debajo del secuenciador */
@@ -786,7 +786,7 @@ function syncDock(){bumpLA();const vis=DKT.includes(S.tab),eb=$('#eqBox'),eh=$(v
 function showTab(t){const snd=SND.includes(t);if(snd){S.snd=t;t=DKT.includes(S.tab)?S.tab:'seq';S.tab=t;setDk(true);saveSoon()}S.tab=t;document.documentElement.dataset.tab=t;$('#modeB').hidden=t!=='seq'&&t!=='trk';$('#toolB').hidden=!DTAB.includes(t);if(!DTAB.includes(t))setTools(false);if(t!=='seq'&&t!=='trk')setSheet(false);else seqTools(t);if(!snd)window.scrollTo(0,0);const g=Object.keys(TG).find(k=>TG[k].includes(t));if(lastT[g])lastT[g]=t;
   $$('#tabs button').forEach(b=>{const active=b.dataset.g===g;b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1;b.setAttribute('aria-controls','t-'+(active?t:TG[b.dataset.g][0]));if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   const sb=$('#subs');sb.hidden=TG[g].length<2;sb.setAttribute('role','tablist');sb.setAttribute('aria-label','Vistas del módulo');sb.innerHTML=TG[g].map(n=>`<button type="button" role="tab" id="subtab-${n}" data-t="${n}" aria-controls="t-${n}" aria-selected="${n===t}" tabindex="${n===t?0:-1}">${TL[n]}</button>`).join('');
-  TABS.forEach(n=>{const p=$('#t-'+n);p.hidden=n!==t&&!(n==='mix'&&mixOn()&&t!=='mst');p.setAttribute('role','tabpanel');if(n===t)p.setAttribute('aria-labelledby',TG[g].length>1?'subtab-'+t:'tab-'+g)});syncDock();if(mixOn()){updMixUI();kick()}if(t==='mst')mstG();else if(t==='fx'){FXDEF.forEach(d=>{fxCv[d.id]=null;drawFxG(d.id)});kick()}else if(t==='eq'){eqDirty=true;renderEq();kick()}if(t!=='dir')pfAll();else paintDir();if(t==='pads')renderPads();if(t==='roll')renderRoll();if(t==='trk')tgKey='';if(t==='song')renderSong();if(t==='file')renderSlots();paintSrc();upd()}
+  TABS.forEach(n=>{const p=$('#t-'+n);p.hidden=n!==t&&!(n==='mix'&&mixOn()&&t!=='mst');p.setAttribute('role','tabpanel');if(n===t)p.setAttribute('aria-labelledby',TG[g].length>1?'subtab-'+t:'tab-'+g)});syncDock();if(mixOn()){updMixUI();kick()}if(t==='mst')mstG();else if(t==='fx'){FXDEF.forEach(d=>{fxCv[d.id]=null;drawFxG(d.id)});kick()}else if(t==='eq'){eqDirty=true;renderEq();kick()}if(t!=='dir')pfAll();else paintDir();if(t==='pads')renderPads();if(t==='roll')renderRoll();if(t==='trk')tgKey='';if(t==='song')renderSong();if(t==='file')renderSlots();if(t==='rit')paintRit();paintSrc();upd()}
 $('#sndTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.snd=b.dataset.t;setDk(true);syncDock();saveSoon()});
 $('#sndTog').addEventListener('click',()=>{setDk(!dkO());syncDock();saveSoon()});
 /* asa: arrastra para cambiar la altura del panel Sonido (doble toque = altura normal) */
@@ -1823,7 +1823,43 @@ $('#t-song').addEventListener('input',e=>{const id=e.target.dataset.lv;if(!id)re
 
 function upd(){updLcd();renderChips();renderNotes();updGrid();renderPbar();updSteppers();if(S.tab==='roll')renderRoll()}
 rs.value=S.root;ss.value=S.scale;
-palSet();paintEqStyle();renderKits();buildMix();buildDock();renderFx();renderMixLim();renderMstFx();renderCanal();bgSet(S.bg);upd();setLcd(S.lcdv);showTab(S.tab);setTimeout(fromHash,0);histCur=histSer();hBtn();
+/* ---------- RITMOS de fábrica (v4.10) ----------
+   Los datos están en ritmos.js. mkRit monta un proyecto normal, así que se edita, se guarda, se exporta y se deshace como cualquier otro */
+const RIT=window.RITMOS||[],RKEY='KSCHOTBAPL',RSTY=[['*','Todos'],['T','Techno'],['A','Acid'],['H','House'],['O','Otros']],NES=['Do','Do#','Re','Re#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'];
+function mkRit(d){const cs=CH.map((_,i)=>CHDEF(i)),so={awave:'sawtooth',lwave:'sawtooth',wave:'sine',layer:true,dcomp:true,swing:d.sw||0,mdrive:0,mcut:1,mvol:1,lim:.9167,limv:3,...MSX,bpm:d.bpm,root:d.root,scale:'Menor',meq:{...EQD},chain:false,chainSet:[1]},Q=[];
+  for(const k in FXD)so[k]={...FXD[k],...((d.fx||{})[k]||{})};Object.assign(so,d.ms||{});
+  for(let i=0;i<NCH;i++){const c=cs[i],h=d.ch[RKEY[i]];c.sid='';c.len=16;if(!h)continue;const o=(LIB[i].find(x=>x[0]===h[0])||LIB[i][0])[2],x=h[1]||{};
+    if(i<SUBI)['md','dc','tn','flt','drv','rev','dly'].forEach((k,j)=>{c[k]=o[j]});else{const {w,...r}=o;Object.assign(c,{drv:0,flt:1},r);if(w||x.w)so[wKey(i)]=x.w||w}
+    const {w,eq,...r}=x;Object.assign(c,r);if(eq)c.eqb=eq.map(([f,g,t,s,q])=>({on:1,f,g,t,s:s||24,q:q||1.09}))}
+  const get=k=>{const p=d.p[k];return p._?{...get(p._),...p,_:0}:p},vel={1:1,2:2,3:3,X:3,r:2,t:2,q:2,R:3},rat={r:2,t:3,q:4,R:2};
+  for(const L of PL){if(!d.p[L]){Q.push(mk());continue}const s=get(L),p=mk();
+    for(let i=0;i<NCH;i++){const r=s[RKEY[i]];if(!r)continue;
+      if(i<SUBI)[...r].forEach((x,st)=>{if(!vel[x])return;p.d[i][st]=vel[x];if(rat[x])p.rt[i][st]=rat[x];if(x==='X')p.ac[i][st]=1});
+      else{const a=r.split(' ');if(i===ACI&&a.length>16)cs[i].len=32;a.forEach((x,st)=>{const m=/^(\d+)([!+~-]*)(?::(\d))?$/.exec(x);if(!m)return;p[NK[i]][st]=+m[1];p[VK[i]][st]=/[!+]/.test(m[2])?3:m[2].includes('-')?1:2;if(m[2].includes('!'))p.ac[i][st]=1;if(i===ACI&&m[2].includes('~'))p.asl[st]=1;if(m[3])p.rt[i][st]=+m[3]})}
+      const mv=s.m&&s.m[RKEY[i]],n=i===ACI&&r.split(' ').length>16?32:16;if(mv)for(let st=0;st<n;st++)if(velAt(p,i,st)){const o=p.lk[i+':'+st]={};for(const k in mv)o[k]=+(mv[k][0]+(mv[k][1]-mv[k][0])*st/(n-1)).toFixed(3)}
+      if(s.dn&&s.dn[RKEY[i]])for(const st in s.dn[RKEY[i]])p.dn[i][st]=s.dn[RKEY[i]][st]}
+    for(const k in s.lk||{}){const i=RKEY.indexOf(k[0]),q=i+':'+k.slice(1);p.lk[q]={...p.lk[q],...s.lk[k]}}Q.push(p)}
+  const b=d.song?[...d.song.replace(/ /g,'')].map(x=>PL.indexOf(x)):null;so.song={on:!!b,len:b?b.length:16,bars:b||[0].concat(new Array(31).fill(-1))};
+  so.lanes={};LID.forEach(k=>{so.lanes[k]={...LANED(),sid:''}});return{app:'pulso-studio',v:2,name:d.n,P:Q,C:cs,S:so}}
+/* huella del proyecto: si no coincide con la de ningún ritmo cargado ni con la de fábrica, lo que hay es del usuario y se guarda antes de sustituirlo */
+const rtSer=()=>{histSer();let h=5381;const t=JSON.stringify([packP(P),C,PROJ.map(k=>S[k])],(k,v)=>v===''||v==null?undefined:v);for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return t.length+'.'+h};
+const rtMark=()=>{const h=rtSer();S.rtH=[h,...(Array.isArray(S.rtH)?S.rtH:[]).filter(x=>x!==h)].slice(0,40)};
+function rtKeep(to){if(Array.isArray(S.rtH)&&S.rtH.includes(rtSer()))return'';const a=getSlots(),me=project(''),eq=x=>x&&x.data&&['P','C','S'].every(k=>JSON.stringify(x.data[k])===JSON.stringify(me[k]));if(a.some(eq))return'';
+  const b=(($('#pname').value.trim()||'Mi proyecto').slice(0,20)+' · antes de '+to).slice(0,37);let nm=b,i=2;while(a.some(x=>x.name===nm))nm=b+' '+i++;me.name=nm;a.unshift({name:nm,date:Date.now(),data:me});return putSlots(a)?nm:null}
+let rtSt='*',rtOn=0;
+async function loadRit(i){const d=RIT[i];if(!d)return;const n=++rtOn;if(S.play||paused||startW)stop();const kept=rtKeep(d.n);if(kept===null){rtMsg('No queda sitio para guardar lo que tienes. Borra algún proyecto y vuelve a probar.');flash('SIN ESPACIO');return}
+  snap();S.pat=0;loadProject(mkRit(d));snap();rtMark();S.rtN=d.n;save();rtMsg(kept?'Lo que tenías está guardado en Proyecto como «'+kept+'».':'');flash(d.n.toUpperCase()+' · '+d.bpm+' BPM');paintRit();
+  if(!ensure())return;const sr=ctx.sampleRate;/* deja listas las baterías para que el primer compás entre a tiempo */await Promise.race([warmAll(sr),new Promise(r=>setTimeout(r,2500))]);warmStab(sr);if(n===rtOn&&!S.play)start()}
+const rtMsg=t=>{const e=$('#ritSt');e.textContent=t;e.hidden=!t};
+function renderRit(){$('#ritSty').innerHTML=RSTY.map(([k,n])=>`<button type="button" data-s="${k}">${n}</button>`).join('');
+  const row=(d,i)=>`<button type="button" class="rit${d.song?' rs':''}" data-i="${i}" data-e="${d.e}" aria-pressed="false"><i class="rp" aria-hidden="true"></i><span class="rx"><b>${d.n}</b><small>${d.d}${d.song?' · ':'<br>'}${d.bpm} BPM · ${NES[d.root]} menor</small></span>${d.song?`<span class="rm" aria-hidden="true">${[...d.song.replace(/ /g,'')].map(x=>`<i style="--p:${PCOL[PL.indexOf(x)]}"></i>`).join('')}</span>`:''}</button>`;
+  $('#ritT').innerHTML=RIT.map((d,i)=>d.song?row(d,i):'').join('');$('#ritL').innerHTML=RIT.map((d,i)=>d.song?'':row(d,i)).join('')}
+function paintRit(){$$('#ritSty button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===rtSt));$$('#t-rit .rit').forEach(b=>{const on=S.play&&RIT[+b.dataset.i].n===S.rtN;b.hidden=rtSt!=='*'&&b.dataset.e!==rtSt;b.setAttribute('aria-pressed',on);b.classList.toggle('cur',RIT[+b.dataset.i].n===S.rtN)});ritPH()}
+function ritPH(){$$('#ritT .rm .ph').forEach(e=>e.classList.remove('ph'));if(S.play&&S.song.on&&S.bar>=0){const e=$('#ritT .rit[aria-pressed=true] .rm');if(e&&e.children[S.bar])e.children[S.bar].classList.add('ph')}}
+$('#ritSty').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rtSt=b.dataset.s;paintRit()}});
+$('#t-rit').addEventListener('click',e=>{const b=e.target.closest('.rit');if(!b)return;const i=+b.dataset.i;if(S.play&&RIT[i].n===S.rtN){rtOn++;stop();return}loadRit(i)});
+renderRit();
+palSet();paintEqStyle();renderKits();buildMix();buildDock();renderFx();renderMixLim();renderMstFx();renderCanal();bgSet(S.bg);upd();setLcd(S.lcdv);showTab(S.tab);setTimeout(fromHash,0);histCur=histSer();hBtn();if(!localStorage.getItem('pulsostudio1')){/* primera visita: Menú se abre en Ritmos y la pantallita lo dice */rtMark();lastT.menu='rit';ft='HAY TEMAS EN MENÚ';fm=performance.now()+7000;updLcd();setTimeout(updLcd,7050)}
 /* ---------- KNOBS (v4.1): los deslizadores de Canal, FX, Master, Macros y editor de paso se dibujan como mandos giratorios. Siguen siendo el mismo <input>: mismos valores, eventos, doble toque, deshacer y MIDI ---------- */
 const KNQ='.knobs .k>input[type=range],.dkm .k>input[type=range],.sbp .k>input[type=range]',KVD=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value'),knP=new Map();
 function knSet(e){const a=+e.min||0,b=+e.max||100,v=(KVD.get.call(e)-a)/(b-a),z=a<0?-a/(b-a):0,q=e.style;q.setProperty('--v',v.toFixed(4));q.setProperty('--a',Math.min(v,z).toFixed(4));q.setProperty('--b',Math.max(v,z).toFixed(4))}

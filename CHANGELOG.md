@@ -798,6 +798,14 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - En vertical no cambia nada más.
 - Para revertir: git revert del commit v4.9.
 
+## v4.10 (2026-12-30) — Claude
+- **Menú → Ritmos**, pantalla nueva: 8 temas completos de 32 compases y 16 loops de techno, acid, house, trance, drum & bass, electro, breakbeat, UK garage y trap. Un toque lo carga y lo toca; otro lo para. Cada tema enseña su arreglo en colores y por dónde va.
+- Cada ritmo trae sus sonidos, mezcla, efectos y arreglo, y se edita como cualquier proyecto.
+- Lo que tuvieras cambiado se guarda antes en Proyecto, con un aviso. Deshacer también lo recupera.
+- En la primera visita, la pantallita avisa de los temas y Menú se abre en Ritmos.
+- Los datos están en un archivo nuevo, `ritmos.js`, con el formato explicado al principio.
+- Para revertir: git revert del commit v4.10.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.
