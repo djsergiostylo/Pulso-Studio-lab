@@ -700,6 +700,15 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Se guarda en cada patrón (clave lk).
 - Para revertir: git revert del commit v3.16.
 
+## v3.17 (2026-12-30) — Claude
+- Vista nueva en Groove: **Directo**. Repetir (1/4 a 1/32), Corte (1/8 y 1/16), Filtro (solo graves o solo agudos), Eco y Freno de cinta. Suenan mientras mantienes el dedo y se pueden combinar con varios.
+- En Filtro y Eco, subir o bajar el dedo cambia la cantidad.
+- Lo repetido se ajusta a la semicorchea, y al soltar la música sigue donde le toca: el secuenciador nunca se para.
+- Debajo, los diez canales para silenciar o devolver con un toque.
+- Medido en los 10 botones: en reposo la salida es idéntica a la entrada, 60 ms después de soltar vuelve a ser idéntica (el Eco deja su cola) y no aparecen saltos mayores que los de la propia música.
+- No salen en el WAV exportado; sí en la grabación en tiempo real.
+- Para revertir: git revert del commit v3.17.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.
