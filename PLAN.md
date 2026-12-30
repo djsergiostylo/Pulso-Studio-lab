@@ -3,7 +3,7 @@
 Documento vivo: qué se va a hacer, en qué orden, cómo se sabe que está bien y en qué punto vamos.
 Lo ya publicado se detalla en [CHANGELOG.md](CHANGELOG.md).
 
-**Ahora:** v4.10 en la rama de trabajo, sin publicar (la v4.9 tampoco). **Siguiente:** que el usuario escuche los ritmos, publicar y probar en un móvil real.
+**Ahora:** v4.11 en la rama de trabajo, sin publicar (tampoco la v4.9 ni la v4.10). **Siguiente:** que el usuario escuche los ritmos, publicar y probar en un móvil real.
 
 ## Objetivo
 
@@ -94,6 +94,7 @@ Se reparte mejor el espacio y cada control va en un solo sitio. Vale para los do
 | 👂 | 4.7 | **FX y Master ordenados.** FX sin controles del Master; Master en medidores, tono, dinámica y limitador | Cada ajuste del Master está en un solo sitio |
 | 👂 | 4.8 | **Canción, Proyecto y Ajustes.** El arreglo primero y todas las exportaciones juntas en Proyecto | El arreglo se ve al entrar, y Exportar se encuentra sin desplazar Master |
 | 👂 | 4.9 | **Tumbado y ordenador.** Mixer entero en horizontal y barra que no tapa en ordenador | Sin columnas vacías ni contenido tapado en 844 × 390 y 1440 × 900 |
+| 👂 | 4.11 | **Panel Sonido fácil de agarrar y de distinguir.** Aspecto de cajón aparte, barrita de 20 px con zona invisible, arrastrar también desde la fila de botones y cerrar arrastrando. Pedido por el usuario | Se sube, se baja y se cierra a la primera, sin pulsar botones por error ni tapar pasos |
 
 ### Fase 7 · Ritmos de fábrica
 
@@ -155,6 +156,7 @@ Una línea por versión publicada, la más reciente arriba.
 
 | Fecha | Versión | Resultado y medidas | Opinión del usuario |
 |---|---|---|---|
+| 2026-12-30 | 4.11 | Panel Sonido como cajón aparte. Se agarra desde unos 75 px de alto en vez de 14. Probado con toques simulados a 390×844, 360×740 y 360×640 en los dos diseños: sube, baja y cierra, y un arrastre no pulsa botones. Falta un móvil real | |
 | 2026-12-30 | 4.10 | 24 ritmos medidos: pico −1,0 dBFS y entre −8,0 y −12,2 LUFS según estilo. En los 8 temas el drop supera a la intro y al break. Gastan como mucho el doble que el patrón inicial. Lo del usuario se guarda antes de cargar. Falta oírlos y probarlos en un móvil real | |
 | 2026-12-30 | 4.9 | Horizontal y ordenador en dos columnas. Ningún control tapado a 667, 844, 1280 y 1440 px en los dos diseños (la v4.8 tapaba 98 a 1280 × 720). En vertical, comparado con la v4.8, no cambia | |
 | 2026-12-30 | 4.8 | Canción, Proyecto y Ajustes ordenados. Probado en los dos diseños a 360, 390, 667, 844, 1280 y 1440 px, sin errores; WAV de patrón, cadena y canción con la duración correcta | |

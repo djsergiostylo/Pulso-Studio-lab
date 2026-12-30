@@ -806,6 +806,13 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Los datos están en un archivo nuevo, `ritmos.js`, con el formato explicado al principio.
 - Para revertir: git revert del commit v4.10.
 
+## v4.11 (2026-12-30) — Claude
+- La barrita para subir y bajar el panel Sonido pasa de 14 a 20 px, con la raya más grande y 8 px más de zona invisible por encima.
+- También se arrastra desde la fila de botones (Sonido, Macro, Canal, EQ): un toque los pulsa, deslizar el dedo mueve el panel.
+- Arrastrado hasta abajo, el panel se cierra. Al reabrirlo recupera la altura que tenía.
+- En vertical, el panel tiene aspecto de cajón aparte: esquinas redondeadas, borde y fondo con el color de las luces, y más sombra. En los dos diseños.
+- Para revertir: git revert del commit v4.11.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.

@@ -1500,3 +1500,13 @@ body{padding:0;overflow:hidden}.wrap{max-width:none;margin:0;gap:0}
 .rit .rp{width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent;margin:0 2px 0 3px}.rit.cur{border-color:var(--on)}.rit[aria-pressed=true]{background:var(--on);color:var(--onfg);border-color:var(--on)}.rit[aria-pressed=true] small{color:inherit}.rit[aria-pressed=true] .rp{width:12px;height:12px;border:0;background:currentColor;margin:0 1px 0 3px}
 .rm{grid-column:1/-1;display:grid;grid-template-columns:repeat(32,1fr);gap:1px;height:8px;padding:1px;border-radius:3px;background:#0a0d14}.rm i{background:var(--p);border-radius:1px}.rm i:nth-child(8n+1):not(:first-child){margin-left:2px}.rm i.ph{background:#fff;box-shadow:0 0 0 1px #fff}
 #t-rit .smpn{color:var(--fg)}
+/* v4.11 asa del panel Sonido: 20 px a la vista, 8 más por encima sin dibujar, y la fila de botones también arrastra */
+.sdgrip{height:20px;position:relative}.sdgrip::before{content:"";position:absolute;inset:-8px 0 0}.sdgrip i{width:64px;height:6px;opacity:1}.sdh,.sdh button{touch-action:none}
+@media (min-width:1100px) and (min-height:541px),(orientation:landscape) and (max-height:540px) and (min-width:600px){.sdh,.sdh button{touch-action:manipulation}}
+/* v4.11 el cajón Sonido se distingue de lo principal: pieza aparte, levantada, con el color de las luces. En horizontal y en ordenador es un panel fijo y no cambia */
+@media not all and (orientation:landscape) and (max-height:540px) and (min-width:600px){@media not all and (min-width:1100px) and (min-height:541px){
+.sdock{--mute:color-mix(in srgb,var(--fg) 88%,var(--dev2));--pfg:var(--mute);--dw:color-mix(in srgb,var(--on) 13%,var(--dk1));--dw2:color-mix(in srgb,var(--on) 7%,var(--dev2));background:linear-gradient(180deg,var(--dw),var(--dw2));border:2px solid var(--on);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -14px 28px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14)}
+.sdock .sdgrip{background:none;border-radius:16px 16px 0 0}.sdock .sdgrip i{background:var(--on);filter:brightness(1.05)}
+.sdock .sdh{background:none;border-bottom:0;padding-top:2px}.sdock.open .sdh{border-bottom:1px solid color-mix(in srgb,var(--on) 45%,transparent);padding-bottom:8px}
+:root[data-bg="acero"] .sdock{--mute:var(--fg);--dw:color-mix(in srgb,var(--on) 12%,#3a3f45);--dw2:color-mix(in srgb,var(--on) 7%,#30353a)}
+}}

@@ -268,7 +268,7 @@ Los proyectos guardados con versiones anteriores se abren sin problema: la app l
 
 ## 9. El panel Sonido y los módulos de mezcla
 
-Bajo la rejilla, los pads, el piano roll y el Mixer siempre está el panel **Sonido**. Tócalo (la flecha) para abrirlo o cerrarlo. Arrastra la **asa** de arriba para cambiar su altura; doble toque la deja en la altura normal. Tiene tres pestañas: **Macro, Canal y EQ**. La mezcla, los efectos y el master tienen su propio módulo a pantalla completa en la barra de abajo: **Mixer, FX y Master**.
+Bajo la rejilla, los pads, el piano roll y el Mixer siempre está el panel **Sonido**. Tócalo (la flecha) para abrirlo o cerrarlo. Para cambiar su altura, arrastra la **barrita** de arriba o la propia fila de botones (Sonido, Macro, Canal, EQ): un toque los pulsa y deslizar el dedo mueve el panel. Arrastrado hasta abajo se cierra, y al reabrirlo recupera su altura. Doble toque en la barrita la deja en la altura normal. Tiene tres pestañas: **Macro, Canal y EQ**. La mezcla, los efectos y el master tienen su propio módulo a pantalla completa en la barra de abajo: **Mixer, FX y Master**.
 
 ### 9.1 Macro
 

@@ -789,11 +789,23 @@ function showTab(t){const snd=SND.includes(t);if(snd){S.snd=t;t=DKT.includes(S.t
   TABS.forEach(n=>{const p=$('#t-'+n);p.hidden=n!==t&&!(n==='mix'&&mixOn()&&t!=='mst');p.setAttribute('role','tabpanel');if(n===t)p.setAttribute('aria-labelledby',TG[g].length>1?'subtab-'+t:'tab-'+g)});syncDock();if(mixOn()){updMixUI();kick()}if(t==='mst')mstG();else if(t==='fx'){FXDEF.forEach(d=>{fxCv[d.id]=null;drawFxG(d.id)});kick()}else if(t==='eq'){eqDirty=true;renderEq();kick()}if(t!=='dir')pfAll();else paintDir();if(t==='pads')renderPads();if(t==='roll')renderRoll();if(t==='trk')tgKey='';if(t==='song')renderSong();if(t==='file')renderSlots();if(t==='rit')paintRit();paintSrc();upd()}
 $('#sndTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.snd=b.dataset.t;setDk(true);syncDock();saveSoon()});
 $('#sndTog').addEventListener('click',()=>{setDk(!dkO());syncDock();saveSoon()});
-/* asa: arrastra para cambiar la altura del panel Sonido (doble toque = altura normal) */
-(()=>{const g=$('#sdGrip'),bd=$('#sndBody');let y0=0,h0=0,on=false,last=0;const setH=h=>{S.dockH=clamp(Math.round(h),110,Math.round(innerHeight*.66));bd.style.maxHeight=S.dockH+'px';saveSoon()};
-  g.addEventListener('pointerdown',e=>{e.preventDefault();const n=Date.now();if(n-last<300){last=0;S.dockH=0;bd.style.maxHeight='';saveSoon();return}last=n;if(!dkO()){setDk(true);syncDock()}on=true;y0=e.clientY;h0=bd.getBoundingClientRect().height;try{g.setPointerCapture(e.pointerId)}catch(err){}});
-  let raf=0,ny=0;g.addEventListener('pointermove',e=>{if(!on)return;bumpLA();ny=e.clientY;if(!raf)raf=requestAnimationFrame(()=>{raf=0;S.dockH=clamp(Math.round(h0+(y0-ny)),110,Math.round(innerHeight*.66));bd.style.maxHeight=S.dockH+'px'})});['pointerup','pointercancel'].forEach(ev=>g.addEventListener(ev,()=>{if(on)saveSoon();on=false}));
-  g.addEventListener('keydown',e=>{if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();if(!dkO()){setDk(true);syncDock()}setH(bd.getBoundingClientRect().height+(e.key==='ArrowUp'?32:-32))})})();
+/* asa (v4.11): se arrastra desde la barrita o desde la fila de botones de debajo. Un toque en un botón sigue siendo un toque; hasta el fondo cierra el panel, y al abrirlo recupera su altura. Doble toque en la barrita = altura normal */
+(()=>{const g=$('#sdGrip'),bd=$('#sndBody'),hd=$('#soundDock .sdh'),dk=$('#soundDock'),MIN=110,CL=80,mx=()=>Math.round(innerHeight*.66);let id=null,y0=0,x0=0,h0=0,h=0,on=false,grip=false,last=0,raf=0,eat=0;
+  const lim=v=>clamp(Math.round(v),MIN,mx()),setH=v=>{S.dockH=lim(v);bd.style.maxHeight=S.dockH+'px';saveSoon()},shut=()=>{setDk(false);syncDock();saveSoon()};
+  const fits=()=>g.offsetParent!==null;/* en horizontal y en ordenador el panel es fijo */
+  dk.addEventListener('pointerdown',e=>{grip=g.contains(e.target);if(id!=null||!fits()||e.button>0||!(grip||hd.contains(e.target)))return;id=e.pointerId;y0=e.clientY;x0=e.clientX;on=false;eat=0;
+    if(grip){e.preventDefault();try{dk.setPointerCapture(id)}catch(err){}}});
+  dk.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dy=y0-e.clientY;
+    if(!on){if(Math.abs(dy)<(grip?4:9)||Math.abs(dy)<Math.abs(e.clientX-x0))return;on=true;try{dk.setPointerCapture(id)}catch(err){}
+      if(dkO())h0=bd.getBoundingClientRect().height;else{if(dy<0){on=false;return}h0=0;setDk(true);syncDock();bd.style.maxHeight='0px'}y0=e.clientY}
+    bumpLA();h=clamp(h0+(y0-e.clientY),0,mx());if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(on)bd.style.maxHeight=Math.round(h)+'px'})});
+  const end=e=>{if(e.pointerId!==id)return;id=null;cancelAnimationFrame(raf);raf=0;
+    if(on){on=false;eat=performance.now()+400;if(h<CL)shut();else setH(h);last=0;return}
+    if(!grip||e.type!=='pointerup')return;const n=Date.now();if(!dkO()){setDk(true);syncDock();saveSoon()}else if(n-last<350){last=0;S.dockH=0;bd.style.maxHeight='';saveSoon();return}last=n};
+  ['pointerup','pointercancel'].forEach(ev=>dk.addEventListener(ev,end));
+  /* el clic que llega al soltar un arrastre no pulsa el botón */
+  dk.addEventListener('click',e=>{if(performance.now()<eat&&e.detail){eat=0;e.stopPropagation();e.preventDefault()}},true);
+  g.addEventListener('keydown',e=>{if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();const up=e.key==='ArrowUp';if(!dkO()){if(up){setDk(true);syncDock()}return}const c=bd.getBoundingClientRect().height;if(!up&&c<=MIN+1)return shut();setH(c+(up?32:-32))})})();
 function moveTabByKey(e,root){if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;const a=[...root.querySelectorAll('[role="tab"]')];if(!a.length)return;let i=a.indexOf(document.activeElement);if(e.key==='Home')i=0;else if(e.key==='End')i=a.length-1;else i=(i+(e.key==='ArrowRight'?1:-1)+a.length)%a.length;e.preventDefault();a[i].click();a[i].focus()}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const g=b.dataset.g;if(g==='synth'&&!MEL(S.ch))setCh(melSel);showTab(lastT[g]||TG[g][0])}});
 $('#subs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.t)});
