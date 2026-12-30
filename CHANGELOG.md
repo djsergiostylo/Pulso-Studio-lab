@@ -794,6 +794,7 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - **Móvil tumbado:** FX, Ecualizador, Master y Menú usan la columna que quedaba vacía bajo el transporte.
 - Los atajos de teclado salen abiertos en Ajustes al usar un ordenador.
 - Arreglado: la marca de 20k del ecualizador salía cortada.
+- Arreglado: en modo escenario, el botón Salir tapaba mandos en horizontal y en ordenador. Ahora va a la izquierda.
 - En vertical no cambia nada más.
 - Para revertir: git revert del commit v4.9.
 
