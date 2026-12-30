@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0d0f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=3.15">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0d0f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=3.16">
 <title>Pulso Studio · Tu groovebox en el móvil</title>
 <meta name="description" content="Secuenciador de 16 pasos y pads para crear ritmos desde el móvil. Por Pulso Lab.">
 <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
     <div class="head">
       <div class="lcd" id="lcd" data-v="info" role="button" tabindex="0" aria-label="Cambiar pantalla: info, onda o espectro">
         <div class="l1" id="l1">■ KICK · PAT A</div>
-        <div class="big"><span id="lb">132</span><small>BPM</small><span class="ver" aria-label="Versión v3.15">v3.15</span></div>
+        <div class="big"><span id="lb">132</span><small>BPM</small><span class="ver" aria-label="Versión v3.16">v3.16</span></div>
         <div class="l2" id="l2">LISTO</div><div class="lsteps" id="lsteps" aria-hidden="true"></div><canvas id="scope" aria-hidden="true"></canvas><span class="md" id="md"></span><span class="ldots" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="lvol" id="lvol"><button type="button" id="lmute" aria-label="Silenciar" aria-pressed="false"><i data-ic="spk"></i></button><input id="lvr" type="range" min="0" max="100" step="1" value="100" aria-label="Volumen de escucha"><output id="lvo" for="lvr">100%</output></div>
       </div>
@@ -77,7 +77,16 @@
 
     <section id="t-trk" class="tab" hidden>
       <div class="tch" id="tch" role="group" aria-label="Pista"></div>
-      <div class="tg8" id="tg" role="group" aria-label="Pasos de la pista; arrastra para pintar varios y mantén pulsado para cambiar la fuerza"></div>
+      <div class="tg8" id="tg" role="group" aria-label="Pasos de la pista; arrastra para pintar varios y mantén pulsado un paso para editarlo"></div>
+      <div class="card stp" id="stp" hidden>
+        <div class="stph"><button type="button" class="prb" id="stpP" aria-label="Paso anterior">‹</button><h3 id="stpT"></h3><button type="button" class="prb" id="stpN" aria-label="Paso siguiente">›</button><button type="button" class="prb" id="stpZ" aria-label="Cerrar"><i data-ic="x"></i></button></div>
+        <div class="seg" id="stpV" role="group" aria-label="Fuerza"><button type="button" data-v="1">Flojo</button><button type="button" data-v="2">Normal</button><button type="button" data-v="3">Fuerte</button></div>
+        <div class="seg"><button type="button" id="stpA" aria-pressed="false">Acento</button><button type="button" id="stpR">Redoble ×1</button><button type="button" id="stpS" aria-pressed="false">Slide</button></div>
+        <div class="stpc"><label for="stpC">Suena</label><select id="stpC"></select><button type="button" class="fn" id="stpX" disabled>Quitar cambios</button></div>
+        <div class="knobs" id="stpK"></div>
+      </div>
+      <div class="seg" id="mrRow"><button type="button" id="mrB" aria-pressed="false">● Grabar movimiento</button><button type="button" id="mrX">Borrar movimiento</button></div>
+      <p class="note">Mantén pulsado un paso para abrirlo: lo que muevas ahí solo cambia en ese paso. También puedes mantener un paso con un dedo y girar un mando de Canal con otro. "Grabar movimiento" apunta paso a paso lo que hagas con los mandos de Canal mientras suena. Un rombo marca los pasos con cambios.</p>
     </section>
 
     <section id="t-pads" class="tab" hidden>
@@ -349,6 +358,6 @@
   
 </main>
 
-<script src="./app.js?v=3.15"></script>
+<script src="./app.js?v=3.16"></script>
 
 </body></html>

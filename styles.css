@@ -1223,3 +1223,11 @@ body{padding:0;overflow:hidden}.wrap{max-width:none;margin:0;gap:0}
 .pchips>button.qd{background:color-mix(in srgb,var(--on) 45%,var(--key));color:var(--fg);box-shadow:inset 0 0 0 2px var(--on)}.pchips>[data-bk]{font-size:17px}
 .pts{gap:5px}.pts .seg{flex-direction:row}.pts .seg>button{min-height:36px;position:relative}.pts .seg>.pc{flex:0 0 34px;font-size:12px;padding:0}
 .spal{display:flex;flex-wrap:wrap;gap:4px}.spal .sc{flex:0 0 36px;height:36px}.spal .sc[aria-pressed="true"]{box-shadow:0 0 0 2px var(--dev),0 0 0 4px var(--fg)}
+/* ---------- v3.16: cambios por paso ---------- */
+.step.lk::before{content:"";position:absolute;right:3px;top:3px;width:6px;height:6px;transform:rotate(45deg);background:currentColor;z-index:1}#grid .step.lk::before{width:5px;height:5px}
+.tg8 .step.se{outline:2px solid var(--fg);outline-offset:1px;z-index:2}
+.stp{gap:9px}.stph{display:flex;align-items:center;gap:6px}.stph h3{flex:1;text-align:center;border:0!important;padding:0!important;font-size:12px!important}.stph .prb{font-size:18px;min-width:38px;min-height:34px}
+.stpc{display:flex;align-items:center;gap:8px}.stpc select{flex:1;min-width:0;min-height:38px}.stpc .fn{flex:0 0 auto;padding:0 10px;min-height:38px;font-size:10.5px}
+#stpK .k{position:relative}#stpK .k.on label,#stpK .k.on output{color:var(--ch)}#stpK .lkx{display:none;position:absolute;right:0;top:-5px;width:26px;height:26px;border:0;background:none;color:var(--fg);padding:0}#stpK .k.on .lkx{display:block}#stpK .k.on output{margin-right:24px}
+#mrB[aria-pressed="true"]{background:#c21818!important;color:#fff!important}
+.stpc label{font-size:12px;font-family:var(--disp)}

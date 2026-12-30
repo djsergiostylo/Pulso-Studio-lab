@@ -690,6 +690,16 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Los proyectos de 4 patrones se abren igual, y si solo se usan 4 se guardan en el formato de siempre. Los vacíos no ocupan.
 - Para revertir: git revert del commit v3.15.
 
+## v3.16 (2026-12-30) — Claude
+- En **Pista**, mantener un paso abre su editor: fuerza, acento, redoble, slide y los ajustes del canal solo para ese paso (también volumen y panorama).
+- Los cambios de filtro, envíos, volumen y panorama duran hasta el siguiente golpe del canal; los del propio sonido, solo ese golpe.
+- **Suena**: 1 de cada 2, 1 de cada 4, 25 %, 50 %... por paso.
+- **Grabar movimiento**: con la música en marcha, lo que hagas con los mandos de Canal se apunta paso a paso. Al soltar, el mando vuelve a su sitio.
+- Un rombo marca los pasos con cambios. Se copian con la pista, se deshacen, se borran con la nota y salen igual en el WAV.
+- Drive queda fuera: su curva no se puede cambiar a tiempo dentro de un paso. En el Acid está Distorsión, que sí se puede.
+- Se guarda en cada patrón (clave lk).
+- Para revertir: git revert del commit v3.16.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.

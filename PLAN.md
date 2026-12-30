@@ -3,7 +3,7 @@
 Documento vivo: qué se va a hacer, en qué orden, cómo se sabe que está bien y en qué punto vamos.
 Lo ya publicado se detalla en [CHANGELOG.md](CHANGELOG.md).
 
-**Ahora:** v3.15 hecha. **Siguiente:** v3.16, movimiento por paso.
+**Ahora:** v3.16 hecha. **Siguiente:** v3.17, efectos de directo.
 
 ## Objetivo
 
@@ -70,7 +70,7 @@ Estados: ⬜ pendiente · 🔨 en curso · 👂 falta que el usuario lo escuche 
 | Estado | Versión | Qué se hace | Terminado cuando |
 |---|---|---|---|
 | 👂 | 3.15 | **16 patrones**, con cambio a compás | Los proyectos de 4 patrones se abren igual, y el cambio entra a tiempo |
-| ⬜ | 3.16 | **Movimiento por paso.** Mantener un paso y girar un control solo para él. Grabar movimientos | El movimiento se ve en el paso, se borra fácil y sale igual en el WAV |
+| 👂 | 3.16 | **Movimiento por paso.** Mantener un paso y girar un control solo para él. Grabar movimientos | El movimiento se ve en el paso, se borra fácil y sale igual en el WAV |
 | ⬜ | 3.17 | **Efectos de directo.** Repetición, corte, filtro y eco mientras se mantiene el dedo | Al soltar vuelve al sonido normal, a tiempo y sin clics |
 | ⬜ | 4.0 | **Listo para tocar.** Sin internet, MIDI donde el navegador lo permita y pistas separadas en WAV | Se abre en modo avión, y las pistas exportadas quedan alineadas |
 
@@ -126,6 +126,7 @@ Una línea por versión publicada, la más reciente arriba.
 
 | Fecha | Versión | Resultado y medidas | Opinión del usuario |
 |---|---|---|---|
+| 2026-12-30 | 3.16 | Un paso con volumen 0 queda en silencio en el WAV; el movimiento grabado se copia, se deshace y se borra | |
 | 2026-12-30 | 3.15 | 16 patrones. El cambio entra en el paso 1. Proyectos de v3.3 abiertos sin cambios | |
 | 2026-12-30 | 3.14 | Incluye v3.13. Groove entero sin scroll en 844 × 390; en ordenador, secuenciador, mixer y sonido a la vez | |
 | 2026-12-30 | 3.12 | Vista Pista con pasos de 41 px de ancho a 360 px. Letra mínima de 10 px. Sin desbordes a 390 y 360 | |
