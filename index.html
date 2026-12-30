@@ -1,4 +1,4 @@
-<!doctype html><html data-skin="obs" data-bg="obs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11151f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=4.2">
+<!doctype html><html data-ui="obs" data-skin="obs" data-bg="obs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11151f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=4.3">
 <title>Pulso Studio · Tu groovebox en el móvil</title>
 <meta name="description" content="Secuenciador de 16 pasos y pads para crear ritmos desde el móvil. Por Pulso Lab.">
 <meta property="og:type" content="website">
@@ -15,8 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pulso Studio · Tu groovebox en el móvil">
 <meta name="twitter:image" content="https://djsergiostylo.github.io/Pulso-Studio-lab/preview.png">
+<script>/* aplica el diseño guardado antes de pintar, para que no parpadee al abrir */try{const s=JSON.parse(localStorage.getItem('pulsostudio1')).S,d=document.documentElement.dataset;if(s.v41){d.ui=s.ui==='cla'?'cla':'obs';d.skin=s.skin;if(s.bg==='negro')delete d.bg;else d.bg=s.bg}}catch(e){}</script>
 </head><body>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap">
 
 
 <main class="wrap">
@@ -25,7 +26,7 @@
     <div class="head">
       <div class="lcd" id="lcd" data-v="info" role="button" tabindex="0" aria-label="Cambiar pantalla: info, onda o espectro">
         <div class="l1" id="l1">■ KICK · PAT A</div>
-        <div class="big"><span id="lb">132</span><small>BPM</small><span class="ver" aria-label="Versión v4.2">v4.2</span></div>
+        <div class="big"><span id="lb">132</span><small>BPM</small><span class="ver" aria-label="Versión v4.3">v4.3</span></div>
         <div class="l2" id="l2">LISTO</div><div class="lsteps" id="lsteps" aria-hidden="true"></div><canvas id="scope" aria-hidden="true"></canvas><span class="md" id="md"></span><span class="ldots" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="lvol" id="lvol"><button type="button" id="lmute" aria-label="Silenciar" aria-pressed="false"><i data-ic="spk"></i></button><input id="lvr" type="range" min="0" max="100" step="1" value="100" aria-label="Volumen de escucha"><output id="lvo" for="lvr">100%</output></div>
       </div>
@@ -172,9 +173,10 @@
 <section id="t-look" class="tab" hidden>
       <div class="card" id="skinCard">
         <h3>Aspecto</h3>
+        <div class="skins"><span>Diseño</span><div id="uis" role="group" aria-label="Diseño de la app"></div></div>
         <div class="skins"><span>Luces (color)</span><div id="skins" role="group" aria-label="Color de las luces"></div></div>
         <div class="skins"><span>Fondo (chasis)</span><div id="bgs" role="group" aria-label="Fondo del chasis"></div></div>
-        <p class="note">Luces cambia el color de los botones encendidos y de la pantalla. Fondo cambia el tono del chasis, del negro al plata. Se combinan como quieras.</p>
+        <p class="note">Diseño cambia toda la apariencia: Obsidiana usa mandos giratorios y Clásico barras deslizantes. Los proyectos y el sonido son los mismos, y cada diseño recuerda sus luces y su fondo. Luces cambia el color de los botones encendidos y de la pantalla. Fondo cambia el tono del chasis, del negro al plata. Se combinan como quieras.</p>
       </div>
       <div class="card" id="viewCard">
         <h3>Pantalla y audio</h3>
@@ -373,6 +375,6 @@
   
 </main>
 
-<script src="./app.js?v=4.2"></script>
+<script src="./app.js?v=4.3"></script>
 
 </body></html>

@@ -736,6 +736,15 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Medido: en el centro la salida es idéntica a la entrada, y 60 ms después de soltar vuelve a serlo (el eco deja su cola).
 - Para revertir: git revert del commit v4.2.
 
+## v4.3 (2026-12-30) — Claude
+- **Diseño**, en Menú → Aspecto: Obsidiana (de fábrica) o Clásico, el aspecto de la v4.0 con barras deslizantes. Cambia al momento, sin parar la música.
+- Los proyectos, los samples y el sonido son los mismos. Cada diseño recuerda sus luces y su fondo. La elección se guarda en el dispositivo (claves ui y look en SAVE).
+- El pad XY de Directo está en los dos.
+- Arreglado: el botón Deshacer se encendía al cambiar un ajuste del dispositivo, aunque no hubiera nada que deshacer.
+- Arreglado: título de las pistas de audio poco legible sobre los fondos Gris acero y Plata.
+- Comprobado: el Clásico tiene los mismos estilos que la v4.0 en las 12 vistas y cuatro tamaños de pantalla.
+- Para revertir: git revert del commit v4.3.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.

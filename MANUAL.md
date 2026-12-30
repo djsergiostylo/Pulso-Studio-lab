@@ -2,7 +2,7 @@
 
 Pulso Studio es una **estación de techno para el móvil** (con aspecto de hardware) que funciona en el navegador: baterías, bajos y sintes, patrones, piano roll, efectos y exportación a WAV, todo sin instalar nada.
 
-Este manual explica cada pantalla con capturas. Las capturas usan el aspecto **Obsidiana**, pero todo funciona igual con las demás.
+Este manual explica cada pantalla con capturas. Las capturas usan el diseño **Obsidiana**. Con el diseño **Clásico** (Menú → Aspecto → Diseño) todo funciona igual, pero los mandos son barras que se deslizan de lado.
 
 > **Versión:** en la pantallita de la app, arriba a la derecha, pone la versión que tienes cargada (por ejemplo `v3.0`).
 
@@ -246,7 +246,7 @@ Dos cosas: el **subidón** y los **seis macros**.
 
 ![Pestaña Macro: subidón](manual/img/09-macro.jpg)
 
-**Subidón.** Un deslizador grande que mueves tú. Cuanto más a la derecha, más suben a la vez el **filtro de graves**, la **reverb**, el **delay** y el **drive**. Las barritas de debajo muestran cada uno en vivo.
+**Subidón.** Un mando que mueves tú. Cuanto más lo subes, más suben a la vez el **filtro de graves**, la **reverb**, el **delay** y el **drive**. Las barritas de debajo muestran cada uno en vivo.
 
 - **Al soltar: Drop** vuelve todo de golpe a como estaba y suena un golpe. **Quedarse** deja el deslizador donde lo sueltes.
 - **Curva:** Suave (sube pronto), Normal o Explosivo (sube al final).
@@ -378,12 +378,15 @@ Está en **Menú → Aspecto**. Cambia cómo se ve la app y da acceso a este man
 
 ![Pestaña Aspecto](manual/img/08-aspecto.jpg)
 
+- **Diseño:** cambia toda la apariencia al momento, sin parar la música. **Obsidiana** (el de fábrica) usa mandos giratorios, faders de aluminio y medidores LED. **Clásico** es el aspecto de la v4.0, con barras deslizantes. Los proyectos, los samples y el sonido son los mismos en los dos. Cada diseño recuerda sus luces y su fondo, y la elección se guarda en este dispositivo.
 - **Luces (color):** cinco colores para los botones encendidos y la pantalla: **Obsidiana** (cian, el de fábrica), **Stylo** (naranja), **Acid** (verde), **Hielo** (cian) y **Rojo 909**.
 - **Fondo (chasis):** el tono del aparato: **Obsidiana** (el de fábrica), **Negro**, **Grafito**, **Azul noche**, **Gris acero** y **Plata** (claro, con letras oscuras). Se combina con cualquier color de luces. La pantalla y las ranuras de los controles siguen oscuras en todos. Se recuerda en este dispositivo; no viaja en el proyecto.
 - **Luces extra:** destellos al sonar en pads, nombres y pantalla. Gastan batería, así que viene **apagado**. Si el audio suena entrecortado, déjalo apagado.
 - **Audio:** **Rápido**, **Equilibrado** o **Estable**. Es el tamaño del búfer de audio: más búfer, más retraso al tocar pero menos cortes. El cambio se aplica **al recargar** la página.
 - **MIDI:** conecta un teclado o controlador. Las notas tocan el canal elegido y las del canal MIDI 10 tocan las baterías; con REC en Pads y Play en marcha, se graban. **Asignar mando:** mueve un control de la app y después el mando de tu controlador. Funciona en Chrome y Edge (Android y ordenador); en iPhone no.
 - **Ayuda · Abrir el manual:** el botón que abre este manual, al final de la pestaña.
+
+![El Mixer con el diseño Clásico](manual/img/08c-clasico.jpg)
 
 ![Al final de Aspecto está el botón del manual](manual/img/08b-aspecto-manual.jpg)
 
