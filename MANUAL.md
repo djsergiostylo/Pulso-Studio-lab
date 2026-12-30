@@ -231,7 +231,7 @@ Todo sobre el canal que has elegido.
 - **Sample propio:** carga un audio de hasta 8 segundos. Se guarda en este móvil.
 - **Mis kits guardados:** guarda y recupera tus ajustes de baterías.
 - **SUB y sintes:** onda (Sin, Tri, Saw, Sqr), tono y escala, y **Capa +1 octava**.
-- **Modelo de sonido (baterías):** cada batería puede cambiar de timbre sin cambiar de canal. **Kick:** Clásico, Duro (más pegada y clic) o Largo (más grave y con cola). **Snare:** Clásico o Rimshot. **Hat y Open:** Metal o Ruido (más suave). **Tom:** Tom o Cencerro. Clásico, Metal y Tom son los sonidos de siempre. El modelo viaja con el proyecto; si el canal tiene un sample propio, suena el sample.
+- **Modelo de sonido (baterías):** cada batería puede cambiar de timbre sin cambiar de canal. **Kick:** Clásico, Duro (más pegada y clic), Largo (más grave y con cola), Rumble (cola grave que respira al tempo entre golpes), Distorsión (roto por arriba, con el grave limpio) o House (corto y redondo). Un golpe nuevo corta la cola del anterior. **Snare:** Clásico o Rimshot. **Hat y Open:** Metal o Ruido (más suave). **Tom:** Tom o Cencerro. Clásico, Metal y Tom son los sonidos de partida. El modelo viaja con el proyecto; si el canal tiene un sample propio, suena el sample.
 - **Kits y presets:** además de Original, 808, 909, Lo-fi, Seco y Techno hay cuatro kits nuevos (**Hard, Industrial, Minimal y Dub**) que también eligen el modelo de cada batería. Sub, Acid, Stab y Lead tienen tres presets nuevos cada uno.
 
 ### 8.3 Mixer y Master
@@ -247,7 +247,7 @@ El módulo **Mixer** muestra los canales. El módulo **Master** reúne los medid
 **Limitador.** Es un limitador de picos: lo que pase de cierto nivel se atenúa, y lo que no llega, pasa sin cambios. Se pliega tocando su nombre. Tiene dos barras:
 
 - **TECHO** (de −12 a 0 dBFS, por defecto −1 dB): el nivel máximo que dejará pasar. Solo atenúa lo que se pase de ahí.
-- **ENTRADA** (de 0 a +12 dB, por defecto 0 dB): sube la señal antes de limitar. Solo subes el volumen si tú lo pides, y se ve el valor.
+- **ENTRADA** (de 0 a +12 dB, por defecto 0 dB): sube la señal antes de limitar, además de lo que ya sube **Pegada**.
 - **Vúmetro ENTRADA:** muestra el nivel que llega al limitador, de −48 a +12 dB. La raya fina es 0 dB y la gruesa es donde empieza a limitar. Cuando el limitador atenúa, la barra se pone naranja y sale la reducción en dB (**RED.**). Pasar de 0 dB aquí no es un fallo: el limitador lo recoge.
 - **Doble toque** en una barra la devuelve a su valor por defecto.
 
@@ -255,7 +255,8 @@ El módulo **Mixer** muestra los canales. El módulo **Master** reúne los medid
 
 ![Módulo Master: medidores PICO y RMS, placa del master y ajustes](manual/img/12b-mix-master.jpg)
 
-- **Placa MASTER:** toca la placa para **mostrar u ocultar los ajustes del master** (Low pass, High pass, Medios, Resonancia HP, Frec. medios, Brillo, Ancho estéreo, Drive, Swing y Humanizar). Son los mismos de FX → Master, y se mueven a la vez. Doble toque restablece cada ajuste.
+- **Placa MASTER:** toca la placa para **mostrar u ocultar los ajustes del master** (Pegada, Low pass, High pass, Medios, Resonancia HP, Frec. medios, Brillo, Ancho estéreo, Drive, Swing y Humanizar). Son los mismos de FX → Master, y se mueven a la vez. Doble toque restablece cada ajuste.
+- **Pegada** (0 a 100 %, por defecto 60 %): junta y sube la mezcla antes del limitador (compresión suave y recorte de picos). Con 60 % el patrón inicial sale a volumen de club (unos −10 LUFS); a 0 % la mezcla queda abierta y más baja; por encima de 80 % aprieta mucho y el bombo pierde relieve.
 - **LED de la placa:** apagado cuando todo va bien, **naranja** si el limitador trabaja bastante o el master empieza a saturar, y **rojo** si distorsiona.
 - **Fader horizontal, medidor de LEDs y escala en dB:** el volumen del master y su nivel.
 - **NIVEL y PICO:** el pico es el valor más alto que ha pasado por el master desde la última vez. El botón **↺** lo reinicia. Solo mide con el módulo Mixer o Master abierto.
@@ -284,7 +285,7 @@ El módulo **FX** tiene dos vistas: **Efectos** y **Ecualizador**. Los efectos s
 - **Chorus sin graves:** el chorus no toca lo que hay por debajo de unos 170 Hz, así el bombo y el sub se quedan centrados y firmes.
 - **Compresor sin salto de volumen:** al encenderlo ya no sube el volumen por su cuenta; aprieta la mezcla y el nivel lo recuperas con **Ganancia**.
 - **Sidechain:** el kick baja el volumen de los canales marcados, para que los graves respiren.
-- **Master:** filtros (con **Resonancia LP** y **Resonancia HP**), medios, brillo, ancho estéreo, drive, swing, humanizar, **Limitador: techo**, **Limitador: entrada** y volumen.
+- **Master:** filtros (con **Resonancia LP** y **Resonancia HP**), medios, brillo, ancho estéreo, drive, swing, humanizar, **Limitador: techo**, **Limitador: entrada**, **Pegada** y volumen.
 - **Doble toque** en un control lo devuelve a su valor. Por defecto el drive del master está en 0 % y la ganancia del compresor en 0 dB.
 
 ### 8.5 EQ

@@ -595,6 +595,16 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Medido exportando cada modelo en solo: todos suenan, sin errores, a un nivel parecido al del clásico de su canal. No están escuchados.
 - Para revertir: git revert del commit v3.3.
 
+## v3.4 (2026-12-30) — Claude
+- Bombo nuevo: los tres modelos de antes (Clásico, Duro y Largo) están rehechos y hay tres más: **Rumble** (cola grave que respira en las semicorcheas, al tempo del proyecto), **Distorsión** (se rompe por arriba y conserva el grave limpio) y **House** (corto y redondo). Un golpe nuevo corta la cola del anterior.
+- **Pegada** (Master y FX > Master, 60 % por defecto): compresor de grupo que no reacciona a los graves, saturación suave de picos a 4x y ganancia, justo antes del limitador. A 0 % no toca la señal. Es del proyecto: clave pun en PROJ y SAVE.
+- El fader del master ya no lleva una bajada oculta: 0 dB en pantalla son 0 dB, y ese es ahora el valor de fábrica.
+- El primer Play ya usa el limitador real. Antes la primera reproducción sonaba con uno de reserva hasta que parabas.
+- El WAV exportado empieza justo en el golpe (antes 3,2 ms tarde), así encaja mejor en bucle.
+- Medido en el WAV del patrón inicial: de -19,3 a -9,7 LUFS, pico de -5,4 a -1,0 dBFS. A igual volumen, la diferencia entre el golpe y el hueco baja unos 1,4 dB y el pico del golpe unos 4 dB: es el precio del nivel. No está escuchado.
+- OJO: los proyectos anteriores se abren igual, pero suenan distintos y mucho más fuertes (migPun: reciben Pegada 60 % menos lo que ya subían con la Entrada del limitador). Los samples propios del bombo no cambian.
+- Para revertir: git revert del commit v3.4.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.
