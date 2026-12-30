@@ -1143,3 +1143,10 @@ input[type=range]::-moz-range-thumb,.fxc input[type=range]::-moz-range-thumb,.ms
 /* fondos claros: los textos con el color del canal pasan al color de letra normal para que se lean */
 :root:is([data-bg="acero"],[data-bg="plata"]) :is(#sndCh,#rollVo,.sdb #chipsCan .chip .nm,.mixlim .limin span){color:var(--fg)}
 .sdb #chipsCan .chip .nm[aria-pressed="true"]{color:#14110d!important}
+
+/* ---------- v3.8 biblioteca de sonidos ---------- */
+.libsty{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.libsty::-webkit-scrollbar{display:none}.libsty .pre{flex:0 0 auto}
+.librow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.lbi{display:flex;min-width:0}.lbi .lbn{flex:1;min-width:0;padding:0 8px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-top-right-radius:0;border-bottom-right-radius:0}
+.lbf{flex:0 0 40px;min-height:40px;border:1px solid var(--ln);border-left:0;border-radius:0 5px 5px 0;background:var(--key);color:var(--fg);font-size:17px;line-height:1}
+.lbf[aria-pressed="true"]{color:var(--on)}

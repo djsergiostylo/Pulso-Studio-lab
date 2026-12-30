@@ -630,6 +630,15 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Medido exportando cada motor en solo: todos suenan y sin errores. No está escuchado.
 - Para revertir: git revert del commit v3.7.
 
+## v3.8 (2026-12-30) — Claude
+- Tarjeta "Sonidos" en Canal: entre 8 y 15 sonidos por instrumento (109 en total), con filtro por estilo (Duro, Acid, Lento, House) y favoritos.
+- Tocar un sonido lo pone y lo hace sonar, también con la música en marcha. "Volver al sonido anterior" recupera el que había antes de empezar a probar.
+- Sustituye a los presets de Sub, Acid, Stab y Lead, que siguen dentro de la biblioteca.
+- Kits nuevos: Techno duro, Bodega, Acid, Lento y House.
+- Los favoritos son del dispositivo (clave fav en SAVE).
+- Comprobado: los 109 suenan. No están escuchados.
+- Para revertir: git revert del commit v3.8.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.

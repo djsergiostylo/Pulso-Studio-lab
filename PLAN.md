@@ -3,7 +3,7 @@
 Documento vivo: qué se va a hacer, en qué orden, cómo se sabe que está bien y en qué punto vamos.
 Lo ya publicado se detalla en [CHANGELOG.md](CHANGELOG.md).
 
-**Ahora:** v3.7 hecha. **Siguiente:** v3.8, biblioteca de sonidos.
+**Ahora:** v3.8 hecha, fase de sonido completa. **Siguiente:** v3.9, biblioteca de samples.
 
 ## Objetivo
 
@@ -47,7 +47,7 @@ Estados: ⬜ pendiente · 🔨 en curso · 👂 falta que el usuario lo escuche 
 | 👂 | 3.5 | **Baterías.** Hats, clap, caja y percusión nuevos, con variación entre golpes | 16 hats seguidos no suenan a copia, y cada voz se distingue en la mezcla |
 | 👂 | 3.6 | **Acid y bajo.** Filtro estilo 303, distorsión propia, bajo rumble | La resonancia alta canta sin saltos de volumen, y slide y acento se notan |
 | 👂 | 3.7 | **Sintetizadores.** FM, supersaw, órgano, piano house, pads y ruido, a elegir en Stab y Lead | Cada motor tiene sus controles y se guarda en el proyecto |
-| ⬜ | 3.8 | **Biblioteca.** Unos 100 sonidos por estilo e instrumento, escucha previa y favoritos. Kits de techno duro, acid, lento y house | Se encuentra y se cambia un sonido sin parar la música |
+| 👂 | 3.8 | **Biblioteca.** Unos 100 sonidos por estilo e instrumento, escucha previa y favoritos. Kits de techno duro, acid, lento y house | Se encuentra y se cambia un sonido sin parar la música |
 
 ### Fase 2 · Samples propios
 
@@ -126,6 +126,7 @@ Una línea por versión publicada, la más reciente arriba.
 
 | Fecha | Versión | Resultado y medidas | Opinión del usuario |
 |---|---|---|---|
+| 2026-12-30 | 3.8 | 109 sonidos y 15 kits. Los 109 suenan en la prueba automática | |
 | 2026-12-30 | 3.7 | 6 motores nuevos y 8 acordes en Stab y Lead. Patrón inicial −9,5 LUFS | |
 | 2026-12-30 | 3.6 | Acid con motor propio y 5 modelos de SUB. Patrón inicial −9,5 LUFS. El nivel del acid varía 3,5 dB en todo el recorrido de la resonancia | |
 | 2026-12-30 | 3.5 | Patrón inicial −9,4 LUFS. 19 modelos de batería, 2 a 4 variantes por golpe | |
