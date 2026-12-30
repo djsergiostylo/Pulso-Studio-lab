@@ -622,6 +622,14 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Los navegadores sin AudioWorklet siguen con el acid anterior. No está escuchado.
 - Para revertir: git revert del commit v3.6.
 
+## v3.7 (2026-12-30) — Claude
+- STAB y LEAD tienen siete motores a elegir en Modelo de sonido. El primero es el de siempre; los nuevos son FM, Supersaw, Órgano, Piano, Pad y Ruido.
+- Los dos primeros mandos cambian de nombre según el motor (por ejemplo Brillo y Relación en FM, Tiradores y Percusión en Órgano).
+- STAB permite elegir el acorde: Menor 7, Menor, Mayor, Mayor 7, Menor 9, Sus 4, Quinta o una sola nota.
+- Todo viaja con el proyecto (claves md y ct del canal). Los proyectos anteriores siguen con el motor y el acorde de siempre.
+- Medido exportando cada motor en solo: todos suenan y sin errores. No está escuchado.
+- Para revertir: git revert del commit v3.7.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.
