@@ -3,7 +3,7 @@
 Documento vivo: qué se va a hacer, en qué orden, cómo se sabe que está bien y en qué punto vamos.
 Lo ya publicado se detalla en [CHANGELOG.md](CHANGELOG.md).
 
-**Ahora:** v3.5 hecha. **Siguiente:** v3.6, acid y bajo.
+**Ahora:** v3.6 hecha. **Siguiente:** v3.7, sintetizadores.
 
 ## Objetivo
 
@@ -45,7 +45,7 @@ Estados: ⬜ pendiente · 🔨 en curso · 👂 falta que el usuario lo escuche 
 |---|---|---|---|
 | 👂 | 3.4 | **Bombo y pegada.** Bombos duro, rumble, distorsionado y house. Más nivel con saturación, compresión y limitador | El patrón inicial exporta entre −9 y −10 LUFS, con pico máximo de −1 dBFS, y el bombo no pierde pegada en la comparación |
 | 👂 | 3.5 | **Baterías.** Hats, clap, caja y percusión nuevos, con variación entre golpes | 16 hats seguidos no suenan a copia, y cada voz se distingue en la mezcla |
-| ⬜ | 3.6 | **Acid y bajo.** Filtro estilo 303, distorsión propia, bajo rumble | La resonancia alta canta sin saltos de volumen, y slide y acento se notan |
+| 👂 | 3.6 | **Acid y bajo.** Filtro estilo 303, distorsión propia, bajo rumble | La resonancia alta canta sin saltos de volumen, y slide y acento se notan |
 | ⬜ | 3.7 | **Sintetizadores.** FM, supersaw, órgano, piano house, pads y ruido, a elegir en Stab y Lead | Cada motor tiene sus controles y se guarda en el proyecto |
 | ⬜ | 3.8 | **Biblioteca.** Unos 100 sonidos por estilo e instrumento, escucha previa y favoritos. Kits de techno duro, acid, lento y house | Se encuentra y se cambia un sonido sin parar la música |
 
@@ -126,6 +126,7 @@ Una línea por versión publicada, la más reciente arriba.
 
 | Fecha | Versión | Resultado y medidas | Opinión del usuario |
 |---|---|---|---|
+| 2026-12-30 | 3.6 | Acid con motor propio y 5 modelos de SUB. Patrón inicial −9,5 LUFS. El nivel del acid varía 3,5 dB en todo el recorrido de la resonancia | |
 | 2026-12-30 | 3.5 | Patrón inicial −9,4 LUFS. 19 modelos de batería, 2 a 4 variantes por golpe | |
 | 2026-12-30 | 3.4 | Patrón inicial de −19,3 a −9,7 LUFS, pico −1,0 dBFS. 6 modelos de bombo. A igual volumen, la diferencia golpe/hueco baja 1,4 dB (de 10,3 a 8,9). Falta probar en móvil real | |
 | 2026-12-30 | Plan | Documento creado. Medidas de partida tomadas en v3.3 | |

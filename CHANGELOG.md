@@ -613,6 +613,15 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Medido: el patrón inicial queda en -9,4 LUFS y pico de -1,0 dBFS. En 16 hats seguidos, el parecido entre golpes es de 0,12 a 0,41 (1 sería una copia). No está escuchado.
 - Para revertir: git revert del commit v3.5.
 
+## v3.6 (2026-12-30) — Claude
+- ACID tiene motor propio (procesador de audio 'acid'): oscilador sin alias, filtro en escalera de 4 polos con saturación, envolvente, acento y slide continuos. La nota se mantiene hasta la siguiente cuando esta lleva slide, como en una 303.
+- Mando nuevo **Distorsión** en ACID (clave ds del canal), además del Drive del canal.
+- La resonancia ya no vacía el volumen: entre 0 y 100 % el nivel varía unos 3,5 dB.
+- SUB tiene modelos: Clásico, Rumble (late en semicorcheas), Reese, FM y Órgano.
+- La EQ de fábrica de SUB cortaba en 145 Hz y habría apagado los bajos nuevos: ahora corta en 900 Hz. En proyectos guardados solo cambia si seguía la de fábrica.
+- Los navegadores sin AudioWorklet siguen con el acid anterior. No está escuchado.
+- Para revertir: git revert del commit v3.6.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.
