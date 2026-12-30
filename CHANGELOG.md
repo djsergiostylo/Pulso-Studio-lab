@@ -745,6 +745,16 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Comprobado: el Clásico tiene los mismos estilos que la v4.0 en las 12 vistas y cuatro tamaños de pantalla.
 - Para revertir: git revert del commit v4.3.
 
+## v4.4 (2026-12-30) — Claude
+- La cabecera ocupa menos y sus botones son más grandes: Stop, Play, deshacer, rehacer y tempo. La rejilla gana altura y ya no se repite el tempo.
+- **Herramientas**, junto a los patrones en Groove y Synth: Azar, Borrar pista, copiar, pegar, largo, Swing, Humanizar, Escucha, Escenario y Pantalla. Azar y Borrar ya no están pegados a Play. El panel sigue abierto mientras eliges pista o patrón.
+- Swing y Humanizar salen de Master y de FX → Master. Los mandos MIDI que tuvieran asignados se conservan.
+- El volumen de escucha se ve también con el móvil tumbado.
+- Los avisos largos de la pantallita se leen enteros.
+- Arreglado en ordenador: después de pulsar un botón con el ratón, Espacio podía repetir ese botón en vez de hacer Play o Pausa.
+- Corregido en el manual: el Subidón es una barra que se desliza a la derecha, no un knob como decía la v4.1.
+- Para revertir: git revert del commit v4.4.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.

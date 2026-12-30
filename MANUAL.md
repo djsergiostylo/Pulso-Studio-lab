@@ -47,14 +47,14 @@ Este manual explica cada pantalla con capturas. Las capturas usan el diseño **O
 
 ## 1. Primeros pasos
 
-Abre la web en el navegador del móvil. Verás el módulo **Groove**: arriba la pantallita con el tempo, debajo los botones de transporte, la fila de patrones y la rejilla de pasos.
+Abre la web en el navegador del móvil. Verás el módulo **Groove**: arriba la pantallita, debajo los botones de transporte con el tempo, la fila de patrones con **Herramientas** y la rejilla de pasos.
 
 ![Módulo Groove: pantallita, transporte, patrones, rejilla, panel Sonido y barra inferior](manual/img/01-crear.jpg)
 
 La pantalla se divide en cuatro zonas:
 
-- **Pantallita (LCD):** muestra el canal y el patrón elegidos, el estado y el tempo en BPM. Desliza el dedo por ella para cambiar de patrón. Toca para cambiar entre información, osciloscopio y espectro.
-- **Transporte y patrones:** Stop, Play, Azar, Borrar, deshacer, rehacer, tempo y los patrones (A a P).
+- **Pantallita (LCD):** muestra el canal y el patrón elegidos, el estado y el volumen de escucha. Desliza el dedo por ella para cambiar de patrón. Toca para cambiar entre información, osciloscopio y espectro.
+- **Transporte y patrones:** Stop, Play, deshacer, rehacer, tempo, los patrones (A a P), el modo y el botón **Herramientas**.
 - **Vistas de Groove:** debajo de los patrones hay cuatro vistas: **Todo** (la rejilla completa), **Pista** (un canal en grande), **Pads** (tocar) y **Directo** (efectos mientras mantienes el dedo). El **piano roll** está en el módulo **Synth**.
 - **Panel Sonido y barra de módulos:** el panel Sonido (Macro y Canal) y, abajo, los botones de módulo con su LED: **Groove** (secuenciador y pads), **Synth** (piano roll), **Mixer** (canales), **FX** (efectos y ecualizador), **Master** (medidores, master, limitador y exportar audio) y **Menú** (Canción, Proyecto y Aspecto).
 
@@ -112,12 +112,19 @@ El botón **Modo: Paso** abre una hoja con lo que hace tocar un paso. Con cada m
 - **Prob.:** probabilidad de que el paso suene.
 - **Euclíd.:** reparte los golpes de forma uniforme por el patrón.
 
-### Más herramientas
+### Herramientas
 
-Bajo la rejilla, **Más herramientas** guarda funciones menos frecuentes:
+El botón **Herramientas**, junto a los patrones, abre un panel con lo que cambia la pista elegida. Está en Groove y en Synth. Puedes elegir otra pista u otro patrón sin cerrarlo; se cierra con la ✕ o tocando un paso.
 
-- **LEN:** cambia el largo de la pista elegida. ACID puede tener hasta 32 pasos, con dos páginas (1–16 y 17–32).
-- **Pista / Patrón / Pegar:** copia la pista o el patrón entero y lo pega en otro sitio.
+![Panel Herramientas](manual/img/04b-herramientas.jpg)
+
+- **Azar:** **muta** la pista elegida: cambia solo unos pocos pasos (cerca del 20 %) y deja el resto. Si la pista está vacía, genera un patrón nuevo con la escala del proyecto. El botón toma el color de la pista elegida. Se puede deshacer.
+- **Borrar pista:** vacía la pista elegida del patrón actual. Se puede deshacer.
+- **Copiar pista / Copiar patrón / Pegar:** copia la pista o el patrón entero y lo pega en otro sitio.
+- **Largo de la pista:** cambia cuántos pasos tiene. ACID puede tener hasta 32, con dos páginas (1–16 y 17–32).
+- **Swing y Humanizar:** retrasan los pasos pares o varían un poco el momento de cada golpe. Valen para todo el proyecto.
+- **Escucha:** si está en "sí", un paso suena al ponerlo.
+- **Escenario y Pantalla:** Escenario esconde herramientas para tocar en directo con las casillas grandes, y se sale con **Salir**. Pantalla oculta las barras del navegador; **en iPhone no existe**, porque Apple no lo permite en páginas web: usa «Añadir a pantalla de inicio».
 
 ## 3. Transporte y herramientas rápidas
 
@@ -125,14 +132,10 @@ Bajo la rejilla, **Más herramientas** guarda funciones menos frecuentes:
 
 - **Stop (el cuadrado, a la izquierda de Play):** para el sonido y vuelve al principio.
 - **Play / Pausa:** Play reproduce. Mientras suena, el botón pasa a **Pausa** (en rojo). Pausar **deja el paso donde estaba**, con la posición iluminada, y Play sigue desde ese mismo paso. Para volver al principio, usa Stop.
-- **Azar:** **muta** la pista elegida: cambia solo unos pocos pasos (cerca del 20 %) y deja el resto. Si la pista está vacía, genera un patrón nuevo con la escala del proyecto. El botón toma el color de la pista elegida. Se puede deshacer.
-- **Borrar:** vacía la pista elegida del patrón actual.
 - **Deshacer y rehacer:** ver más abajo.
 - **Tempo:** `−` y `+` cambian el BPM de uno en uno. Toca el número varias veces al ritmo que quieras para marcar el tempo (**TAP**). El tempo por defecto es **132**.
 - **A B C D ›:** hay **16 patrones** (A a P) en cuatro bancos; **›** pasa al siguiente banco. Un punto marca los que tienen notas. Con la música en marcha, el patrón que elijas entra al empezar el compás siguiente.
-- **Altavoz:** si está resaltado, el sonido de pulsar un paso está apagado.
-- **Escenario:** esconde herramientas para tocar en directo con las casillas grandes. Se sale con **Salir**.
-- **Pantalla completa:** oculta las barras del navegador. **En iPhone no existe**, porque Apple no lo permite en páginas web; usa «Añadir a pantalla de inicio».
+- **Herramientas:** el panel con Azar, Borrar, copiar, largo, swing y vista ([ver arriba](#herramientas)).
 - **Modo:** la hoja de los modos de paso.
 
 ### Deshacer y rehacer
@@ -201,7 +204,7 @@ El piano roll sirve para **escribir** melodías y ritmos viendo las notas. Se ab
 
 **Fuerza de las notas nuevas.** La barra **Fuerza** tiene tres posiciones: suave (45 %), normal (75 %) y fuerte (100 %). Lo que pintes a partir de ese momento sale con esa fuerza. Las notas flojas se ven más transparentes. El botón **A todas** aplica la fuerza elegida a todas las notas del sonido (se puede deshacer).
 
-> **Azar y Borrar** de arriba actúan sobre el sonido elegido. Dentro del piano roll, Azar usa la fuerza de la barra para las notas nuevas.
+> **Azar y Borrar pista** (en Herramientas) actúan sobre el sonido elegido. Dentro del piano roll, Azar usa la fuerza de la barra para las notas nuevas.
 
 ## 7. Canción
 
@@ -246,7 +249,7 @@ Dos cosas: el **subidón** y los **seis macros**.
 
 ![Pestaña Macro: subidón](manual/img/09-macro.jpg)
 
-**Subidón.** Un mando que mueves tú. Cuanto más lo subes, más suben a la vez el **filtro de graves**, la **reverb**, el **delay** y el **drive**. Las barritas de debajo muestran cada uno en vivo.
+**Subidón.** Un deslizador grande que mueves tú. Cuanto más a la derecha, más suben a la vez el **filtro de graves**, la **reverb**, el **delay** y el **drive**. Las barritas de debajo muestran cada uno en vivo.
 
 - **Al soltar: Drop** vuelve todo de golpe a como estaba y suena un golpe. **Quedarse** deja el deslizador donde lo sueltes.
 - **Curva:** Suave (sube pronto), Normal o Explosivo (sube al final).
@@ -322,7 +325,7 @@ El módulo **Mixer** muestra los canales. El módulo **Master** reúne los medid
 
 ![Módulo Master: medidores PICO y RMS, placa del master y ajustes](manual/img/12b-mix-master.jpg)
 
-- **Placa MASTER:** toca la placa para **mostrar u ocultar los ajustes del master** (Pegada, Low pass, High pass, Medios, Resonancia HP, Frec. medios, Brillo, Ancho estéreo, Drive, Swing y Humanizar). Son los mismos de FX → Master, y se mueven a la vez. Doble toque restablece cada ajuste.
+- **Placa MASTER:** toca la placa para **mostrar u ocultar los ajustes del master** (Pegada, Low pass, High pass, Medios, Resonancia HP, Frec. medios, Brillo, Ancho estéreo y Drive). Son los mismos de FX → Master, y se mueven a la vez. Doble toque restablece cada ajuste.
 - **Pegada** (0 a 100 %, por defecto 60 %): junta y sube la mezcla antes del limitador (compresión suave y recorte de picos). Con 60 % el patrón inicial sale a volumen de club (unos −10 LUFS); a 0 % la mezcla queda abierta y más baja; por encima de 80 % aprieta mucho y el bombo pierde relieve.
 - **LED de la placa:** apagado cuando todo va bien, **naranja** si el limitador trabaja bastante o el master empieza a saturar, y **rojo** si distorsiona.
 - **Fader horizontal, medidor de LEDs y escala en dB:** el volumen del master y su nivel.
@@ -353,7 +356,7 @@ El módulo **FX** tiene dos vistas: **Efectos** y **Ecualizador**. Los efectos s
 - **Chorus sin graves:** el chorus no toca lo que hay por debajo de unos 170 Hz, así el bombo y el sub se quedan centrados y firmes.
 - **Compresor sin salto de volumen:** al encenderlo ya no sube el volumen por su cuenta; aprieta la mezcla y el nivel lo recuperas con **Ganancia**.
 - **Sidechain:** el kick baja el volumen de los canales marcados, para que los graves respiren.
-- **Master:** filtros (con **Resonancia LP** y **Resonancia HP**), medios, brillo, ancho estéreo, drive, swing, humanizar, **Limitador: techo**, **Limitador: entrada**, **Pegada** y volumen.
+- **Master:** filtros (con **Resonancia LP** y **Resonancia HP**), medios, brillo, ancho estéreo, drive, **Limitador: techo**, **Limitador: entrada**, **Pegada** y volumen.
 - **Doble toque** en un control lo devuelve a su valor. Por defecto el drive del master está en 0 % y la ganancia del compresor en 0 dB.
 
 ### 9.5 EQ

@@ -1,4 +1,4 @@
-<!doctype html><html data-ui="obs" data-skin="obs" data-bg="obs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11151f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=4.3">
+<!doctype html><html data-ui="obs" data-skin="obs" data-bg="obs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11151f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=4.4">
 <title>Pulso Studio · Tu groovebox en el móvil</title>
 <meta name="description" content="Secuenciador de 16 pasos y pads para crear ritmos desde el móvil. Por Pulso Lab.">
 <meta property="og:type" content="website">
@@ -26,7 +26,7 @@
     <div class="head">
       <div class="lcd" id="lcd" data-v="info" role="button" tabindex="0" aria-label="Cambiar pantalla: info, onda o espectro">
         <div class="l1" id="l1">■ KICK · PAT A</div>
-        <div class="big"><span id="lb">132</span><small>BPM</small><span class="ver" aria-label="Versión v4.3">v4.3</span></div>
+        <div class="big"><span id="lb">132</span><small>BPM</small></div><span class="ver" aria-label="Versión v4.4">v4.4</span>
         <div class="l2" id="l2">LISTO</div><div class="lsteps" id="lsteps" aria-hidden="true"></div><canvas id="scope" aria-hidden="true"></canvas><span class="md" id="md"></span><span class="ldots" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="lvol" id="lvol"><button type="button" id="lmute" aria-label="Silenciar" aria-pressed="false"><i data-ic="spk"></i></button><input id="lvr" type="range" min="0" max="100" step="1" value="100" aria-label="Volumen de escucha"><output id="lvo" for="lvr">100%</output></div>
       </div>
@@ -34,8 +34,6 @@
         <div class="seg">
           <button id="stopb" aria-label="Parar" disabled><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button>
           <button id="play" aria-pressed="false" aria-label="Reproducir"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span>Play</span></button>
-          <button id="rand">Azar</button>
-          <button id="clear">Borrar</button>
           <button id="undo" class="ur" aria-label="Deshacer (Ctrl+Z)" disabled>↶</button>
           <button id="redo" class="ur" aria-label="Rehacer (Ctrl+Mayús+Z)" disabled>↷</button>
         </div>
@@ -45,7 +43,7 @@
           <button class="hd" data-k="bpm" data-d="1" aria-label="Subir tempo">+</button>
         </div>
       </div>
-      <div class="prow"><div class="pchips" id="pchips" role="group" aria-label="Patrón"></div><div class="prv" role="group" aria-label="Vista"><button class="prb" id="aud" aria-pressed="true" aria-label="Sonar al pulsar" title="Sonar al pulsar"><i data-ic="spk"></i></button><button class="prb" id="stage" aria-pressed="false" aria-label="Modo escenario" title="Modo escenario"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 20h6M12 17v3" stroke="currentColor" stroke-width="2" fill="none"/></svg></button><button class="prb" id="fs" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div><button class="modeb" id="modeB" aria-expanded="false">Modo: Paso ▾</button></div>
+      <div class="prow"><div class="pchips" id="pchips" role="group" aria-label="Patrón"></div><button class="modeb" id="modeB" aria-expanded="false">Modo: Paso ▾</button><button class="modeb" id="toolB" aria-expanded="false" aria-controls="toolS"><i data-ic="gear"></i> Herramientas</button></div>
     </div>
 
     <nav class="tabs" id="tabs" role="tablist" aria-label="Módulos">
@@ -66,14 +64,6 @@
       
       <div class="mtx" id="grid" role="group" aria-label="Secuenciador; arrastra en horizontal para pintar varios pasos y mantén pulsado para cambiar la velocidad"></div>
       <div class="nrow"><span id="nlab">NOTA SUB</span><div class="notes" id="notes"></div></div>
-      <details class="more" id="seqMore"><summary><i data-ic="gear"></i> Más herramientas (largo, copiar)</summary>
-      <div class="strip">
-        <div class="seg"><button class="hd" data-k="len" data-d="-1" aria-label="Menos pasos">−</button><button class="val" id="lenv">LEN 16</button><button class="hd" data-k="len" data-d="1" aria-label="Más pasos">+</button></div>
-      </div>
-      <div class="tools">
-        <div class="seg"><button id="cpT"><i data-ic="copy"></i> Pista</button><button id="cpP"><i data-ic="copy"></i> Patrón</button><button id="paste" disabled><i data-ic="paste"></i> Pegar</button></div>
-      </div>
-      </details>
     </section>
 
     <section id="t-trk" class="tab" hidden>
@@ -262,6 +252,13 @@
       <p class="note">Cadena del master: filtros → drive → EQ → compresor → ancho → limitador con techo. PICO y RMS miden la salida real. Si PICO se pone rojo, baja la Entrada del limitador o el volumen.</p>
     </section>
 
+<div class="sheet toolsh" id="toolS" role="dialog" aria-label="Herramientas" hidden>
+      <div class="hd2"><h3>Herramientas · <b id="toolCh">KICK</b></h3><button type="button" class="prb" id="toolX" aria-label="Cerrar"><i data-ic="x"></i></button></div>
+      <div class="seg"><button type="button" id="rand">Azar</button><button type="button" id="clear"><i data-ic="bin"></i> Borrar pista</button></div>
+      <div class="seg"><button type="button" id="cpT"><i data-ic="copy"></i> Copiar pista</button><button type="button" id="cpP"><i data-ic="copy"></i> Copiar patrón</button><button type="button" id="paste" disabled><i data-ic="paste"></i> Pegar</button></div>
+      <div class="toolr"><div class="toll"><span>Largo de la pista</span><div class="seg"><button class="hd" data-k="len" data-d="-1" aria-label="Menos pasos">−</button><button class="val" id="lenv">LEN 16</button><button class="hd" data-k="len" data-d="1" aria-label="Más pasos">+</button></div></div><div class="knobs" id="tlK"></div></div>
+      <div class="seg toolv" role="group" aria-label="Vista"><button type="button" id="aud" aria-pressed="true"></button><button type="button" id="stage" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 20h6M12 17v3" stroke="currentColor" stroke-width="2" fill="none"/></svg> Escenario</button><button type="button" id="fs" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2" fill="none"/></svg> Pantalla</button></div>
+    </div>
 <div class="sheet" id="sheet" hidden>
       <div class="seg emode" id="emode" role="group" aria-label="Qué hace tocar un paso"><button data-m="step" aria-pressed="true">Paso</button><button data-m="acc" aria-pressed="false">Acento</button><button data-m="rt" aria-pressed="false">Redoble</button><button data-m="nd" aria-pressed="false">Nudge</button><button data-m="sl" aria-pressed="false">Slide</button><button data-m="prob" aria-pressed="false">Prob.</button><button data-m="euc" aria-pressed="false">Euclíd.</button></div>
       <div class="modex" id="modeX" hidden>
@@ -375,6 +372,6 @@
   
 </main>
 
-<script src="./app.js?v=4.3"></script>
+<script src="./app.js?v=4.4"></script>
 
 </body></html>

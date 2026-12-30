@@ -630,7 +630,7 @@ function mrEnd(){if(!mrB)return;const b=mrB;mrB=mrK=null;C[b.ch][b.k]=b.v;applyC
 $('#mrB').addEventListener('click',()=>{mrec=!mrec;$('#mrB').setAttribute('aria-pressed',mrec);flash(mrec?(S.play?'MUEVE UN MANDO DE CANAL':'DALE A PLAY Y MUEVE UN MANDO'):'MOVIMIENTO: NO')});
 $('#mrX').addEventListener('click',()=>{snap();lkClr(P[S.pat],S.ch);queueWarm();updGrid();save();flash('MOVIMIENTO BORRADO · ↶')});
 /* las notas y las herramientas son las mismas en Secuenciador y Pista: se mueven a la vista abierta */
-function seqTools(t){const h=$('#t-'+t);h.append($('.nrow'),$('#seqMore'))}
+function seqTools(t){const h=$('#t-'+t);h.append($('.nrow'))}
 let melSel=ACI;/* último sinte elegido: es el que abre el módulo Synth */
 function setCh(ch){if(MEL(ch))melSel=ch;if(S.ch!==ch){const m=MEL(S.ch)!==MEL(ch)||MEL(ch);S.ch=ch;document.documentElement.style.setProperty('--ch','var(--h'+ch+')');renderChips();updSteppers();renderCanal();if(m)renderNotes();try{updLcd();if(eqTgt<NCH){eqTgt=ch;eqCol=null;eqBand=0;eqDirty=true;if(sT()==='eq')renderEq()}}catch(e){}}}
 const clrX=(p,ch,i)=>{delete p.lk[ch+':'+i];p.ac[ch][i]=0;p.rt[ch][i]=1;p.nd[ch][i]=0;p.dn[ch][i]=0},NDC=[0,1,2,-2,-1];
@@ -666,10 +666,10 @@ function flash(t){ft=t;fm=performance.now()+1600;updLcd();setTimeout(updLcd,1650
 const lsEl=$('#lsteps');lsEl.innerHTML=Array.from({length:16},(_,i)=>`<i${i%4===0?' class="b"':''}></i>`).join('');const lsC=[...lsEl.children];let lsLast=-1;
 const PLPAUSE='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg><span>Pausa</span>';
 const PLPLAY='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span>Play</span>',PLSTOP='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg><span>Stop</span>';
-const l1El=$('#l1'),l2El=$('#l2'),lbEl=$('#lb'),bpEl=$('#bpmv span'),plEl=$('#play'),stEl=$('#stopb'),rdEl=$('#rand'),uc=['','',-1,null,-1];
-function updLcd(){if(uc[4]!==S.ch){uc[4]=S.ch;rdEl.style.setProperty('--c','var(--h'+S.ch+')')}const pl=S.play?S.pp:S.pat,a=`<b>${S.play?'▶':paused?'❚❚':'■'}</b>${CH[S.ch][1]} · ${S.song.on?'♪'+String((S.play?S.bar:0)+1).padStart(2,'0')+'/'+S.song.len+' · ':'PAT '}${pl>=0?PL[pl]:'–'}${S.chain&&!S.song.on?' · CADENA':''}`;if(a!==uc[0]){uc[0]=a;l1El.innerHTML=a}
+const lcdEl=$('#lcd'),l1El=$('#l1'),l2El=$('#l2'),lbEl=$('#lb'),bpEl=$('#bpmv span'),plEl=$('#play'),stEl=$('#stopb'),rdEl=$('#rand'),uc=['','',-1,null,-1];
+function updLcd(){if(uc[4]!==S.ch){uc[4]=S.ch;$('#toolCh').textContent=CH[S.ch][1];rdEl.style.setProperty('--c','var(--h'+S.ch+')')}const pl=S.play?S.pp:S.pat,a=`<b>${S.play?'▶':paused?'❚❚':'■'}</b>${CH[S.ch][1]} · ${S.song.on?'♪'+String((S.play?S.bar:0)+1).padStart(2,'0')+'/'+S.song.len+' · ':'PAT '}${pl>=0?PL[pl]:'–'}${S.chain&&!S.song.on?' · CADENA':''}`;if(a!==uc[0]){uc[0]=a;l1El.innerHTML=a}
   const sg=(S.play||paused)&&S.lights?S.g%16:-1;if(sg!==lsLast){if(lsLast>=0)lsC[lsLast].classList.remove('on');if(sg>=0)lsC[sg].classList.add('on');lsLast=sg}
-  const b=performance.now()<fm?ft:S.play?`PASO ${String(S.g%16+1).padStart(2,'0')}/16`:paused?'PAUSA':'LISTO';if(b!==uc[1]){uc[1]=b;l2El.textContent=b}
+  const b=performance.now()<fm?ft:S.play?`PASO ${String(S.g%16+1).padStart(2,'0')}/16`:paused?'PAUSA':'LISTO';if(b!==uc[1]){uc[1]=b;l2El.textContent=b;lcdEl.classList.remove('fl');if(b===ft&&l2El.scrollWidth>l2El.clientWidth)lcdEl.classList.add('fl')}
   if(uc[2]!==S.bpm){uc[2]=S.bpm;lbEl.textContent=S.bpm;bpEl.textContent=S.bpm}
   const pst=S.play?1:paused?2:0;if(uc[3]!==pst){uc[3]=pst;plEl.setAttribute('aria-pressed',S.play);plEl.innerHTML=S.play?PLPAUSE:PLPLAY;plEl.setAttribute('aria-label',S.play?'Pausa':paused?'Seguir':'Reproducir');stEl.disabled=!pst}}
 
@@ -717,7 +717,7 @@ let taps=[];$('#bpmv').addEventListener('click',()=>{const n=performance.now();i
 
 $('#play').addEventListener('click',()=>{S.play?pause():start()});
 $('#stopb').addEventListener('click',()=>{if(S.play||paused){stop();flash('STOP')}});
-const updAud=()=>{const b=$('#aud');b.setAttribute('aria-pressed',S.aud);b.innerHTML=IC(S.aud?'spk':'mute');b.setAttribute('aria-label',S.aud?'Sonar al pulsar: sí':'Sonar al pulsar: no')};
+const updAud=()=>{const b=$('#aud');b.setAttribute('aria-pressed',S.aud);b.innerHTML=IC('spk1')+(S.aud?' Escucha: sí':' Escucha: no');b.setAttribute('aria-label',S.aud?'Sonar al pulsar: sí':'Sonar al pulsar: no')};
 $('#aud').addEventListener('click',()=>{S.aud=!S.aud;updAud();flash(S.aud?'SONAR AL PULSAR: SÍ':'SONAR AL PULSAR: NO');save()});updAud();
 $('#clear').addEventListener('click',()=>{snap();flash('BORRADO · ↶');const p=P[S.pat];if(S.ch<SUBI)p.d[S.ch].fill(0);else p[NK[S.ch]].fill(-1);if(S.ch===ACI)p.asl.fill(0);p.dn[S.ch].fill(0);p.ac[S.ch].fill(0);p.rt[S.ch].fill(1);p.nd[S.ch].fill(0);lkClr(p,S.ch);upd();save()});
 function mutate(p,sc,RN){const ch=S.ch,mel=ch>=SUBI,n=mel?p[NK[ch]]:p.d[ch],v=mel?p[VK[ch]]:null,pool=ch===ACI?sc.length:5,idx=[];
@@ -735,7 +735,13 @@ $('#rand').addEventListener('click',()=>{snap();const p=P[S.pat],sc=SC[S.scale],
   upd();save()});
 /* edit mode, euclid, copy/paste */
 const sheet=$('#sheet'),modeB=$('#modeB'),ML={step:'Paso',acc:'Acento',rt:'Redoble',nd:'Nudge',sl:'Slide',prob:'Prob.',euc:'Euclíd.'};
-function setSheet(o){sheet.hidden=!o;modeB.setAttribute('aria-expanded',o)}
+function setSheet(o){sheet.hidden=!o;modeB.setAttribute('aria-expanded',o);if(o)setTools(false)}
+/* ---------- HERRAMIENTAS (v4.4): Azar, Borrar, copiar, largo, swing, humanizar y vista. Se queda abierto mientras eliges pista o patrón, para poder encadenar cambios ---------- */
+const toolS=$('#toolS'),toolB=$('#toolB');
+function setTools(o){if(toolS.hidden===!o)return;toolS.hidden=!o;toolB.setAttribute('aria-expanded',o);if(o)setSheet(false)}
+toolB.addEventListener('click',e=>{e.stopPropagation();setTools(toolS.hidden)});$('#toolX').addEventListener('click',()=>{setTools(false);toolB.focus()});
+document.addEventListener('click',e=>{if(!toolS.hidden&&!e.target.closest('#toolS,.head,.rn,#tch,#rollCh'))setTools(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!toolS.hidden){setTools(false);toolB.focus()}});
 modeB.addEventListener('click',e=>{e.stopPropagation();setSheet(sheet.hidden)});
 document.addEventListener('click',e=>{if(!sheet.hidden&&!e.target.closest('#sheet'))setSheet(false)});
 $('#emode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.em=b.dataset.m;$$('#emode button').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -773,7 +779,7 @@ function syncDock(){bumpLA();const vis=DTAB.includes(S.tab),dk=$('#soundDock');d
   SND.forEach(n=>{$('#t-'+n).hidden=!(open&&n===S.snd)});$$('#sndTabs button').forEach(b=>b.setAttribute('aria-pressed',open&&b.dataset.t===S.snd));
   $('#sndCh').textContent=CH[S.ch][1];
   if(open){if(S.snd==='macro')updMacro();else{renderCanal();renderKits()}}}
-function showTab(t){const snd=SND.includes(t);if(snd){S.snd=t;S.dockOpen=true;t=DTAB.includes(S.tab)?S.tab:'seq';saveSoon()}S.tab=t;document.documentElement.dataset.tab=t;$('#modeB').hidden=t!=='seq'&&t!=='trk';if(t!=='seq'&&t!=='trk')setSheet(false);else seqTools(t);if(!snd)window.scrollTo(0,0);const g=Object.keys(TG).find(k=>TG[k].includes(t));if(lastT[g])lastT[g]=t;
+function showTab(t){const snd=SND.includes(t);if(snd){S.snd=t;S.dockOpen=true;t=DTAB.includes(S.tab)?S.tab:'seq';saveSoon()}S.tab=t;document.documentElement.dataset.tab=t;$('#modeB').hidden=t!=='seq'&&t!=='trk';$('#toolB').hidden=!DTAB.includes(t);if(!DTAB.includes(t))setTools(false);if(t!=='seq'&&t!=='trk')setSheet(false);else seqTools(t);if(!snd)window.scrollTo(0,0);const g=Object.keys(TG).find(k=>TG[k].includes(t));if(lastT[g])lastT[g]=t;
   $$('#tabs button').forEach(b=>{const active=b.dataset.g===g;b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1;b.setAttribute('aria-controls','t-'+(active?t:TG[b.dataset.g][0]));if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   const sb=$('#subs');sb.hidden=TG[g].length<2;sb.setAttribute('role','tablist');sb.setAttribute('aria-label','Vistas del módulo');sb.innerHTML=TG[g].map(n=>`<button type="button" role="tab" id="subtab-${n}" data-t="${n}" aria-controls="t-${n}" aria-selected="${n===t}" tabindex="${n===t?0:-1}">${TL[n]}</button>`).join('');
   TABS.forEach(n=>{const p=$('#t-'+n);p.hidden=n!==t&&!(n==='mix'&&mixOn()&&t!=='mst');p.setAttribute('role','tabpanel');if(n===t)p.setAttribute('aria-labelledby',TG[g].length>1?'subtab-'+t:'tab-'+g)});syncDock();if(mixOn()){updMixUI();kick()}if(t==='mix'||t==='mst'){}else if(t==='fx'){FXDEF.forEach(d=>{fxCv[d.id]=null;drawFxG(d.id)});kick()}else if(t==='eq'){eqDirty=true;renderEq();kick()}if(t!=='dir')pfAll();else paintDir();if(t==='pads')renderPads();if(t==='roll')renderRoll();if(t==='trk')tgKey='';if(t==='song')renderSong();if(t==='file')renderSlots();upd()}
@@ -1020,7 +1026,7 @@ const fxOrder=()=>{const ids=['ms','rev','dly','cho','flt','cr','sc','cmp'],all=
 function fxCard(d){const o=fxObj(d.id),on=d.id==='ms'||o.on;
   const segs=(d.seg||[]).map(([key,opts])=>`<div class="seg fxs" data-fx="${d.id}" data-key="${key}">${opts.map(([v,l])=>`<button data-v="${v}" aria-pressed="${String(o[key])===String(v)}">${l}</button>`).join('')}</div>`).join('');
   const tog=d.tog?`<button class="tg" data-fx="${d.id}" data-act="tog" data-key="${d.tog[0]}" aria-pressed="${!!o[d.tog[0]]}">${d.tog[1]}</button>`:'';
-  const kn2=d.k.map(([key,l,f])=>`<div class="k"><label for="k_${d.id}_${key}">${l} <output id="o_${d.id}_${key}">${f(o[key])}</output></label><input id="k_${d.id}_${key}" data-fx="${d.id}" data-key="${key}" type="range" min="0" max="1000" value="${Math.round(o[key]*1000)}" style="--p:${Math.round(o[key]*100)}%"></div>`).join('');
+  const kn2=d.k.filter(x=>d.id!=='ms'||!TLP.includes(x[0])).map(([key,l,f])=>`<div class="k"><label for="k_${d.id}_${key}">${l} <output id="o_${d.id}_${key}">${f(o[key])}</output></label><input id="k_${d.id}_${key}" data-fx="${d.id}" data-key="${key}" type="range" min="0" max="1000" value="${Math.round(o[key]*1000)}" style="--p:${Math.round(o[key]*100)}%"></div>`).join('');
   return`<div class="fxc${on?' on':''}${fxOpen===d.id?'':' sh'}" id="fx_${d.id}" style="--c:${d.c}"><div class="fxh"><span class="fxi" aria-hidden="true">${d.ic}</span><h3>${d.n}</h3>${tog}${d.id==='ms'?'':`<button class="tg" data-fx="${d.id}" data-act="on" aria-pressed="${on}">${on?'On':'Off'}</button>`}</div>`+
     `<canvas class="fxg" id="g_${d.id}" aria-hidden="true"></canvas><details class="fxmore" open><summary>Parámetros avanzados</summary><div class="fxparams">${segs}<div class="knobs">${kn2}</div>${d.note?`<p class="note">${d.note}</p>`:''}</div></details></div>`}
 const FXSH={ms:'Master',rev:'Reverb',dly:'Delay',cho:'Chorus',flt:'Filtro',cr:'Crush',sc:'Sidech.',cmp:'Compres.'},FXCH=[['Envíos',['rev','dly']],['Master',['ms','cho','flt','cr','sc','cmp']]];
@@ -1088,11 +1094,13 @@ function renderMsBar(){const d=FXI.ms;$('#msBar').innerHTML='<span class="mt"><b
 const lpos=(d,lo,hi)=>'calc(9px + (100% - 18px) * '+((d-lo)/(hi-lo)).toFixed(4)+')',limThr=()=>(S.lim-1)*12-S.lig*12;
 const limTk=(lo,hi,def,defLbl)=>{const st=[];for(let d=lo;d<=hi+1e-9;d+=3)st.push(d);return st.map(d=>`<i class="m" style="left:${lpos(d,lo,hi)}"></i>`).join('')+`<i class="c" style="left:${lpos(def,lo,hi)}"></i>`+st.filter(d=>(d%6===0||d===lo||d===hi)&&Math.abs(d-def)>1.4).map(d=>`<span style="left:${lpos(d,lo,hi)}">${d>0?'+':''}${d}</span>`).join('')+`<span class="c${def===lo?' l':''}" style="left:${lpos(def,lo,hi)}">${defLbl}</span>`};
 let limInLv=0,limOpen=true,limGR=0;
-const MSP=['pun','mcut','mhp','mmid','mhres','mmf','mair','mwid','mdrive','swing','hum'];
+const MSP=['pun','mcut','mhp','mmid','mhres','mmf','mair','mwid','mdrive'],TLP=['swing','hum'];
 function syncMstTog(){const t=$('#mstTog'),p=$('#mixMstFx');if(t)t.setAttribute('aria-expanded',String(!p.hidden))}
-function renderMstFx(){const d=FXI.ms;$('#mixMstFx').innerHTML='<div class="knobs">'+MSP.map(key=>{const f=d.k.find(x=>x[0]===key);return`<div class="k"><label for="m_ms_${key}">${f[1]} <output id="om_ms_${key}">${f[2](S[key])}</output></label><input id="m_ms_${key}" data-key="${key}" type="range" min="0" max="1000" value="${Math.round(S[key]*1000)}" style="--p:${Math.round(S[key]*100)}%"></div>`}).join('')+'</div>'}
-$('#mixMstFx').addEventListener('input',e=>{const el=e.target;if(el.dataset.key)setFxVal('ms',el.dataset.key,el.value/1000)});
-dblTap($('#mixMstFx'),'input[type=range]',el=>setFxVal('ms',el.dataset.key,MSD[el.dataset.key]));
+const msKn=keys=>keys.map(key=>{const f=FXI.ms.k.find(x=>x[0]===key);return`<div class="k"><label for="m_ms_${key}">${f[1]} <output id="om_ms_${key}">${f[2](S[key])}</output></label><input id="m_ms_${key}" data-key="${key}" type="range" min="0" max="1000" value="${Math.round(S[key]*1000)}" style="--p:${Math.round(S[key]*100)}%"></div>`}).join('');
+/* Swing y Humanizar son del ritmo: van en Herramientas, no en Master (v4.4) */
+function renderMstFx(){$('#mixMstFx').innerHTML='<div class="knobs">'+msKn(MSP)+'</div>';$('#tlK').innerHTML=msKn(TLP)}
+$('#mixMstFx').addEventListener('input',e=>{const el=e.target;if(el.dataset.key)setFxVal('ms',el.dataset.key,el.value/1000)});$('#tlK').addEventListener('input',e=>{const el=e.target;if(el.dataset.key)setFxVal('ms',el.dataset.key,el.value/1000)});
+dblTap($('#mixMstFx'),'input[type=range]',el=>setFxVal('ms',el.dataset.key,MSD[el.dataset.key]));dblTap($('#tlK'),'input[type=range]',el=>setFxVal('ms',el.dataset.key,MSD[el.dataset.key]));
 function renderMixLim(){const fl=FXI.ms.k.find(x=>x[0]==='lim')[2],fg=FXI.ms.k.find(x=>x[0]==='lig')[2];
   $('#mixLim').innerHTML=`<div class="k"><button type="button" class="limh" id="limTog" aria-expanded="${limOpen}" aria-controls="limBody"><i class="lchev" aria-hidden="true">\u25be</i><span>Limitador</span><output id="ob_ms_lim">${fl(S.lim)}</output></button>
     <div id="limBody"${limOpen?'':' hidden'}><div class="limin" aria-hidden="true" title="Nivel de entrada (de -48 a +12 dB). Raya fina: 0 dB. Raya gruesa: donde empieza a limitar (techo menos entrada). Pasar de 0 dB aqu\u00ed no es un fallo: el limitador lo atenua."><i id="limInBar"></i><u class="lim0" style="left:80%"></u><b id="limThr"></b><span id="limInTx">ENTRADA</span></div>
@@ -1209,7 +1217,7 @@ function setStage(on){bumpLA();S.stage=on;const de=document.documentElement;
     try{if(document.fullscreenElement){const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{})}}catch(e){}
     try{if(wl)wl.release()}catch(e){}wl=null}
   $('#stage').setAttribute('aria-pressed',on);setTimeout(()=>{cvDirty=true;drawLcd()},80)}
-$('#stage').addEventListener('click',()=>setStage(!S.stage));
+$('#stage').addEventListener('click',()=>{setTools(false);setStage(!S.stage)});
 /* luces extra (LED de canal, pulso, puntos del LCD): apagadas por defecto para gastar menos; solo queda el cursor del secuenciador */
 const lightsB=$('#lightsB');
 const setLights=()=>{document.documentElement.dataset.lights=S.lights?'1':'0';lightsB.setAttribute('aria-pressed',S.lights);
@@ -1228,7 +1236,7 @@ lightsB.addEventListener('click',()=>{S.lights=!S.lights;setLights();saveSoon();
 $('#stageX').addEventListener('click',()=>setStage(false));
 /* pantalla completa (si el navegador la ofrece; en iPhone: Compartir → Añadir a pantalla de inicio) */
 const fsB=$('#fs');if(!document.documentElement.requestFullscreen)fsB.hidden=true;
-fsB.addEventListener('click',()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){}});
+fsB.addEventListener('click',()=>{setTools(false);try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen({navigationUI:'hide'})}catch(e){}});
 document.addEventListener('fullscreenchange',()=>fsB.setAttribute('aria-pressed',!!document.fullscreenElement));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.stage)setStage(false)});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&S.stage)setStage(false)});
@@ -1266,6 +1274,8 @@ document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||e.
 
 /* v3.14 atajos de teclado (ordenador). No actúan mientras se escribe ni sobre un control al que se ha llegado con Tab */
 const KSTEP='qwertyuiasdfghjk';
+/* con ratón, un botón pulsado suelta el foco: si no, Espacio lo repetiría en vez de hacer Play (v4.4) */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.addEventListener('click',e=>{const a=document.activeElement;if(e.detail>0&&a&&a.tagName==='BUTTON')a.blur()},true);
 document.addEventListener('keydown',e=>{const t=e.target,k=e.key.length===1?e.key.toLowerCase():e.key,cmd=e.ctrlKey||e.metaKey;if(e.altKey||(t&&(/^(TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable||(t.tagName==='INPUT'&&t.type!=='range'))))return;
   if(cmd){if(e.shiftKey||String(getSelection()))return;if(k==='c'){e.preventDefault();$('#cpT').click()}else if(k==='v'&&CB){e.preventDefault();$('#paste').click()}return}
   if(t&&t!==document.body&&t.matches(':focus-visible')&&(k===' '||k.startsWith('Arrow')))return;
@@ -1648,7 +1658,7 @@ $('#midB').addEventListener('click',()=>{S.midi=!S.midi;save();if(S.midi)midOn()
 $('#midL').addEventListener('click',()=>{midLearn=midLearn?0:1;midSel=null;paintMidi();if(midLearn){midSt('Ve a la pantalla que quieras y mueve un control.');flash('MUEVE UN CONTROL DE LA APP')}});
 $('#midX').addEventListener('click',()=>{S.mmap={};paintMidi();save();midSt('Asignaciones borradas: vuelven las de fábrica.')});
 document.addEventListener('input',e=>{if(midLearn!==1||!(e.isTrusted||e._kn)||e.target.type!=='range'||!e.target.id)return;midSel=e.target.id;midLearn=2;paintMidi();flash('AHORA MUEVE EL MANDO MIDI')},true);
-if(!S.mmap||typeof S.mmap!=='object')S.mmap={};paintMidi();if(S.midi)midOn(true);
+if(!S.mmap||typeof S.mmap!=='object')S.mmap={};for(const k in S.mmap)S.mmap[k]=S.mmap[k].replace(/^k_ms_(swing|hum)$/,'m_ms_$1');paintMidi();if(S.midi)midOn(true);
 /* ---------- PIANO ROLL: una nota por paso y pista melodica; mismas notas que la fila NOTA ---------- */
 let rollOct=0,rollPg=0,rollPh=-1,rollDrag=null,rollLast=null,rollXY=[0,0],rollVel=2;const VNAME=['','SUAVE · 45%','NORMAL · 75%','FUERTE · 100%'];
 function rollChips(){const el=$('#rollSnd');el.innerHTML=CH.map((c,i)=>`<button type="button" data-i="${i}" style="--c:var(--h${i})" aria-pressed="${S.ch===i}">${c[1]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;setCh(+b.dataset.i);updLcd();rollPg=0;renderRoll()}}
@@ -1803,7 +1813,7 @@ const KNQ='.knobs .k>input[type=range],.dkm .k>input[type=range],.sbp .k>input[t
 function knSet(e){const a=+e.min||0,b=+e.max||100,v=(KVD.get.call(e)-a)/(b-a),z=a<0?-a/(b-a):0,q=e.style;q.setProperty('--v',v.toFixed(4));q.setProperty('--a',Math.min(v,z).toFixed(4));q.setProperty('--b',Math.max(v,z).toFixed(4))}
 function knOff(e){if(!e._kn)return;e._kn=0;e.classList.remove('kn');e.parentElement.classList.remove('kk');delete e.value;['--v','--a','--b'].forEach(q=>e.style.removeProperty(q))}
 function knInit(e){if(e._kn)return;e._kn=1;e.classList.add('kn');e.parentElement.classList.add('kk');Object.defineProperty(e,'value',{configurable:true,get(){return KVD.get.call(this)},set(x){KVD.set.call(this,x);knSet(this)}});knSet(e)}
-const knScan=()=>$$(KNQ).forEach(OBS()?knInit:knOff),knOb=new MutationObserver(knScan);['#canKn','#stpK','#fxList','#mixMstFx','#dkM','#sbP'].forEach(q=>{const e=$(q);if(e)knOb.observe(e,{childList:true})});uiApply();
+const knScan=()=>$$(KNQ).forEach(OBS()?knInit:knOff),knOb=new MutationObserver(knScan);['#canKn','#stpK','#fxList','#mixMstFx','#tlK','#dkM','#sbP'].forEach(q=>{const e=$(q);if(e)knOb.observe(e,{childList:true})});uiApply();
 document.addEventListener('input',e=>{if(e.target._kn)knSet(e.target)},true);
 ['mousedown','touchstart'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target._kn)e.preventDefault()},{capture:true,passive:false}));
 document.addEventListener('pointerdown',e=>{const el=e.target;if(!el._kn||e.button)return;try{el.setPointerCapture(e.pointerId)}catch(err){}el.focus({preventScroll:true});knP.set(e.pointerId,{el,x:e.clientX,y:e.clientY,v:+el.value,on:false,ch:false})});

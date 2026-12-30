@@ -706,9 +706,7 @@ label,.note,.hint,summary{color:color-mix(in srgb,var(--fg) 95%,transparent)}
 .trans .seg>#play svg{flex:none}
 .trans .seg>#rand,.trans .seg>#clear{flex:1 1 0;font-size:10.5px;letter-spacing:.02em;padding:0 2px}
 .trans .seg>button.ur{flex:0 0 36px;font-size:21px}
-.prb#aud{font-size:14px;line-height:1}
-#aud.prb[aria-pressed="true"]{background:var(--key);color:var(--fg);border-color:var(--keyedge)}
-#aud.prb[aria-pressed="false"]{background:var(--on);color:var(--onfg);border-color:var(--on)}.trans .seg>#play{flex:0 0 32%;gap:5px;letter-spacing:.05em}
+.trans .seg>#play{flex:0 0 32%;gap:5px;letter-spacing:.05em}
 .trans .seg>#rand,.trans .seg>#clear{font-size:10px;letter-spacing:0}
 .trans .seg>#clear{flex-grow:1.2}
 
@@ -1192,7 +1190,7 @@ body{padding:0;overflow:hidden}.wrap{max-width:none;margin:0;gap:0}
 .sdock .sdgrip,#sndTog,.device>.foot{display:none!important}.sdb{max-height:none!important;flex:1;min-height:0}.sdock .sdh{padding:4px}
 .tabs{left:0;top:0;bottom:0;right:auto;transform:none;width:calc(var(--lnav) + env(safe-area-inset-left));max-width:none;flex-direction:column;padding:0 0 env(safe-area-inset-bottom) env(safe-area-inset-left);border-top:0;border-right:1px solid var(--ln)}.tabs button{flex:1;min-height:0;border-left:0!important;border-right:0!important;letter-spacing:0;font-size:10px;padding:0 1px}
 .lcd,:root[data-dock] .lcd{min-height:0!important;height:40px;padding:3px 10px!important}.lcd .big,:root[data-dock] .lcd .big{font-size:22px!important}.lcd .lvol,.lcd .ldots{display:none}.lcd .big .ver{right:78px}.lcd canvas{height:34px!important}
-.trans{grid-template-columns:minmax(0,1fr)!important;display:grid;gap:3px;padding:4px}#aud{display:none}.trans .seg+.seg>button{height:27px;min-height:27px!important}#t-eq .seg>button{letter-spacing:0;font-size:10px}.trans .seg>button,.trans .seg .val{min-height:32px!important;height:32px}
+.trans{grid-template-columns:minmax(0,1fr)!important;display:grid;gap:3px;padding:4px}.trans .seg+.seg>button{height:27px;min-height:27px!important}#t-eq .seg>button{letter-spacing:0;font-size:10px}.trans .seg>button,.trans .seg .val{min-height:32px!important;height:32px}
 .prow{gap:4px}.prb,.modeb,.pchips button{min-height:30px;height:30px}.pchips button{min-width:28px;padding:0 4px}
 #t-seq{gap:4px}#t-seq .mtx{padding:4px}#t-seq .trk{min-height:0;max-height:none}#t-seq #grid .step{min-height:0}#t-seq .rh{gap:1px;flex-direction:row;align-items:center;flex-basis:86px;justify-content:space-between}#t-seq .rh .ms>button{height:20px;width:20px}
 #t-seq .more,#t-trk .more{flex:none}.tg8 .step{height:min(30dvh,120px)}.tg8:has(.step:nth-child(17)) .step{height:16dvh}
@@ -1352,3 +1350,38 @@ body{padding:0;overflow:hidden}.wrap{max-width:none;margin:0;gap:0}
 .meter u{display:none}:where([data-ui="obs"]) .meter u{display:block}
 :root[data-bg="acero"] .lane .lh b{color:color-mix(in srgb,var(--c) 45%,#fff)}
 :root[data-bg="plata"] .lane .lh b{color:color-mix(in srgb,var(--c) 35%,#000)}
+/* ---------- v4.4 cabecera compacta y Herramientas (los dos diseños) ---------- */
+.lcd .ver{position:static;font-family:var(--lcdf);font-size:10px;line-height:1.2;letter-spacing:0;padding:1px 4px;border:1px solid color-mix(in srgb,var(--lcdfg) 35%,transparent);border-radius:3px;color:color-mix(in srgb,var(--lcdfg) 80%,#fff);opacity:1;text-shadow:none;pointer-events:none}
+:root:not([data-stage]) .lcd .big,.lcd:not([data-v="info"]) .ver,:root[data-stage] .lcd .ver{display:none}
+:root:not([data-stage]) .lcd[data-v="info"]{grid-template-columns:minmax(0,1fr) auto minmax(118px,42%);grid-template-rows:auto auto;gap:2px 10px;min-height:46px!important;padding:5px 10px!important}
+:root:not([data-stage]) .lcd[data-v="info"] :is(.l1,.l2){grid-column:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root:not([data-stage]) .lcd[data-v="info"] .lsteps{grid-column:1/3;grid-row:3}
+:root:not([data-stage]) .lcd[data-v="info"] .ver{grid-column:2;grid-row:1;justify-self:center}
+:root:not([data-stage]) .lcd[data-v="info"] .ldots{position:static;grid-column:2;grid-row:2;justify-self:center}
+:root:not([data-stage]) .lcd[data-v="info"] .lvol{grid-column:3;grid-row:1/3;margin:0;padding-left:8px;border-left:1px solid color-mix(in srgb,var(--lcdfg) 18%,transparent);align-self:stretch;display:flex;gap:4px}
+.lcd .lvol button{min-width:34px;height:34px}.lcd .lvol input{height:34px}
+.trans{padding:4px!important;gap:6px!important;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)!important}
+.trans .seg>button,.trans .seg>.val,.trans .seg .hd{min-height:44px;height:44px}
+.trans .seg>#stopb,.trans .seg>button.ur{flex:0 0 44px;min-width:0}.trans .seg>#play{flex:1 1 0;font-size:13px;letter-spacing:.06em}
+.trans .seg .hd{flex:0 0 38px;font-size:17px}.trans .seg>#bpmv{flex:1 1 0}.trans .seg>#bpmv span{font-size:17px;font-weight:700}
+.prow{gap:6px}.pchips>button{width:34px;min-height:36px;font-size:12.5px}.prow .modeb{min-height:36px;margin:0;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:5px}.prow .modeb[hidden]{display:none}
+.prow #modeB{margin-left:auto}.prow #toolB{flex:0 0 auto}.prow #modeB[hidden]+#toolB{margin-left:auto}#toolB .ic{width:16px;height:16px}
+:root:is([data-tab="file"],[data-tab="look"]) .prow{display:none}
+.toolsh{max-height:calc(100dvh - var(--nav,47px) - 24px);overflow-y:auto;padding:10px;z-index:30;box-shadow:0 -10px 34px rgba(0,0,0,.6)}
+.toolsh[hidden]{display:none}.toolsh .hd2{display:flex;align-items:center;justify-content:space-between}.toolsh h3{margin:0;font-family:var(--disp);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}.toolsh h3 b{color:color-mix(in srgb,var(--ch) var(--lp),var(--lt))}
+.toolsh .prb{width:40px;min-height:36px}.toolsh .seg>button{min-height:46px;font-size:11.5px;letter-spacing:.02em;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 4px}
+.toolsh #rand{background:var(--c,var(--key));color:#06121a;font-weight:700}.toolsh .seg>button:disabled{opacity:.45}
+.toolr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center}.toll>span{display:block;margin-bottom:6px;font-family:var(--disp);font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.toolr .knobs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.toolsh .toolv>button{font-size:10.5px}.toolv button[hidden]{display:none}.toolsh svg,.toolsh .ic{width:18px;height:18px;flex:none}
+@media (max-width:380px){.trans .seg>#stopb,.trans .seg>button.ur{flex-basis:38px}.trans .seg .hd{flex-basis:32px}.pchips>button{width:29px}.prow{gap:4px}.prow .modeb{padding:0 6px}#toolB .ic{display:none}.toolsh .seg>button{font-size:10.5px;gap:4px}}
+@media (orientation:landscape) and (max-height:540px) and (min-width:600px){:root:not([data-stage]) .lcd[data-v="info"]{height:44px;min-height:0!important;grid-template-columns:minmax(0,1fr) auto minmax(100px,38%)}:root:not([data-stage]) .lcd[data-v="info"] .lvol output{display:none}.lcd:not([data-v="info"]) .lvol{display:none}
+.trans .seg>button,.trans .seg .val,.trans .seg+.seg>button{height:36px!important;min-height:36px!important}.trans{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}.trans .seg>#stopb,.trans .seg>button.ur{flex-basis:32px}.trans .seg .hd{flex-basis:28px}.trans .seg>#play span{display:none}.pchips button,.prow .modeb{min-height:32px;height:32px}.pchips>button{width:29px;min-width:0}.prow #toolB .ic{display:none}
+.toolsh{left:auto;right:max(6px,env(safe-area-inset-right));bottom:6px;transform:none;width:min(350px,calc(100vw - var(--lnav) - var(--lcol) - 40px));max-height:calc(100dvh - 12px)}}
+@media (min-width:1100px) and (min-height:541px){.head .prow{flex-wrap:nowrap}.toolsh{left:auto;right:28px;top:92px;bottom:auto;transform:none;width:400px;box-shadow:0 14px 40px rgba(0,0,0,.65)}}
+.toolsh #aud[aria-pressed="true"]{background:var(--on);color:var(--onfg)}.toolsh #aud[aria-pressed="false"]{background:var(--key);color:var(--fg)}
+.toolsh :is(#cpT,#cpP,#paste){font-size:10.5px;letter-spacing:0;gap:4px}.toolsh :is(#cpT,#cpP){flex:1.25 1 0}.toolsh :is(#cpT,#cpP,#paste) .ic{width:15px;height:15px}
+:root:where(:not([data-ui="obs"])) .toolr .knobs{grid-template-columns:minmax(0,1fr);gap:2px}
+@media (max-width:380px){.toolsh :is(#cpT,#cpP,#paste) .ic{display:none}}
+@media (max-width:700px) and (orientation:portrait){:root:not([data-stage]) .device{padding-top:max(4px,env(safe-area-inset-top));gap:5px}:root:not([data-stage]) .head{padding:0;gap:4px}#subs{margin:0}#subs button{height:34px!important;min-height:34px!important}}
+:root[data-bg="acero"] .toolsh h3 b{color:color-mix(in srgb,var(--ch) 40%,#fff)}:root[data-bg="plata"] .toolsh h3 b{color:color-mix(in srgb,var(--ch) 35%,#000)}
+:root:not([data-stage]) .lcd.fl[data-v="info"] .l2{grid-column:1/-1;grid-row:2;letter-spacing:0}.lcd.fl[data-v="info"] :is(.lvol,.ldots){visibility:hidden}
