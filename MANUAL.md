@@ -2,7 +2,7 @@
 
 Pulso Studio es una **estación de techno para el móvil** (con aspecto de hardware) que funciona en el navegador: baterías, bajos y sintes, patrones, piano roll, efectos y exportación a WAV, todo sin instalar nada.
 
-Este manual explica cada pantalla con capturas. Las capturas usan el diseño **Obsidiana**. Con el diseño **Clásico** (Menú → Aspecto → Diseño) todo funciona igual, pero los mandos son barras que se deslizan de lado.
+Este manual explica cada pantalla con capturas. Las capturas usan el diseño **Obsidiana**. Con el diseño **Clásico** (Menú → Ajustes → Diseño) todo funciona igual, pero los mandos son barras que se deslizan de lado.
 
 > **Versión:** en la pantallita de la app, arriba a la derecha, pone la versión que tienes cargada (por ejemplo `v3.0`).
 
@@ -56,11 +56,11 @@ La pantalla se divide en cuatro zonas:
 - **Pantallita (LCD):** muestra el canal y el patrón elegidos, el estado y el volumen de escucha. Desliza el dedo por ella para cambiar de patrón. Toca para cambiar entre información, osciloscopio y espectro.
 - **Transporte y patrones:** Stop, Play, deshacer, rehacer, tempo, los patrones (A a P), el modo y el botón **Herramientas**.
 - **Vistas de Groove:** debajo de los patrones hay cuatro vistas: **Todo** (la rejilla completa), **Pista** (un canal en grande), **Pads** (tocar) y **Directo** (efectos mientras mantienes el dedo). El **piano roll** está en el módulo **Synth**.
-- **Panel Sonido y barra de módulos:** el panel Sonido (Macro, Canal y EQ) y, abajo, los botones de módulo con su LED: **Groove** (secuenciador y pads), **Synth** (piano roll), **Mixer** (canales), **FX** (efectos y ecualizador), **Master** (medidores, master, limitador y exportar audio) y **Menú** (Canción, Proyecto y Aspecto).
+- **Panel Sonido y barra de módulos:** el panel Sonido (Macro, Canal y EQ) y, abajo, los botones de módulo con su LED: **Groove** (secuenciador y pads), **Synth** (piano roll), **Mixer** (canales), **FX** (efectos y ecualizador), **Master** (medidores, tono, dinámica y limitador) y **Menú** (Canción, Proyecto y Ajustes).
 
 > **Consejo:** para usarla como una app, añade la web a la pantalla de inicio desde el menú del navegador. Se abre sin barras y a pantalla casi completa. Después de abrirla una vez con internet, **funciona también sin conexión**: en Menú → Proyecto pone "Lista para usarse sin conexión".
 
-**En horizontal y en ordenador.** Con el móvil tumbado, los módulos y el sonido quedan a la izquierda y el secuenciador entero a la derecha. En un ordenador se ven a la vez el secuenciador, el mixer y el sonido, y hay atajos de teclado (la lista está en Menú → Aspecto).
+**En horizontal y en ordenador.** Con el móvil tumbado, los módulos y el sonido quedan a la izquierda y el secuenciador entero a la derecha. En un ordenador se ven a la vez el secuenciador, el mixer y el sonido, y hay atajos de teclado (la lista está en Menú → Ajustes).
 
 ![Groove con el móvil en horizontal](manual/img/15-horizontal.jpg)
 
@@ -216,12 +216,12 @@ Aquí se monta el tema encadenando patrones.
 
 ![Pantalla Canción](manual/img/06-cancion.jpg)
 
-- **Reproducción:** **PATRÓN** repite el patrón elegido; **CANCIÓN** toca el arreglo compás a compás. El largo es de 8, 16 o 32 compases.
-- **Arreglo:** cada casilla es un compás. Elige un patrón en la fila de colores y toca los compases donde quieras ponerlo. **Mantén pulsada** una casilla para abrir ese patrón y editarlo.
-- **Repartir patrones usados** y **Vaciar** rellenan o limpian el arreglo entero.
+- **PATRÓN o CANCIÓN:** con **PATRÓN**, Play repite el patrón elegido; con **CANCIÓN**, toca el arreglo compás a compás. Al lado se elige el largo: 8, 16 o 32 compases. Arriba a la derecha pone qué va a sonar y, en modo canción, cuánto dura.
+- **Arreglo:** cada casilla es un compás, en filas de 8. Elige un patrón en la fila de colores y toca los compases donde quieras ponerlo; tocar otra vez lo quita. El dibujo de la casilla son las notas del patrón, y los compases iguales seguidos salen unidos. **Mantén pulsada** una casilla para abrir ese patrón y editarlo.
+- **Repartir patrones** y **Vaciar** rellenan o limpian el arreglo entero.
 - **Editar compases:** copiar, mover o repetir un compás. Cada acción se puede deshacer ahí mismo.
-- **Cadena:** encadena patrones sin entrar en el modo canción.
-- **Pistas de audio:** puedes cargar audios que suenan en los compases que marques y se ajustan al tempo según su BPM original.
+- **Patrones y cadena:** los 16 patrones. Enciende el eslabón de los que quieras y pulsa **Cadena** para que suenen seguidos sin montar una canción. **Duplicar** copia el patrón elegido en el siguiente.
+- **Pistas de audio:** carga hasta 4 audios. Al cargar uno sale su fila en el arreglo (A1 a A4) para marcar en qué compases suena. Se ajusta al tempo según su BPM original.
 
 ## 8. Proyecto
 
@@ -232,12 +232,16 @@ Guarda, comparte y exporta lo que has hecho.
 ![Pantalla Proyecto](manual/img/07-proyecto.jpg)
 
 - **Guardar en este móvil:** ponle nombre y pulsa **Guardar**. Además la app se guarda sola en este dispositivo cada vez que cambias algo.
-- **Exportar proyecto con sus audios:** un archivo **.pulso** con el proyecto y los samples que usa. Es lo mejor para pasarlo a otro móvil.
-- **Exportar .json:** solo el proyecto, sin audios. El botón de cargar admite .json y .pulso.
+- **Exportar audio:** saca lo que suena al dar Play: el patrón, la cadena o la canción. Arriba a la derecha pone cuál es y cuánto dura, sin contar la cola final del eco.
+  - **Vueltas:** 1, 2, 4 u 8. En cadena, una vuelta son todos sus patrones, con un máximo de 32 compases. En modo canción se exporta la canción entera, así que no se eligen.
+  - **Exportar WAV**, a **16 o 24 bits:** se calcula sin cortes, a la frecuencia de tu móvil; debajo sale el volumen (LUFS) y el pico del archivo. 16 bits lleva dither; 24 bits es para seguir trabajando el audio en otro programa.
+  - **Pistas separadas (ZIP):** un WAV por canal, todos con el mismo inicio y duración, para mezclarlos en otro programa. Llevan el EQ, los envíos y el sidechain de cada canal, pero no los efectos ni el volumen del Master.
+  - **Grabar en vivo:** graba en .webm lo que suena mientras suena, con los efectos de Directo.
+- **Compartir · Archivo del proyecto:** **Con audios** crea un archivo **.pulso** con el proyecto y los samples que usa; es lo mejor para pasarlo a otro móvil. **Solo .json** guarda el proyecto sin audios. **Cargar** admite los dos.
+- **Compartir · Enlace o código:** se manda por WhatsApp y quien lo abra o lo pegue tendrá tu beat, sin samples propios. **Importar** carga el código pegado en el cuadro.
 - **Copia completa y Recuperar copia:** todos tus proyectos, samples, kits y favoritos en un archivo. Recuperar no borra nada: añade lo que falte. **Haz una de vez en cuando.**
-- **Código y Enlace:** genera un código o un enlace que puedes mandar por WhatsApp. Quien lo abra o pegue tendrá tu beat. No incluye samples propios.
-- **Importar:** carga el código pegado en el cuadro.
-- **Exportar audio** (WAV y grabación en tiempo real) está ahora en el módulo **Master**.
+
+![Exportar audio y compartir](manual/img/07b-exportar.jpg)
 
 Los proyectos guardados con versiones anteriores se abren sin problema: la app los adapta sola al abrirlos.
 
@@ -323,7 +327,7 @@ Para cambiar de canal, toca otro nombre. Con el móvil tumbado y en ordenador, e
 
 **Medidores de salida (Master).** Dos barras de LEDs miden la salida real, después del limitador y del volumen: **PICO** (con una raya blanca que retiene el máximo 1,5 s) y **RMS** (el volumen medio, más parecido a lo que oyes). Si el número de PICO se pone rojo, has llegado a 0 dBFS: baja la Entrada del limitador o el volumen.
 
-![Limitador y exportación en el módulo Master](manual/img/12c-master-limitador.jpg)
+![Limitador en el módulo Master](manual/img/12c-master-limitador.jpg)
 
 **Limitador.** Es un limitador de picos: lo que pase de cierto nivel se atenúa, y lo que no llega, pasa sin cambios. Se pliega tocando su nombre. Tiene dos barras:
 
@@ -344,9 +348,7 @@ Para cambiar de canal, toca otro nombre. Con el móvil tumbado y en ordenador, e
 - **Fader horizontal, medidor de LEDs y escala en dB:** el volumen del master y su nivel.
 - **NIVEL y PICO:** el pico es el valor más alto que ha pasado por el master desde la última vez. El botón **↺** lo reinicia. Solo mide con el módulo Mixer o Master abierto.
 - **Abrir EQ**, en la tarjeta Tono: lleva al ecualizador con el master ya elegido.
-- **Exportar audio:** elige 1, 2, 4 u 8 vueltas, **16 o 24 bits**, y pulsa **Exportar WAV**. Se calcula al instante, sin cortes, a la frecuencia de tu móvil; debajo sale el volumen (LUFS) y el pico del archivo. 16 bits lleva dither; 24 bits es para seguir trabajando el audio en otro programa.
-- **Exportar pistas separadas (ZIP):** un WAV por canal, todos con el mismo inicio y duración, para mezclarlos en otro programa. Llevan el EQ, los envíos y el sidechain de cada canal, pero no los efectos ni el volumen del Master.
-- **Grabar en tiempo real (.webm):** graba lo que suena mientras suena, con los efectos de Directo.
+- **Exportar audio · en Proyecto:** desde la v4.8 todo lo de exportar está en **Menú → Proyecto**. Este botón te lleva allí.
 
 **Canales.** Baterías y Sintes tienen cada uno su tira:
 
@@ -390,11 +392,11 @@ El ecualizador, por canal y para el master. Se abre de dos maneras y es el mismo
 - **Sin bandas, sin filtros:** un canal sin bandas no gasta recursos. Al añadir o encender una banda, el bypass se apaga solo.
 - **EQ BYPASS** apaga toda la ecualización para comparar.
 
-## 10. Aspecto
+## 10. Ajustes
 
-Está en **Menú → Aspecto**. Cambia cómo se ve la app y da acceso a este manual.
+Está en **Menú → Ajustes**. Aspecto de la app, pantalla y audio, MIDI, este manual y los atajos de teclado.
 
-![Pestaña Aspecto](manual/img/08-aspecto.jpg)
+![Pestaña Ajustes](manual/img/08-aspecto.jpg)
 
 - **Diseño:** cambia toda la apariencia al momento, sin parar la música. **Obsidiana** (el de fábrica) usa mandos giratorios, faders de aluminio y medidores LED. **Clásico** es el aspecto de la v4.0, con barras deslizantes. Los proyectos, los samples y el sonido son los mismos en los dos. Cada diseño recuerda sus luces y su fondo, y la elección se guarda en este dispositivo.
 - **Luces (color):** cinco colores para los botones encendidos y la pantalla: **Obsidiana** (cian, el de fábrica), **Stylo** (naranja), **Acid** (verde), **Hielo** (cian) y **Rojo 909**.
@@ -403,15 +405,16 @@ Está en **Menú → Aspecto**. Cambia cómo se ve la app y da acceso a este man
 - **Audio:** **Rápido**, **Equilibrado** o **Estable**. Es el tamaño del búfer de audio: más búfer, más retraso al tocar pero menos cortes. El cambio se aplica **al recargar** la página.
 - **MIDI:** conecta un teclado o controlador. Las notas tocan el canal elegido y las del canal MIDI 10 tocan las baterías; con REC en Pads y Play en marcha, se graban. **Asignar mando:** mueve un control de la app y después el mando de tu controlador. Funciona en Chrome y Edge (Android y ordenador); en iPhone no.
 - **Ayuda · Abrir el manual:** el botón que abre este manual, al final de la pestaña.
+- **Atajos de teclado:** la lista para usar la app con ordenador. Toca para abrirla.
 
 ![El Mixer con el diseño Clásico](manual/img/08c-clasico.jpg)
 
-![Al final de Aspecto está el botón del manual](manual/img/08b-aspecto-manual.jpg)
+![Al final de Ajustes está el botón del manual](manual/img/08b-aspecto-manual.jpg)
 
 ## 11. Consejos y problemas habituales
 
 **El audio se corta o chisporrotea.**
-- En Aspecto, pon **Audio: Estable** y recarga la página.
+- En Ajustes, pon **Audio: Estable** y recarga la página.
 - Deja **Luces extra** apagado.
 - Cierra otras pestañas y apps que consuman.
 

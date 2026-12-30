@@ -778,6 +778,15 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Las asignaciones MIDI de los mandos que había en FX → Master pasan solas a su sitio nuevo.
 - Para revertir: git revert del commit v4.7.
 
+## v4.8 (2026-12-30) — Claude
+- **Canción** empieza por el arreglo, en bloques de 8 compases que caben en el móvil sin desplazar de lado. Cada casilla dibuja las notas de su patrón y los compases iguales seguidos salen unidos. Las filas de audio aparecen al cargar un audio. Debajo quedan Patrones y cadena, y Pistas de audio.
+- **Proyecto** reúne todo lo de exportar: audio (WAV, pistas separadas y grabar en vivo), archivo del proyecto, enlace, código y copia de seguridad. Master tiene un botón que lleva allí.
+- Exportar audio dice qué va a salir (patrón, cadena o canción) y cuánto dura.
+- **Ajustes** es el nuevo nombre de Aspecto: aspecto, pantalla y audio, MIDI, manual y atajos.
+- Arreglado: con Cadena, una vuelta exportaba solo el primer patrón. Ahora son todos, con un máximo de 32 compases.
+- Arreglado: el cursor de la canción no se marcaba en el primer compás.
+- Para revertir: git revert del commit v4.8.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.

@@ -69,6 +69,7 @@ const PORT = 9333, sleep = ms => new Promise(r => setTimeout(r, ms));
   // 3. Canción, proyecto y aspecto
   await ev(`go('menu','song')`); await shot('06-cancion.jpg');
   await ev(`go('menu','file')`); await shot('07-proyecto.jpg');
+  await ev(`(async()=>{window.scrollTo(0,document.querySelector('#reccard').getBoundingClientRect().top+scrollY-125);await wait(300)})()`); await shot('07b-exportar.jpg'); await ev(`window.scrollTo(0,0)`);
   await ev(`go('menu','look')`); await shot('08-aspecto.jpg');
   await ev(`document.querySelector('#uis button[data-k=cla]').click()`); await ev(`go('mixer','mix')`); await shot('08c-clasico.jpg'); await ev(`document.querySelector('#uis button[data-k=obs]').click()`); await ev(`go('menu','look')`);
   await ev(`window.scrollTo(0,document.body.scrollHeight)`); await sleep(300); await shot('08b-aspecto-manual.jpg');

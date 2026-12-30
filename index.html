@@ -1,4 +1,4 @@
-<!doctype html><html data-ui="obs" data-skin="obs" data-bg="obs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11151f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=4.7">
+<!doctype html><html data-ui="obs" data-skin="obs" data-bg="obs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11151f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=4.8">
 <title>Pulso Studio · Tu groovebox en el móvil</title>
 <meta name="description" content="Secuenciador de 16 pasos y pads para crear ritmos desde el móvil. Por Pulso Lab.">
 <meta property="og:type" content="website">
@@ -26,7 +26,7 @@
     <div class="head">
       <div class="lcd" id="lcd" data-v="info" role="button" tabindex="0" aria-label="Cambiar pantalla: info, onda o espectro">
         <div class="l1" id="l1">■ KICK · PAT A</div>
-        <div class="big"><span id="lb">132</span><small>BPM</small></div><span class="ver" aria-label="Versión v4.7">v4.7</span>
+        <div class="big"><span id="lb">132</span><small>BPM</small></div><span class="ver" aria-label="Versión v4.8">v4.8</span>
         <div class="l2" id="l2">LISTO</div><div class="lsteps" id="lsteps" aria-hidden="true"></div><canvas id="scope" aria-hidden="true"></canvas><span class="md" id="md"></span><span class="ldots" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="lvol" id="lvol"><button type="button" id="lmute" aria-label="Silenciar" aria-pressed="false"><i data-ic="spk"></i></button><input id="lvr" type="range" min="0" max="100" step="1" value="100" aria-label="Volumen de escucha"><output id="lvo" for="lvr">100%</output></div>
       </div>
@@ -52,7 +52,7 @@
       <button type="button" role="tab" id="tab-mixer" data-g="mixer" aria-selected="false" aria-controls="t-mix" tabindex="-1"><i aria-hidden="true"></i><span>Mixer</span></button>
       <button type="button" role="tab" id="tab-fx" data-g="fx" aria-selected="false" aria-controls="t-fx" tabindex="-1"><i aria-hidden="true"></i><span>FX</span></button>
       <button type="button" role="tab" id="tab-master" data-g="master" aria-selected="false" aria-controls="t-mst" tabindex="-1"><i aria-hidden="true"></i><span>Master</span></button>
-      <button type="button" role="tab" id="tab-menu" data-g="menu" aria-selected="false" aria-controls="t-song" aria-label="Menú: canción, proyecto y aspecto" tabindex="-1"><i aria-hidden="true"></i><span>Menú</span></button>
+      <button type="button" role="tab" id="tab-menu" data-g="menu" aria-selected="false" aria-controls="t-song" aria-label="Menú: canción, proyecto y ajustes" tabindex="-1"><i aria-hidden="true"></i><span>Menú</span></button>
     </nav>
     <div class="seg subtabs" id="subs"></div>
     
@@ -108,18 +108,13 @@
     </section>
 
     <section id="t-song" class="tab" hidden>
-      <div class="pbar">
-        <div class="pts" id="pts"></div>
-        <div class="seg"><button id="chain" aria-pressed="false">Cadena</button><button id="dup">Duplicar →</button></div>
-      </div>
-      <div class="card" id="repCard"><h3>Reproducción · compases</h3><div class="seg" id="songMode"><button data-v="0">PATRÓN</button><button data-v="1">CANCIÓN</button></div>
-      <div class="seg" id="songLen"><button data-n="8" aria-label="8 compases">8</button><button data-n="16" aria-label="16 compases">16</button><button data-n="32" aria-label="32 compases">32</button></div></div>
-      <div class="card" id="arrCard"><h3>Arreglo</h3>
+      <div class="card" id="arrCard"><div class="hd2"><h3>Arreglo</h3><span class="smpn" id="arrT" aria-live="polite"></span></div>
+        <div class="arrm"><div class="seg" id="songMode" role="group" aria-label="Qué suena al dar Play"><button data-v="0">PATRÓN</button><button data-v="1">CANCIÓN</button></div>
+          <div class="seg" id="songLen" role="group" aria-label="Compases de la canción"><button data-n="8" aria-label="8 compases">8</button><button data-n="16" aria-label="16 compases">16</button><button data-n="32" aria-label="32 compases">32</button></div></div>
         <div class="spal" id="songPal" role="group" aria-label="Patrón que se coloca"></div>
         <div class="sg" id="songGrid"></div>
-        <div class="seg"><button id="songFill">Repartir patrones usados</button><button id="songClr">Vaciar</button></div>
-      </div>
-      <details class="card" id="barTools">
+        <div class="seg"><button id="songFill">Repartir patrones</button><button id="songClr">Vaciar</button></div>
+      <details id="barTools">
         <summary>Editar compases</summary>
         <div class="selects">
           <label>Desde<select id="songSrc" aria-label="Compás de origen"></select></label>
@@ -129,8 +124,13 @@
         <button id="songUndo" class="tg" type="button" disabled>Deshacer edición de compás</button>
         <p class="note">Copia patrón y activación de audios. Copiar y mover sustituyen el compás de destino; cada acción se puede deshacer aquí.</p>
       </details>
-      <div id="lanes"></div>
-      <p class="note">Modo CANCIÓN: elige un patrón en la fila de arriba y toca los compases donde deba sonar (tocar otra vez lo quita; mantén pulsada una casilla para abrir ese patrón y editarlo). Las pistas de audio suenan en los compases marcados y se ajustan al tempo con su BPM original.</p>
+      </div>
+      <div class="pbar">
+        <div class="pts" id="pts"></div>
+        <div class="seg"><button id="chain" aria-pressed="false">Cadena</button><button id="dup">Duplicar →</button></div>
+      </div>
+      <div class="card" id="lanCard"><h3>Pistas de audio</h3><div id="lanes"></div></div>
+      <p class="note">Elige un patrón en la fila de colores y toca los compases donde deba sonar (tocar otra vez lo quita; mantén pulsada una casilla para abrir ese patrón y editarlo). El dibujo de cada casilla son sus notas. Con CANCIÓN, Play toca el arreglo; con PATRÓN, repite el patrón elegido. Cadena toca seguidos los patrones que tengan el eslabón encendido. Las pistas de audio aparecen en el arreglo al cargarlas, suenan en los compases marcados y se ajustan al tempo con su BPM original.</p>
     </section>
 
 <section id="t-file" class="tab" hidden>
@@ -141,14 +141,25 @@
         <p id="saveState" class="note">Se guarda automáticamente en este dispositivo.</p>
         <div class="plist" id="plist"></div>
       </div>
+      <div class="card" id="reccard">
+        <div class="hd2"><h3>Exportar audio</h3><span class="smpn" id="expI" aria-live="polite"></span></div>
+        <div class="expr"><div><span class="cap2">Vueltas</span><div class="seg" id="recN" role="group" aria-label="Vueltas a exportar"><button data-n="1">1</button><button data-n="2">2</button><button data-n="4">4</button><button data-n="8">8</button></div></div>
+          <div><span class="cap2">Resolución</span><div class="seg" id="wavBit" role="group" aria-label="Resolución del WAV"><button data-b="16">16 bits</button><button data-b="24">24 bits</button></div></div></div>
+        <button class="fn pri" id="pwav">Exportar WAV</button>
+        <div class="exp2"><button class="fn" id="pstem">Pistas separadas (ZIP)</button><button class="fn" id="prec">● Grabar en vivo</button></div>
+        <p class="note" id="wavStat" aria-live="polite" hidden></p>
+        <p class="note">Se exporta lo que suena al dar Play: el patrón, la cadena o la canción (se elige en Canción). En cadena, una vuelta son todos sus patrones, y el máximo son 32 compases. El WAV se calcula sin cortes, a la frecuencia de tu móvil (normalmente 48 kHz). Pistas separadas: un WAV por canal para mezclar en otro programa. Grabar en vivo (.webm) recoge también los efectos de Directo.</p>
+      </div>
       <div class="card" id="shareCard">
-        <h3>Copias y compartir</h3>
-        <div class="seg"><button id="pexp"><i data-ic="down"></i> Exportar .json</button><button id="pimp"><i data-ic="up"></i> Cargar archivo</button></div>
+        <h3>Compartir</h3>
+        <span class="cap2">Archivo del proyecto</span>
+        <div class="seg"><button id="pexA"><i data-ic="down"></i> Con audios</button><button id="pexp"><i data-ic="down"></i> Solo .json</button><button id="pimp"><i data-ic="up"></i> Cargar</button></div>
         <input id="pfile" type="file" hidden>
-        <div class="saverow"><button class="fn" id="pexA">Exportar proyecto con sus audios</button></div>
-        <div class="seg"><button id="shC">Código</button><button id="shL"><i data-ic="link"></i> Enlace</button><button id="shI">Importar</button></div>
-        <textarea id="shT" rows="2" placeholder="Pega aquí un código PS1:… y pulsa Importar código" spellcheck="false" autocomplete="off"></textarea>
-        <p class="note" id="dlnote">El .json sirve de copia o para pasar tus ritmos a otro móvil. Código o enlace: mándalo por WhatsApp; quien lo abra o pegue tendrá tu beat (sin samples propios). Importar usa lo pegado en el cuadro.</p>
+        <span class="cap2">Enlace o código (sin audios propios)</span>
+        <div class="seg"><button id="shL"><i data-ic="link"></i> Crear enlace</button><button id="shC">Crear código</button></div>
+        <div class="saverow"><textarea id="shT" rows="2" placeholder="Pega aquí un código PS1:…" aria-label="Código del proyecto" spellcheck="false" autocomplete="off"></textarea><button class="fn" id="shI">Importar</button></div>
+        <p class="note" id="dlnote" hidden></p>
+        <p class="note">«Con audios» guarda el proyecto con sus samples (.pulso): es lo mejor para pasarlo a otro móvil. «Solo .json» no lleva audios. El enlace o el código se manda por WhatsApp; quien lo abra o lo pegue tendrá tu beat. Importar usa lo pegado en el cuadro.</p>
       </div>
       <div class="card" id="bakCard">
         <h3>Copia de seguridad</h3>
@@ -156,9 +167,6 @@
         <p class="note" id="bakSt" role="status" hidden></p>
         <p class="note">Un solo archivo con todos tus proyectos, samples, kits y favoritos. Al recuperarla no se borra nada: se añade lo que falte y se abre el proyecto que estaba en marcha. El navegador puede borrar datos si falta espacio: guarda una copia de vez en cuando.</p>
       </div>
-    <details class="more2"><summary>Ayuda</summary>
-  <p class="hint">Desliza el dedo por la pantalla para cambiar de patrón (hay 16, de la A a la P). Toca la pantalla para ver la onda o el espectro. Toca un paso para encenderlo y mantenlo pulsado para cambiar su fuerza. Con ! ×2 ↔ ↗ le pones acento, redoble, nudge o slide (acid). PADS para tocar en directo, SONG para montar la canción. Con auriculares se nota el subgrave.</p>
-  </details>
     </section>
 
 <section id="t-look" class="tab" hidden>
@@ -183,14 +191,14 @@
         <p class="note" id="midSt" role="status"></p>
         <p class="note">Las notas tocan el canal elegido; las del canal MIDI 10 tocan las baterías. Con REC en Pads y Play en marcha, se graban. "Asignar mando": mueve un control de la app y después el mando de tu controlador.</p>
       </div>
-      <div class="card" id="kbdCard">
-        <h3>Atajos de teclado</h3>
-        <dl class="kbd"><dt>Espacio</dt><dd>Play o pausa</dd><dt>Intro</dt><dd>Parar</dd><dt>1 a 0</dt><dd>Elegir y tocar un canal</dd><dt>↑ ↓</dt><dd>Canal anterior o siguiente</dd><dt>← →</dt><dd>Cambiar de patrón</dd><dt>Q a I · A a K</dt><dd>Pasos 1 a 8 y 9 a 16</dd><dt>Mayús + M / S</dt><dd>Mute o solo</dd><dt>Ctrl + C / V</dt><dd>Copiar y pegar la pista</dd><dt>Ctrl + Z</dt><dd>Deshacer (con Mayús, rehacer)</dd><dt>Supr</dt><dd>Borrar la pista</dd><dt>+ −</dt><dd>Tempo</dd></dl>
-      </div>
       <div class="card" id="manualCard">
         <h3>Ayuda</h3>
         <a class="mbtn" href="manual.html"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 5.5V21.5M8 7h8M8 11h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Abrir el manual<small>Guía completa con capturas de cada pantalla</small></span></a>
       </div>
+      <details class="card" id="kbdCard">
+        <summary><h3>Atajos de teclado</h3></summary>
+        <dl class="kbd"><dt>Espacio</dt><dd>Play o pausa</dd><dt>Intro</dt><dd>Parar</dd><dt>1 a 0</dt><dd>Elegir y tocar un canal</dd><dt>↑ ↓</dt><dd>Canal anterior o siguiente</dd><dt>← →</dt><dd>Cambiar de patrón</dd><dt>Q a I · A a K</dt><dd>Pasos 1 a 8 y 9 a 16</dd><dt>Mayús + M / S</dt><dd>Mute o solo</dd><dt>Ctrl + C / V</dt><dd>Copiar y pegar la pista</dd><dt>Ctrl + Z</dt><dd>Deshacer (con Mayús, rehacer)</dd><dt>Supr</dt><dd>Borrar la pista</dd><dt>+ −</dt><dd>Tempo</dd></dl>
+      </details>
     </section>
 
 <section id="t-mix" class="tab" hidden>
@@ -244,16 +252,7 @@
         <div class="card"><h3>Dinámica</h3><div class="mstdy"><div class="knobs" id="mstDyn"></div><button class="tg" id="mstDc" type="button" aria-pressed="true">Drive sin subir volumen</button></div></div>
       </div>
       <div class="msbar mixlim" id="mixLim" aria-label="Limitador del master"></div>
-      <div class="card" id="reccard">
-        <h3>Exportar audio</h3>
-        <div class="seg" id="recN" role="group" aria-label="Vueltas a grabar"><button data-n="1">1 vuelta</button><button data-n="2">2</button><button data-n="4">4</button><button data-n="8">8</button></div>
-        <div class="seg" id="wavBit" role="group" aria-label="Resolución del WAV"><button data-b="16">16 bits</button><button data-b="24">24 bits</button></div>
-        <button class="fn" id="pwav">Exportar WAV (calidad máxima)</button>
-        <button class="fn" id="pstem">Exportar pistas separadas (ZIP)</button>
-        <button class="fn" id="prec">● Grabar en tiempo real (.webm)</button>
-        <p class="note">El WAV se calcula al instante, sin cortes, a la frecuencia de tu móvil (normalmente 48 kHz), en 16 o 24 bits.</p>
-        <p class="note" id="wavStat" aria-live="polite" hidden></p>
-      </div>
+      <button class="fn" id="mstExp" type="button">Exportar audio · en Proyecto</button>
       <p class="note">La gráfica de Tono dibuja lo que hacen juntos los filtros, los medios y el brillo. «Drive sin subir volumen» compensa el drive del master y el de cada canal. Cadena del master: filtros → drive → EQ → compresor → ancho → limitador con techo. PICO y RMS miden la salida real. Si PICO se pone rojo, baja la Entrada del limitador o el volumen.</p>
     </section>
 
@@ -378,6 +377,6 @@
   
 </main>
 
-<script src="./app.js?v=4.7"></script>
+<script src="./app.js?v=4.8"></script>
 
 </body></html>

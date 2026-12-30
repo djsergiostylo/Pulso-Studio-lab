@@ -3,7 +3,7 @@
 Documento vivo: qué se va a hacer, en qué orden, cómo se sabe que está bien y en qué punto vamos.
 Lo ya publicado se detalla en [CHANGELOG.md](CHANGELOG.md).
 
-**Ahora:** v4.7 en la rama de trabajo, sin publicar. **Siguiente:** v4.8, Canción, Proyecto y Ajustes.
+**Ahora:** v4.8 en la rama de trabajo, sin publicar. **Siguiente:** v4.9, tumbado y ordenador.
 
 ## Objetivo
 
@@ -92,7 +92,7 @@ Se reparte mejor el espacio y cada control va en un solo sitio. Vale para los do
 | 👂 | 4.5 | **Groove a pantalla completa.** Pads, Pista y Directo sin huecos, y botones M/S más grandes | M y S cómodos con el dedo a 360 px, y Directo entero sin desplazar |
 | 👂 | 4.6 | **Mixer y canal unidos.** Tocar un canal en el Mixer abre su sonido, su EQ y sus envíos | Se llega al sonido y al EQ de un canal con un toque |
 | 👂 | 4.7 | **FX y Master ordenados.** FX sin controles del Master; Master en medidores, tono, dinámica y limitador | Cada ajuste del Master está en un solo sitio |
-| ⬜ | 4.8 | **Canción, Proyecto y Ajustes.** El arreglo primero y todas las exportaciones juntas en Proyecto | El arreglo se ve al entrar, y Exportar se encuentra sin desplazar Master |
+| 👂 | 4.8 | **Canción, Proyecto y Ajustes.** El arreglo primero y todas las exportaciones juntas en Proyecto | El arreglo se ve al entrar, y Exportar se encuentra sin desplazar Master |
 | ⬜ | 4.9 | **Tumbado y ordenador.** Mixer entero en horizontal y barra que no tapa en ordenador | Sin columnas vacías ni contenido tapado en 844 × 390 y 1440 × 900 |
 
 Si una versión resulta demasiado grande, se divide y se actualiza esta tabla. Una versión sigue siendo un solo cambio.
@@ -147,6 +147,7 @@ Una línea por versión publicada, la más reciente arriba.
 
 | Fecha | Versión | Resultado y medidas | Opinión del usuario |
 |---|---|---|---|
+| 2026-12-30 | 4.8 | Canción, Proyecto y Ajustes ordenados. Probado en los dos diseños a 360, 390, 667, 844, 1280 y 1440 px, sin errores; WAV de patrón, cadena y canción con la duración correcta | |
 | 2026-12-30 | 4.7 | Los 12 ajustes del master salen una sola vez entre FX y Master. 9 asignaciones MIDI de la v4.6 comprobadas | |
 | 2026-12-30 | 4.6 | Un toque en el nombre abre sonido y envíos; otro en EQ, su curva. El canal y el panel se ven a la vez a 390×844, 360×740 y 360×640 | |
 | 2026-12-30 | 4.5 | Pads de 68×86 a 115×108 px a 390 px. Directo entero sin desplazar a 390×844 y 360×740. M y S de 26×32 px a 390 y 26×24 a 360 | |

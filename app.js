@@ -521,7 +521,7 @@ function lanesAt(bar,t,x){x=x||ctx;LID.forEach(id=>{const L=S.lanes[id],b=LB[id]
 function audioWatch(){const c=ctx,t0=c.currentTime,w0=performance.now();setTimeout(()=>{if(ctx!==c||!S.play)return;const dt=(c.currentTime-t0)*1000,dw=performance.now()-w0;if(c.state!=='running'||dt<dw*.5){flash('SIN AUDIO: REVISA SALIDA DE SONIDO');setTimeout(()=>flash(c.state+' · '+c.sampleRate+' Hz'),1700)}},1500)}
 /* la primera vez espera (máx. .6 s) a que carguen el limitador y el compresor, para que el primer Play suene igual que los demás y que el WAV */
 let startW=false;
-function start(){if(!ensure())return;const c1=ctx;if(!c1._rdy&&c1._ld){if(!startW){startW=true;Promise.race([c1._ld,new Promise(r=>setTimeout(r,600))]).then(()=>{c1._rdy=true;if(startW){startW=false;start()}})}return}audioWatch();cur=paused?pcur:0;paused=false;lastF=0;lastAF=0;queue=[];S.pp=S.pat;if(!S.song.on&&!S.chain)S.playPat=S.pat;nextT=ctx.currentTime+.06;S.play=true;if(wk)wk.postMessage(25);else timer=setInterval(tick,25);tick();kick();upd()}
+function start(){if(!ensure())return;const c1=ctx;if(!c1._rdy&&c1._ld){if(!startW){startW=true;Promise.race([c1._ld,new Promise(r=>setTimeout(r,600))]).then(()=>{c1._rdy=true;if(startW){startW=false;start()}})}return}audioWatch();cur=paused?pcur:0;paused=false;lastF=0;lastAF=0;queue=[];S.pp=S.pat;if(!S.song.on&&!S.chain)S.playPat=S.pat;nextT=ctx.currentTime+.06;S.play=true;if(wk)wk.postMessage(25);else timer=setInterval(tick,25);S.bar=S.song.on?Math.floor(cur/16)%S.song.len:0;tick();kick();upd();if(S.tab==='song')paintSongPH()}
 function stop(){startW=false;paused=false;if(wk)wk.postMessage(0);clearInterval(timer);timer=null;S.play=false;queue=[];liveSrc.forEach(s=>{try{s.stop()}catch(e){}});liveSrc.clear();if(ctx){busStop();acStop(ctx.currentTime);for(const k in M.smV||{})choke(M.smV[k],ctx.currentTime);if(acV)choke(acV,ctx.currentTime)}if(ctx&&subV)choke(subV,ctx.currentTime);if(ctx&&ctx._pend){ctx._pend=0;setTimeout(()=>{if(!S.play){swapCr();swapLim();swapGlue();swapPerf()}},120)}upd();if(S.tab==='song')paintSongPH()}
 let wk=null;try{wk=new Worker(URL.createObjectURL(new Blob(['let t=0;onmessage=e=>{clearInterval(t);if(e.data>0)t=setInterval(()=>postMessage(0),e.data)}'],{type:'text/javascript'})));wk.onmessage=()=>{if(S.play&&ctx)tick()}}catch(e){wk=null}
 
@@ -668,7 +668,7 @@ const lsEl=$('#lsteps');lsEl.innerHTML=Array.from({length:16},(_,i)=>`<i${i%4===
 const PLPAUSE='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg><span>Pausa</span>';
 const PLPLAY='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg><span>Play</span>',PLSTOP='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg><span>Stop</span>';
 const lcdEl=$('#lcd'),l1El=$('#l1'),l2El=$('#l2'),lbEl=$('#lb'),bpEl=$('#bpmv span'),plEl=$('#play'),stEl=$('#stopb'),rdEl=$('#rand'),uc=['','',-1,null,-1];
-function updLcd(){if(uc[4]!==S.ch){uc[4]=S.ch;$('#toolCh').textContent=CH[S.ch][1];rdEl.style.setProperty('--c','var(--h'+S.ch+')')}const pl=S.play?S.pp:S.pat,a=`<b>${S.play?'▶':paused?'❚❚':'■'}</b>${CH[S.ch][1]} · ${S.song.on?'♪'+String((S.play?S.bar:0)+1).padStart(2,'0')+'/'+S.song.len+' · ':'PAT '}${pl>=0?PL[pl]:'–'}${S.chain&&!S.song.on?' · CADENA':''}`;if(a!==uc[0]){uc[0]=a;l1El.innerHTML=a}
+function updLcd(){paintSrc();if(uc[4]!==S.ch){uc[4]=S.ch;$('#toolCh').textContent=CH[S.ch][1];rdEl.style.setProperty('--c','var(--h'+S.ch+')')}const pl=S.play?S.pp:S.pat,a=`<b>${S.play?'▶':paused?'❚❚':'■'}</b>${CH[S.ch][1]} · ${S.song.on?'♪'+String((S.play?S.bar:0)+1).padStart(2,'0')+'/'+S.song.len+' · ':'PAT '}${pl>=0?PL[pl]:'–'}${S.chain&&!S.song.on?' · CADENA':''}`;if(a!==uc[0]){uc[0]=a;l1El.innerHTML=a}
   const sg=(S.play||paused)&&S.lights?S.g%16:-1;if(sg!==lsLast){if(lsLast>=0)lsC[lsLast].classList.remove('on');if(sg>=0)lsC[sg].classList.add('on');lsLast=sg}
   const b=performance.now()<fm?ft:S.play?`PASO ${String(S.g%16+1).padStart(2,'0')}/16`:paused?'PAUSA':'LISTO';if(b!==uc[1]){uc[1]=b;l2El.textContent=b;lcdEl.classList.remove('fl');if(b===ft&&l2El.scrollWidth>l2El.clientWidth)lcdEl.classList.add('fl')}
   if(uc[2]!==S.bpm){uc[2]=S.bpm;lbEl.textContent=S.bpm;bpEl.textContent=S.bpm}
@@ -767,7 +767,7 @@ $('#paste').addEventListener('click',()=>{if(!CB)return;snap();if(CB.t==='pat')P
   flash('PEGADO EN '+(CB.t==='pat'?'PAT '+PL[S.pat]:CH[S.ch][1])+' · ↶');upd();save()});
 
 /* ---------- tabs ---------- */
-const TG={groove:['seq','trk','pads','dir'],synth:['roll'],mixer:['mix'],fx:['fx','eq'],master:['mst'],menu:['song','file','look']},TL={seq:'Todo',trk:'Pista',pads:'Pads',dir:'Directo',fx:'Efectos',eq:'Ecualizador',song:'Canción',file:'Proyecto',look:'Aspecto'},lastT={groove:'seq',fx:'fx',menu:'song'},TABS=['seq','trk','pads','dir','roll','mix','fx','eq','mst','song','file','look'];
+const TG={groove:['seq','trk','pads','dir'],synth:['roll'],mixer:['mix'],fx:['fx','eq'],master:['mst'],menu:['song','file','look']},TL={seq:'Todo',trk:'Pista',pads:'Pads',dir:'Directo',fx:'Efectos',eq:'Ecualizador',song:'Canción',file:'Proyecto',look:'Ajustes'},lastT={groove:'seq',fx:'fx',menu:'song'},TABS=['seq','trk','pads','dir','roll','mix','fx','eq','mst','song','file','look'];
 /* v3.0: Mixer, FX, EQ y Master son módulos a pantalla completa; el panel fijo Sonido (Macro y Canal) acompaña a Groove y Synth.
    sT() dice qué vista de sonido está a la vista: decide qué medidores y gráficas se refrescan */
 /* v3.13-3.14: en horizontal y en ordenador el panel Sonido queda siempre abierto a un lado; en ordenador, además, el Mixer va debajo del secuenciador */
@@ -786,7 +786,7 @@ function syncDock(){bumpLA();const vis=DKT.includes(S.tab),eb=$('#eqBox'),eh=$(v
 function showTab(t){const snd=SND.includes(t);if(snd){S.snd=t;t=DKT.includes(S.tab)?S.tab:'seq';S.tab=t;setDk(true);saveSoon()}S.tab=t;document.documentElement.dataset.tab=t;$('#modeB').hidden=t!=='seq'&&t!=='trk';$('#toolB').hidden=!DTAB.includes(t);if(!DTAB.includes(t))setTools(false);if(t!=='seq'&&t!=='trk')setSheet(false);else seqTools(t);if(!snd)window.scrollTo(0,0);const g=Object.keys(TG).find(k=>TG[k].includes(t));if(lastT[g])lastT[g]=t;
   $$('#tabs button').forEach(b=>{const active=b.dataset.g===g;b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1;b.setAttribute('aria-controls','t-'+(active?t:TG[b.dataset.g][0]));if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   const sb=$('#subs');sb.hidden=TG[g].length<2;sb.setAttribute('role','tablist');sb.setAttribute('aria-label','Vistas del módulo');sb.innerHTML=TG[g].map(n=>`<button type="button" role="tab" id="subtab-${n}" data-t="${n}" aria-controls="t-${n}" aria-selected="${n===t}" tabindex="${n===t?0:-1}">${TL[n]}</button>`).join('');
-  TABS.forEach(n=>{const p=$('#t-'+n);p.hidden=n!==t&&!(n==='mix'&&mixOn()&&t!=='mst');p.setAttribute('role','tabpanel');if(n===t)p.setAttribute('aria-labelledby',TG[g].length>1?'subtab-'+t:'tab-'+g)});syncDock();if(mixOn()){updMixUI();kick()}if(t==='mst')mstG();else if(t==='fx'){FXDEF.forEach(d=>{fxCv[d.id]=null;drawFxG(d.id)});kick()}else if(t==='eq'){eqDirty=true;renderEq();kick()}if(t!=='dir')pfAll();else paintDir();if(t==='pads')renderPads();if(t==='roll')renderRoll();if(t==='trk')tgKey='';if(t==='song')renderSong();if(t==='file')renderSlots();upd()}
+  TABS.forEach(n=>{const p=$('#t-'+n);p.hidden=n!==t&&!(n==='mix'&&mixOn()&&t!=='mst');p.setAttribute('role','tabpanel');if(n===t)p.setAttribute('aria-labelledby',TG[g].length>1?'subtab-'+t:'tab-'+g)});syncDock();if(mixOn()){updMixUI();kick()}if(t==='mst')mstG();else if(t==='fx'){FXDEF.forEach(d=>{fxCv[d.id]=null;drawFxG(d.id)});kick()}else if(t==='eq'){eqDirty=true;renderEq();kick()}if(t!=='dir')pfAll();else paintDir();if(t==='pads')renderPads();if(t==='roll')renderRoll();if(t==='trk')tgKey='';if(t==='song')renderSong();if(t==='file')renderSlots();paintSrc();upd()}
 $('#sndTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.snd=b.dataset.t;setDk(true);syncDock();saveSoon()});
 $('#sndTog').addEventListener('click',()=>{setDk(!dkO());syncDock();saveSoon()});
 /* asa: arrastra para cambiar la altura del panel Sonido (doble toque = altura normal) */
@@ -1453,7 +1453,7 @@ $('#plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 let DL=null;const EXT=!window.claude;const canRec=!!window.MediaRecorder&&!!((window.AudioContext||window.webkitAudioContext||{}).prototype||{}).createMediaStreamDestination;
 $('#pexp').disabled=true;$('#reccard').hidden=true;$('#prec').hidden=!canRec;
 (async()=>{try{if(window.claude&&window.claude.use)DL=await window.claude.use('downloads')}catch(e){DL=null}
-  $('#pexp').disabled=!(DL||EXT);$('#pexA').disabled=$('#bakAll').disabled=!(DL||EXT);$('#reccard').hidden=!(DL||EXT);if(!DL&&!EXT)$('#dlnote').textContent='Exportar no está disponible en esta vista. Cargar .json sí funciona.'})();
+  $('#pexp').disabled=!(DL||EXT);$('#pexA').disabled=$('#bakAll').disabled=!(DL||EXT);$('#reccard').hidden=$('#mstExp').hidden=!(DL||EXT);if(!DL&&!EXT){$('#dlnote').hidden=false;$('#dlnote').textContent='Exportar no está disponible en esta vista. Cargar .json sí funciona.'}})();
 function dlBlob(filename,data){const b=data instanceof Blob?data:new Blob([data],{type:'application/octet-stream'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);flash('EXPORTADO')}
 async function saveFile(filename,data){if(!DL){if(EXT)dlBlob(filename,data);return}try{await DL.save({filename,data});flash('EXPORTADO')}
   catch(e){const c=e&&e.code;flash(c==='declined'?'CANCELADO':c==='rate_limited'?'ESPERA UN MOMENTO':(c==='rejected_extension'||c==='extension_not_enabled')?'FORMATO NO PERMITIDO':'NO SE PUDO EXPORTAR')}}
@@ -1500,13 +1500,14 @@ let recN=1,recOn=false;
 const bitSel=()=>$$('#wavBit button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===S.wbit));bitSel();
 $('#wavBit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.wbit=+b.dataset.b;bitSel();saveSoon()});
 const recSel=()=>$$('#recN button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===recN));recSel();
-$('#recN').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||recOn)return;recN=+b.dataset.n;recSel()});
+$('#recN').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||recOn)return;recN=+b.dataset.n;recSel();paintSrc()});
+$('#mstExp').addEventListener('click',()=>{showTab('file');$('#reccard').scrollIntoView({block:'center'})});
 $('#prec').addEventListener('click',()=>{if(recOn||!(DL||EXT)||!ensure())return;let rec,dest;
   try{dest=ctx.createMediaStreamDestination();const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
     rec=new MediaRecorder(dest.stream,mt?{mimeType:mt}:undefined)}catch(err){flash('GRABAR NO DISPONIBLE');return}
-  M.vol.connect(dest);const chunks=[],b=$('#prec'),ms=(S.song.on?S.song.len:recN)*16*60/S.bpm/4*1000,t0=performance.now();
+  M.vol.connect(dest);const chunks=[],b=$('#prec'),ms=recBars()*16*60/S.bpm/4*1000,t0=performance.now();
   rec.ondataavailable=ev=>{if(ev.data&&ev.data.size)chunks.push(ev.data)};
-  rec.onstop=async()=>{try{M.vol.disconnect(dest)}catch(err){}recOn=false;b.removeAttribute('data-rec');b.textContent='● Grabar en tiempo real (.webm)';
+  rec.onstop=async()=>{try{M.vol.disconnect(dest)}catch(err){}recOn=false;b.removeAttribute('data-rec');b.textContent='● Grabar en vivo';
     const type=rec.mimeType||(chunks[0]&&chunks[0].type)||'audio/webm',blob=new Blob(chunks,{type});
     if(!blob.size){flash('GRABACIÓN VACÍA');return}await saveFile(fname()+'.'+(type.includes('mp4')?'mp4':'webm'),blob)};
   recOn=true;b.setAttribute('data-rec','');stop();rec.start();start();
@@ -1556,7 +1557,7 @@ function zipN(files){const te=new TextEncoder(),out=[],cd=[];let o=0,cs=0;for(co
   const e=new Uint8Array(22),x=new DataView(e.buffer);x.setUint32(0,0x06054b50,true);x.setUint16(8,files.length,true);x.setUint16(10,files.length,true);x.setUint32(12,cs,true);x.setUint32(16,o,true);return new Blob([...out,...cd,e],{type:'application/zip'})}
 let stOn=false;$('#pstem').addEventListener('click',async()=>{if(stOn||wavOn||!(DL||EXT))return;stOn=true;const b=$('#pstem'),t0=b.textContent;try{ensure();if(S.play)stop();const pats=S.song.on?[...new Set(S.song.bars.slice(0,S.song.len).filter(v=>v>=0))]:S.chain?S.chainSet.map((v,i)=>v?i:-1).filter(i=>i>=0):[S.pat],any=C.some(c=>c.solo),L=[];
     for(let i=0;i<NCH;i++)if(!(C[i].mute||(any&&!C[i].solo))&&pats.some(k=>Array.from({length:NST},(_,q)=>velAt(P[k],i,q)).some(v=>v>0)))L.push([i,CH[i][0]]);if(S.song.on)LID.forEach((id,k)=>{if(LB[id]&&S.lanes[id].on.slice(0,S.song.len).some(Boolean))L.push([id,'Audio '+(k+1)])});
-    if(!L.length){flash('NO HAY NADA QUE EXPORTAR');return}const R=[];let pk=0;for(const [i,n] of L){b.textContent='Calculando '+n+' ('+(R.length+1)+' de '+L.length+')…';const x=await renderWav(recN,false,i);for(let c=0;c<2;c++){const d=x.getChannelData(c);for(let k=0;k<d.length;k++){const a=Math.abs(d[k]);if(a>pk)pk=a}}R.push([n,x])}
+    if(!L.length){flash('NO HAY NADA QUE EXPORTAR');return}const R=[];let pk=0;for(const [i,n] of L){b.textContent='Calculando '+n+' ('+(R.length+1)+' de '+L.length+')…';const x=await renderWav(recBars(),false,i);for(let c=0;c<2;c++){const d=x.getChannelData(c);for(let k=0;k<d.length;k++){const a=Math.abs(d[k]);if(a>pk)pk=a}}R.push([n,x])}
     /* misma ganancia para todas: sumadas conservan la mezcla */const g=pk>0?Math.min(2,.89/pk):1,nm=fname(),F=R.map(([n,x],k)=>{for(let c=0;c<2;c++){const d=x.getChannelData(c);for(let q=0;q<d.length;q++)d[q]*=g}const w=toWav(x,0,S.wbit);return[String(k+1).padStart(2,'0')+' '+n+'.wav',w instanceof Uint8Array?w:new Uint8Array(w.buffer||w)]});
     await saveFile(nm+' pistas.zip',zipN(F))}catch(e){flash('NO SE PUDO EXPORTAR')}finally{stOn=false;stemCh=-1;b.textContent=t0}});
 async function renderWav(loops,raw,stem){const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!OC)throw new Error('no offline');
@@ -1574,8 +1575,8 @@ async function renderWav(loops,raw,stem){const OC=window.OfflineAudioContext||wi
   return toWav(buf,skip,S.wbit)}
 let wavOn=false;
 $('#pwav').addEventListener('click',async()=>{if(wavOn||!(DL||EXT))return;wavOn=true;const b=$('#pwav');b.textContent='Calculando…';flash('RENDER WAV');
-  try{ensure();if(S.play)stop();const w=await renderWav(recN),nm=fname();const ws=$('#wavStat');if(ws&&wavStat){ws.textContent='Último WAV: '+fmtDb(wavStat.lufs)+' LUFS · pico '+fmtDb(wavStat.peak)+' dBFS (de muestra). Referencia habitual en club: −8 a −10 LUFS.';ws.hidden=false}if(DL)await saveFile(nm+'.zip',zip1(nm+'.wav',w));else saveFile(nm+'.wav',new Blob([w],{type:'audio/wav'}))}catch(e){flash('WAV NO DISPONIBLE')}
-  finally{wavOn=false;b.textContent='Exportar WAV (calidad máxima)'}});
+  try{ensure();if(S.play)stop();const w=await renderWav(recBars()),nm=fname();const ws=$('#wavStat');if(ws&&wavStat){ws.textContent='Último WAV: '+fmtDb(wavStat.lufs)+' LUFS · pico '+fmtDb(wavStat.peak)+' dBFS (de muestra). Referencia habitual en club: −8 a −10 LUFS.';ws.hidden=false}if(DL)await saveFile(nm+'.zip',zip1(nm+'.wav',w));else saveFile(nm+'.wav',new Blob([w],{type:'audio/wav'}))}catch(e){flash('WAV NO DISPONIBLE')}
+  finally{wavOn=false;b.textContent='Exportar WAV'}});
 
 function reqWL(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{wl=l;try{l.addEventListener('release',()=>{wl=null})}catch(e){}}).catch(()=>{})}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(ctx){const n=ctx.currentTime;queue=queue.filter(q=>q.t>n-.05)}
@@ -1764,15 +1765,27 @@ function renderSongPal(){const us=P.map((p,i)=>i<4||!pEmpty(p)||S.song.bars.incl
 let songUndoState=null;
 function rememberSong(){songUndoState={bars:[...S.song.bars]};LID.forEach(id=>{songUndoState[id]=[...S.lanes[id].on]});$('#songUndo').disabled=false}
 function renderSongOps(n){const src=$('#songSrc'),dst=$('#songDst');if(!src||!dst)return;const a=src.value,b=dst.value;src.replaceChildren();dst.replaceChildren();for(let i=0;i<n;i++){src.add(new Option('Compás '+(i+1),i));dst.add(new Option('Compás '+(i+1),i))}src.value=a!==''&&+a<n?a:'0';dst.value=b!==''&&+b<n?b:(n>1?'1':'0');$('#songUndo').disabled=!songUndoState}
+const patMini=p=>{let d='';for(let c=0;c<NCH;c++)for(let i=0;i<16;i++)if(velAt(p,c,i))d+=`M${i} ${c}h.8v.7h-.8z`;return`<svg viewBox="0 0 16 10" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`};
+/* qué suena (y se exporta) y cuánto dura: el patrón, la cadena o la canción. Lo dicen Arreglo y Exportar audio */
+const chainN=()=>!S.song.on&&S.chain?Math.max(1,S.chainSet.filter(Boolean).length):1;
+/* compases a exportar: una vuelta de la cadena son todos sus patrones; tope de 32 compases (como la canción) para no agotar la memoria del móvil */
+const recL=()=>[8,4,2,1].find(l=>l===1||(l<=recN&&l*chainN()<=32)),recBars=()=>S.song.on?S.song.len:recL()*chainN();
+function playSrc(){const so=S.song.on,ch=!so&&S.chain?S.chainSet.map((v,i)=>v?PL[i]:'').filter(Boolean):[],bars=recBars(),s=Math.round(bars*240/S.bpm);
+  return{n:so?'Canción':ch.length>1?'Cadena '+(ch.length>4?ch.length+' patrones':ch.join('+')):'Patrón '+(ch[0]||PL[S.pat]),t:Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),so,void:so&&!S.song.bars.slice(0,S.song.len).some(v=>v>=0)&&!LID.some(id=>LB[id]&&S.lanes[id].on.slice(0,S.song.len).some(Boolean))}}
+function paintSrc(){if(S.tab!=='song'&&S.tab!=='file')return;const x=playSrc(),a=x.n+(x.so?' · '+x.t:''),e=x.void?'El arreglo está vacío':x.n+' · '+x.t;
+  if($('#arrT').textContent!==a)$('#arrT').textContent=a;if($('#expI').textContent!==e)$('#expI').textContent=e;$$('#recN button').forEach(b=>{const l=+b.dataset.n;b.disabled=x.so||(l>1&&l*chainN()>32);b.setAttribute('aria-pressed',l===recL())})}
 function renderSong(){const g=S.song,n=g.len;
   $$('#songMode button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.v==='1')===g.on));
   $$('#songLen button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
-  let h=`<div class="sgi" style="--n:${n}"><div class="lab">COMPÁS</div>`;for(let b=0;b<n;b++)h+=`<div class="bn">${b+1}</div>`;
-  h+='<div class="lab">PATRÓN</div>';for(let b=0;b<n;b++){const v=g.bars[b];h+=`<button class="sc${v>=0?' on':''}" data-r="pat" data-b="${b}" style="--c:${v>=0?PCOL[v]:'transparent'}" aria-label="Compás ${b+1}: ${v>=0?'patrón '+PL[v]:'vacío'}">${v>=0?PL[v]:'·'}</button>`}
-  LID.forEach((id,k)=>{h+=`<div class="lab">AUDIO ${k+1}</div>`;for(let b=0;b<n;b++)h+=`<button class="sc${S.lanes[id].on[b]?' on':''}" data-r="${id}" data-b="${b}" style="--c:${LCOL[id]}" aria-label="Audio ${k+1} compás ${b+1}"></button>`});
-  $('#songGrid').innerHTML=h+'</div>';
+  /* v4.8: bloques de 8 compases (caben en el móvil sin desplazar de lado). Los patrones iguales seguidos se unen como un clip, con sus notas en miniatura;
+     las filas de audio salen solo si la pista tiene audio */
+  const mn={},mini=v=>mn[v]||(mn[v]=patMini(P[v])),au=LID.filter(id=>LB[id]||S.lanes[id].sid);let h='';
+  for(let o=0;o<n;o+=8){h+='<div class="sgb"><span class="lab"></span>';for(let b=o;b<o+8;b++)h+=`<span class="bn${b%4?'':' b'}">${b+1}</span>`;h+='<span class="lab">PAT</span>';
+    for(let b=o;b<o+8;b++){const v=g.bars[b],on=v>=0,L=on&&b>o&&g.bars[b-1]===v,Rr=on&&b<o+7&&g.bars[b+1]===v;h+=`<button class="sc${on?' on':''}${L?' jl':''}${Rr?' jr':''}" data-r="pat" data-b="${b}" style="--c:${on?PCOL[v]:'transparent'}" aria-label="Compás ${b+1}: ${on?'patrón '+PL[v]:'vacío'}">${on?'<b>'+PL[v]+'</b>'+mini(v):'·'}</button>`}
+    au.forEach(id=>{const k=LID.indexOf(id);h+=`<span class="lab al" style="--c:${LCOL[id]}">A${k+1}</span>`;for(let b=o;b<o+8;b++)h+=`<button class="sc au${S.lanes[id].on[b]?' on':''}" data-r="${id}" data-b="${b}" style="--c:${LCOL[id]}" aria-label="Audio ${k+1} compás ${b+1}" aria-pressed="${!!S.lanes[id].on[b]}"></button>`});h+='</div>'}
+  $('#songGrid').innerHTML=h;paintSrc();
   const openL=new Set($$('#lanes details[open]').map(d=>d.dataset.id));
-  $('#lanes').innerHTML=LID.map((id,k)=>{const L=S.lanes[id],nm=LN[id]?LN[id]+' · '+LB[id].duration.toFixed(1)+' s':'Sin audio';return`<details class="lane" data-id="${id}" style="--c:${LCOL[id]}"${openL.has(id)?' open':''}><summary class="lh"><b>AUDIO ${k+1}</b><span class="fnm">${nm}</span><div class="seg"><button data-la="load" data-id="${id}">Cargar</button><button data-la="del" data-id="${id}"${LB[id]?'':' disabled'} aria-label="Quitar audio ${k+1}">✕</button></div></summary><div class="lbody"><canvas id="wv_${id}" aria-hidden="true"></canvas>`+
+  $('#lanes').innerHTML=LID.map((id,k)=>{const L=S.lanes[id],nm=LN[id]?LN[id]+' · '+LB[id].duration.toFixed(1)+' s':'Sin audio';return`<details class="lane${LB[id]||L.sid?' has':''}" data-id="${id}" style="--c:${LCOL[id]}"${openL.has(id)?' open':''}><summary class="lh"><b>AUDIO ${k+1}</b><span class="fnm">${nm}</span><div class="seg"><button data-la="load" data-id="${id}">Cargar</button><button data-la="del" data-id="${id}"${LB[id]?'':' disabled'} aria-label="Quitar audio ${k+1}">✕</button></div></summary><div class="lbody"><canvas id="wv_${id}" aria-hidden="true"></canvas>`+
     `<div class="lrow"><label>BPM original<input type="number" inputmode="numeric" min="40" max="240" data-lb="${id}" value="${L.bpm}"></label><label>Bucle<div class="seg" data-ll="${id}">${[1,2,4,8].map(x=>`<button data-n="${x}" aria-pressed="${L.loop===x}">${x}</button>`).join('')}</div></label></div>`+
     `<div class="k"><label for="lv_${id}">Volumen <output id="lvo_${id}">${Math.round(L.vol*100)}</output></label><input id="lv_${id}" type="range" min="0" max="100" value="${Math.round(L.vol*100)}" data-lv="${id}"></div></div></details>`}).join('');
   LID.forEach(drawLane);renderSongPal();renderSongOps(n);paintSongPH()}

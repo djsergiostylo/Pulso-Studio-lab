@@ -1,13 +1,13 @@
 # Pulso Studio
 
-Estación de techno para el móvil con aspecto de hardware, organizada en módulos: Groove (secuenciador de 10 pistas, 16 patrones, cambios por paso, pads y efectos de directo), Synth (piano roll), Mixer, FX (8 efectos y EQ de 8 bandas por canal), Master (medidores, limitador y WAV de 16/24 bits y pistas separadas) y modo canción con pistas de audio.
+Estación de techno para el móvil con aspecto de hardware, organizada en módulos: Groove (secuenciador de 10 pistas, 16 patrones, cambios por paso, pads y efectos de directo), Synth (piano roll), Mixer, FX (8 efectos y EQ de 8 bandas por canal), Master (medidores, tono, dinámica y limitador), modo canción con pistas de audio y exportación a WAV de 16/24 bits o pistas separadas.
 
 Abre `index.html` en Chrome. Para publicarlo: GitHub → Settings → Pages → rama `main`.
 
 ## Manual
 
 - **Manual completo con capturas:** [MANUAL.md](MANUAL.md). Se ve directamente en GitHub.
-- **En la app:** **Menú** → **Aspecto** → **Abrir el manual** (carga `manual.html`, que lee `MANUAL.md`).
+- **En la app:** **Menú** → **Ajustes** → **Abrir el manual** (carga `manual.html`, que lee `MANUAL.md`).
 - Las capturas están en `manual/img/`. Al cambiar la interfaz hay que rehacerlas y actualizar `MANUAL.md`.
 
 El historial de versiones está en [CHANGELOG.md](CHANGELOG.md). Lo que viene, con su estado, está en [PLAN.md](PLAN.md).
