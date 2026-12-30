@@ -729,6 +729,13 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - El sonido no cambia.
 - Para revertir: git revert del commit v4.1.
 
+## v4.2 (2026-12-30) — Claude
+- **Pad XY**: filtro y eco con un dedo. A la izquierda quita agudos, a la derecha quita graves, en el centro queda limpio y hacia arriba añade eco. Se lee la frecuencia y la cantidad.
+- Se combina con los botones de efectos y, como ellos, solo suena mientras mantienes el dedo. Con teclado se maneja con las flechas.
+- Los botones de Directo son algo más bajos para que quepa todo en la pantalla.
+- Medido: en el centro la salida es idéntica a la entrada, y 60 ms después de soltar vuelve a serlo (el eco deja su cola).
+- Para revertir: git revert del commit v4.2.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.

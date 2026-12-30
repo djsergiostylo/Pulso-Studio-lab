@@ -170,12 +170,13 @@ La vista **Pads** es para tocar en directo. Tiene dos modos: **Batería** y **No
 
 Efectos que suenan **mientras mantienes el dedo**. Al soltar, la música sigue por donde iba.
 
-![Vista Directo: repetir, corte, filtro, eco y freno](manual/img/05e-directo.jpg)
+![Vista Directo: repetir, corte, filtro, eco, freno y pad XY](manual/img/05e-directo.jpg)
 
 - **Repetir** (1/4, 1/8, 1/16, 1/32): repite el último trozo, a tiempo.
 - **Corte** (1/8, 1/16): abre y cierra el sonido al ritmo.
 - **Filtro** (solo graves, solo agudos) y **Eco:** sube o baja el dedo para dar más o menos.
 - **Freno:** para la música como una cinta.
+- **Pad XY:** filtro y eco con un solo dedo. A la izquierda quita agudos, a la derecha quita graves, en el centro queda limpio y hacia arriba añade eco. Arriba se lee la frecuencia y la cantidad.
 - Se pueden combinar varios con más dedos.
 - Debajo, los diez canales: toca uno para silenciarlo o devolverlo.
 

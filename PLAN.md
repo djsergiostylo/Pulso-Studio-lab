@@ -3,7 +3,7 @@
 Documento vivo: qué se va a hacer, en qué orden, cómo se sabe que está bien y en qué punto vamos.
 Lo ya publicado se detalla en [CHANGELOG.md](CHANGELOG.md).
 
-**Ahora:** v4.1 en la rama de trabajo. **Siguiente:** v4.2, pad XY.
+**Ahora:** v4.1 (rediseño) y v4.2 (pad XY) en la rama de trabajo. **Siguiente:** visto bueno del usuario y publicar.
 
 ## Objetivo
 
@@ -79,7 +79,7 @@ Estados: ⬜ pendiente · 🔨 en curso · 👂 falta que el usuario lo escuche 
 | Estado | Versión | Qué se hace | Terminado cuando |
 |---|---|---|---|
 | 👂 | 4.1 | **Rediseño visual.** Paleta obsidiana, letra monoespaciada, knobs, faders, medidores, osciloscopio y espectro, sin cambiar funciones | Todo sigue funcionando igual, sin textos cortados y con contraste de 4,5:1 |
-| ⬜ | 4.2 | **Pad XY** en Directo: filtro y eco con un dedo | Al soltar vuelve al sonido normal, sin clics |
+| 👂 | 4.2 | **Pad XY** en Directo: filtro y eco con un dedo | Al soltar vuelve al sonido normal, sin clics |
 
 Si una versión resulta demasiado grande, se divide y se actualiza esta tabla. Una versión sigue siendo un solo cambio.
 
@@ -133,6 +133,7 @@ Una línea por versión publicada, la más reciente arriba.
 
 | Fecha | Versión | Resultado y medidas | Opinión del usuario |
 |---|---|---|---|
+| 2026-12-30 | 4.2 | Seis gestos medidos: al soltar vuelve a la señal original, sin saltos añadidos | |
 | 2026-12-30 | 4.1 | Knobs probados con táctil: arrastre, doble toque, deshacer y MIDI. Contraste correcto en 30 combinaciones | |
 | 2026-12-30 | 4.0 | Abre y suena sin red; 7 pistas exportadas del mismo largo; MIDI probado con un teclado simulado | |
 | 2026-12-30 | 3.17 | 10 efectos de directo. En reposo y 60 ms después de soltar, la señal es idéntica a la original | |

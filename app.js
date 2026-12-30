@@ -179,10 +179,10 @@ const m=(this.y1+this.y2)*.5;this.hp+=(m-this.hp)*.0022;const out=(m-this.hp)*th
 return true}})`;
 /* v3.17 efectos de directo: un solo procesador al final de la mezcla (solo en vivo, no en el WAV). Sin nada pulsado, la salida es idéntica a la entrada */
 const PFW=`;registerProcessor('perf',class extends AudioWorkletProcessor{constructor(){super();const M=this.M=(1<<18)-1;this.R=[new Float32Array(M+1),new Float32Array(M+1)];this.V=[0,1].map(()=>({g:0,tg:0,b:[new Float32Array(sampleRate*2.2|0),new Float32Array(sampleRate*2.2|0)],t:0,n:1,st:0}));this.cv=0;
-this.G={on:0,t:0,n:1,v:1};this.T={on:0,f:0,d:1,p:0,g:0};this.L={on:0,g:0,c:20000,tc:1000,s:[0,0,0,0]};this.H={on:0,g:0,c:20,tc:1000,s:[0,0,0,0]};this.E={on:0,g:0,fb:.55,n:1000,w:0,e:0,b:[new Float32Array(1<<17),new Float32Array(1<<17)],lp:[0,0],hp:[0,0]};
+this.G={on:0,t:0,n:1,v:1};this.T={on:0,f:0,d:1,p:0,g:0};this.L={on:0,g:0,c:20000,tc:1000,s:[0,0,0,0]};this.H={on:0,g:0,c:20,tc:1000,s:[0,0,0,0]};this.E={on:0,g:0,s:1,ts:1,fb:.55,n:1000,w:0,e:0,b:[new Float32Array(1<<17),new Float32Array(1<<17)],lp:[0,0],hp:[0,0]};
 this.port.onmessage=e=>{const d=e.data;if(d.k==='rep'){if(d.on){this.V[this.cv].tg=0;this.V[this.cv].st=0;this.cv^=1;const v=this.V[this.cv];v.t=d.t;v.n=Math.max(64,Math.min(d.n,v.b[0].length));v.st=1;v.tg=0}else this.V.forEach(v=>{v.tg=0;v.st=0})}
 else if(d.k==='gate'){this.G.on=d.on;if(d.on){this.G.t=d.t;this.G.n=d.n}}else if(d.k==='tape'){const T=this.T;T.on=d.on;if(d.on){T.f=currentFrame;T.p=currentFrame;T.d=Math.min(d.n,sampleRate*4)}}
-else if(d.k==='lp'||d.k==='hp'){const F=d.k==='lp'?this.L:this.H;if(d.on&&!F.on&&F.g<.01)F.c=d.k==='lp'?18000:20;F.on=d.on;if(d.c)F.tc=d.c}else if(d.k==='echo'){this.E.on=d.on;if(d.n)this.E.n=Math.min(d.n,131000);if(d.fb!=null)this.E.fb=d.fb}}}
+else if(d.k==='lp'||d.k==='hp'){const F=d.k==='lp'?this.L:this.H;if(d.on&&!F.on&&F.g<.01)F.c=d.k==='lp'?18000:20;F.on=d.on;if(d.c)F.tc=d.c}else if(d.k==='echo'){this.E.on=d.on;if(d.n)this.E.n=Math.min(d.n,131000);if(d.fb!=null)this.E.fb=d.fb;if(d.on)this.E.ts=d.s==null?1:d.s}}}
 process(I,O){const i0=I[0][0],i1=I[0][1]||i0,o0=O[0][0],o1=O[0][1]||o0,N=o0.length,M=this.M,sr=sampleRate,R=this.R,V=this.V,G=this.G,T=this.T,L=this.L,H=this.H,E=this.E,f0=currentFrame,k=1-Math.exp(-1/(sr*.0025)),kg=1-Math.exp(-1/(sr*.0012)),kc=1-Math.exp(-1/(sr*.03));
 for(let n=0;n<N;n++){const w=f0+n&M;R[0][w]=i0?i0[n]:0;R[1][w]=i1?i1[n]:0}
 for(const v of V)if(v.st===1&&f0+N>=v.t+v.n){for(let c=0;c<2;c++)for(let j=0;j<v.n;j++)v.b[c][j]=R[c][v.t+j&M];v.st=2;v.tg=1}
@@ -194,7 +194,7 @@ for(const v of V){v.g+=(v.tg-v.g)*k;if(v.g>1e-4){const p=((f-v.t)%v.n+v.n)%v.n,e
 T.g+=((T.on?1:0)-T.g)*k;if(T.g>1e-4){const rt=Math.max(0,1-(f-T.f)/T.d);if(T.on)T.p+=rt;const p=Math.floor(T.p),q=T.p-p,am=Math.min(1,rt*6);a+=((R[0][p&M]*(1-q)+R[0][p+1&M]*q)*am-a)*T.g;b+=((R[1][p&M]*(1-q)+R[1][p+1&M]*q)*am-b)*T.g}
 const gp=((f-G.t)%G.n+G.n)%G.n/G.n;G.v+=((G.on&&gp>=.5?0:1)-G.v)*kg;a*=G.v;b*=G.v;
 for(const F of [L,H]){F.g+=((F.on?1:0)-F.g)*k;if(F.g>1e-4){F.c*=Math.pow(F.tc/F.c,kc);const g=Math.tan(Math.PI*Math.min(F.c,sr*.45)/sr),r=.62,h=1/(1+g*(g+r)),s=F.s;for(let c=0;c<2;c++){const x=c?b:a,z=c*2,v3=x-s[z+1],v1=h*(s[z]+g*v3),v2=s[z+1]+g*v1;s[z]=2*v1-s[z];s[z+1]=2*v2-s[z+1];const y=F===L?v2:x-r*v1-v2;if(c)b+=(y-b)*F.g;else a+=(y-a)*F.g}}else F.s[0]=F.s[1]=F.s[2]=F.s[3]=0}
-E.g+=((E.on?1:0)-E.g)*k;{const rd=E.w-E.n&EM;let x=ec[0][rd],y=ec[1][rd];E.lp[0]+=(x-E.lp[0])*al;E.lp[1]+=(y-E.lp[1])*al;x=E.lp[0];y=E.lp[1];E.hp[0]+=(x-E.hp[0])*ah;E.hp[1]+=(y-E.hp[1])*ah;x-=E.hp[0];y-=E.hp[1];ec[0][E.w]=a*E.g*.7+y*E.fb;ec[1][E.w]=b*E.g*.7+x*E.fb;E.w=E.w+1&EM;a+=x*.8;b+=y*.8;en+=x*x+y*y}
+E.g+=((E.on?1:0)-E.g)*k;E.s+=(E.ts-E.s)*k;{const rd=E.w-E.n&EM;let x=ec[0][rd],y=ec[1][rd];E.lp[0]+=(x-E.lp[0])*al;E.lp[1]+=(y-E.lp[1])*al;x=E.lp[0];y=E.lp[1];E.hp[0]+=(x-E.hp[0])*ah;E.hp[1]+=(y-E.hp[1])*ah;x-=E.hp[0];y-=E.hp[1];ec[0][E.w]=a*E.g*E.s*.7+y*E.fb;ec[1][E.w]=b*E.g*E.s*.7+x*E.fb;E.w=E.w+1&EM;a+=x*.8;b+=y*.8;en+=x*x+y*y}
 const A=Math.abs(a),B=Math.abs(b);if(A>.86)a=Math.sign(a)*(.86+.09*Math.tanh((A-.86)/.09));if(B>.86)b=Math.sign(b)*(.86+.09*Math.tanh((B-.86)/.09));o0[n]=a;o1[n]=b}
 E.e=E.on?1:Math.max(en/N,E.e*(1-N/(E.n*1.5)));if(E.e<1e-9){ec[0].fill(0);ec[1].fill(0)}return true}})`;
 let CRURL=null;try{CRURL=URL.createObjectURL(new Blob([CRW+ACW+PFW],{type:'text/javascript'}))}catch(e){}
@@ -1572,8 +1572,8 @@ function pfT0(){const sr=ctx.sampleRate,now=ctx.currentTime,spb=60/S.bpm/4;if(!S
 function pfSend(i,on,amt,first){if(!M.perf)return;const [k,,,n]=PFX[i],sr=ctx.sampleRate,st=60/S.bpm/4*sr,m={k,on:on?1:0};if(k==='rep'||k==='gate'){if(!first&&on)return;m.t=pfT0();m.n=Math.round(st*n)}else if(k==='lp')m.c=140*Math.pow(60,amt);else if(k==='hp')m.c=150*Math.pow(40,amt);else if(k==='echo'){m.n=Math.round(st*n);m.fb=.3+amt*.58}else m.n=Math.round(st*n);M.perf.port.postMessage(m)}
 const pfAny=(k,no)=>[...pfOn.values()].filter(x=>x!==no&&PFX[x.i][0]===k).pop();
 function pfDown(id,i,amt){if(!ensure())return;if(!M.perf){swapPerf();if(!M.perf){flash(ctx._pend?'PULSA STOP Y PLAY PARA ACTIVARLO':'NO DISPONIBLE EN ESTE NAVEGADOR');return}}haptic();const o={i,amt};pfOn.set(id,o);pfSend(i,true,amt,true);paintPf()}
-function pfUp(id){const o=pfOn.get(id);if(!o)return;pfOn.delete(id);const q=pfAny(PFX[o.i][0]);if(q)pfSend(q.i,true,q.amt,true);else pfSend(o.i,false,o.amt);paintPf()}
-function pfAll(){[...pfOn.keys()].forEach(pfUp)}
+function pfUp(id){const o=pfOn.get(id);if(!o)return;pfOn.delete(id);const q=pfAny(PFX[o.i][0]);if(q)pfSend(q.i,true,q.amt,true);else pfSend(o.i,false,o.amt);if(xyOn)xySend(true);paintPf()}
+function pfAll(){[...pfOn.keys()].forEach(pfUp);xyUp()}
 function paintPf(){const on=new Map([...pfOn.values()].map(o=>[o.i,o.amt]));$$('#pfG .pf').forEach((b,i)=>{b.setAttribute('aria-pressed',on.has(i));b.lastChild.style.height=on.has(i)&&['lp','hp','echo'].includes(PFX[i][0])?Math.round(on.get(i)*100)+'%':'0'})}
 const pfAmt=(e,b)=>{const q=b.getBoundingClientRect();return clamp(1-(e.clientY-q.top)/q.height,0,1)};
 $('#pfG').addEventListener('pointerdown',e=>{const b=e.target.closest('.pf');if(!b)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(err){}pfDown(e.pointerId,+b.dataset.p,pfAmt(e,b))});
@@ -1581,6 +1581,22 @@ $('#pfG').addEventListener('pointermove',e=>{const o=pfOn.get(e.pointerId);if(!o
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>$('#pfG').addEventListener(ev,e=>pfUp(e.pointerId)));
 $('#pfG').addEventListener('contextmenu',e=>e.preventDefault());
 $('#pfG').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){const b=e.target.closest('.pf');if(b){e.preventDefault();pfDown('k'+b.dataset.p,+b.dataset.p,.5)}}});$('#pfG').addEventListener('keyup',e=>{const b=e.target.closest('.pf');if(b)pfUp('k'+b.dataset.p)});
+/* pad XY (v4.2): a los lados el filtro (izquierda quita agudos, derecha quita graves, centro limpio) y hacia arriba el eco */
+const xyE=$('#xyP');let xyOn=null,xyX=0,xyY=0,xyK=0;
+const xyLp=x=>140*Math.pow(120,1+x),xyHp=x=>30*Math.pow(200,x);
+function xySend(on){if(!M.perf)return;const P=m=>M.perf.port.postMessage(m),lp=on&&xyX<-.06,hp=on&&xyX>.06,ec=on&&xyY>.04,
+  set=(k,o,m)=>{if(o)P({k,on:1,...m});else{const q=pfAny(k);if(q)pfSend(q.i,true,q.amt,true);else P({k,on:0})}};
+  set('lp',lp,{c:xyLp(xyX)});set('hp',hp,{c:xyHp(xyX)});set('echo',ec,{n:Math.round(180/S.bpm/4*ctx.sampleRate),fb:.3+xyY*.5,s:Math.min(1,xyY*1.3)})}
+function xyPaint(){const on=xyOn!=null;xyE.classList.toggle('on',on);xyE.style.setProperty('--x',((xyX+1)*50).toFixed(1)+'%');xyE.style.setProperty('--y',((1-xyY)*100).toFixed(1)+'%');$('#xyF').textContent=!on||Math.abs(xyX)<=.06?'FILTRO —':xyX<0?'LP '+fmtF(Math.round(xyLp(xyX))):'HP '+fmtF(Math.round(xyHp(xyX)));$('#xyV').textContent=!on||xyY<=.04?'ECO —':'ECO '+Math.round(xyY*100)+'%'}
+function xyDown(id){if(!ensure())return false;if(!M.perf){swapPerf();if(!M.perf){flash(ctx._pend?'PULSA STOP Y PLAY PARA ACTIVARLO':'NO DISPONIBLE EN ESTE NAVEGADOR');return false}}xyOn=id;return true}
+function xyUp(){if(xyOn==null)return;xyOn=null;xySend(false);xyX=0;xyY=0;xyPaint()}
+const xyPos=e=>{const q=xyE.getBoundingClientRect();xyX=clamp((e.clientX-q.left)/q.width*2-1,-1,1);xyY=clamp(1-(e.clientY-q.top)/q.height,0,1);xySend(true);xyPaint()};
+xyE.addEventListener('pointerdown',e=>{if(xyOn!=null||e.button)return;e.preventDefault();if(!xyDown(e.pointerId))return;try{xyE.setPointerCapture(e.pointerId)}catch(err){}haptic();xyPos(e)});
+xyE.addEventListener('pointermove',e=>{if(xyOn===e.pointerId)xyPos(e)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>xyE.addEventListener(ev,e=>{if(xyOn===e.pointerId)xyUp()}));
+xyE.addEventListener('contextmenu',e=>e.preventDefault());
+/* con teclado: las flechas mueven el punto y al soltarlas vuelve al sonido normal */
+xyE.addEventListener('keydown',e=>{const m={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(!m)return;e.preventDefault();e.stopPropagation();if(xyOn==null&&!xyDown('k'))return;if(xyOn!=='k')return;if(!e.repeat)xyK++;xyX=clamp(xyX+m[0],-1,1);xyY=clamp(xyY+m[1],0,1);xySend(true);xyPaint()});
+xyE.addEventListener('keyup',e=>{if(!/^Arrow/.test(e.key))return;e.stopPropagation();xyK=Math.max(0,xyK-1);if(!xyK&&xyOn==='k')xyUp()});xyE.addEventListener('blur',()=>{xyK=0;if(xyOn==='k')xyUp()});
 window.addEventListener('blur',pfAll);document.addEventListener('visibilitychange',()=>{if(document.hidden)pfAll()});
 $('#dirM').innerHTML=CH.map((c,i)=>`<button type="button" data-i="${i}" style="--c:${CHC[i]}" aria-label="Silenciar ${c[0]}">${c[1]}</button>`).join('');
 $('#dirM').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();toggleMS(+b.dataset.i,'m')});

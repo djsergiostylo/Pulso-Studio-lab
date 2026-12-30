@@ -1,4 +1,4 @@
-<!doctype html><html data-skin="obs" data-bg="obs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11151f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=4.1">
+<!doctype html><html data-skin="obs" data-bg="obs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11151f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=4.2">
 <title>Pulso Studio · Tu groovebox en el móvil</title>
 <meta name="description" content="Secuenciador de 16 pasos y pads para crear ritmos desde el móvil. Por Pulso Lab.">
 <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
     <div class="head">
       <div class="lcd" id="lcd" data-v="info" role="button" tabindex="0" aria-label="Cambiar pantalla: info, onda o espectro">
         <div class="l1" id="l1">■ KICK · PAT A</div>
-        <div class="big"><span id="lb">132</span><small>BPM</small><span class="ver" aria-label="Versión v4.1">v4.1</span></div>
+        <div class="big"><span id="lb">132</span><small>BPM</small><span class="ver" aria-label="Versión v4.2">v4.2</span></div>
         <div class="l2" id="l2">LISTO</div><div class="lsteps" id="lsteps" aria-hidden="true"></div><canvas id="scope" aria-hidden="true"></canvas><span class="md" id="md"></span><span class="ldots" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="lvol" id="lvol"><button type="button" id="lmute" aria-label="Silenciar" aria-pressed="false"><i data-ic="spk"></i></button><input id="lvr" type="range" min="0" max="100" step="1" value="100" aria-label="Volumen de escucha"><output id="lvo" for="lvr">100%</output></div>
       </div>
@@ -101,8 +101,9 @@
 
     <section id="t-dir" class="tab" hidden>
       <div class="pfg" id="pfG" role="group" aria-label="Efectos de directo: suenan mientras mantienes el dedo"></div>
+      <div class="xy" id="xyP" role="group" tabindex="0" aria-label="Pad XY: a los lados el filtro, hacia arriba el eco. Con teclado, usa las flechas"><span class="xyl" aria-hidden="true"><em>− agudos</em><em>− graves</em></span><i class="xh" aria-hidden="true"></i><i class="xv" aria-hidden="true"></i><i class="xd" aria-hidden="true"></i><output id="xyF">FILTRO —</output><output id="xyV">ECO —</output></div>
       <div class="card"><h3>Canales que suenan</h3><div class="dirm" id="dirM" role="group" aria-label="Silenciar canales"></div></div>
-      <p class="note">Mantén pulsado un efecto y suéltalo para volver al sonido normal, que sigue a tiempo por debajo. Puedes combinar varios con más dedos. En Filtro y Eco, sube o baja el dedo para darles más o menos. Abajo, toca un canal para silenciarlo o devolverlo. Estos efectos no salen en el WAV exportado, pero sí al grabar en tiempo real.</p>
+      <p class="note">Mantén pulsado un efecto y suéltalo para volver al sonido normal, que sigue a tiempo por debajo. Puedes combinar varios con más dedos. En Filtro y Eco, sube o baja el dedo para darles más o menos. En el pad XY, a la izquierda quitas agudos, a la derecha quitas graves y hacia arriba añades eco. Abajo, toca un canal para silenciarlo o devolverlo. Estos efectos no salen en el WAV exportado, pero sí al grabar en tiempo real.</p>
     </section>
 
     <section id="t-roll" class="tab" hidden>
@@ -372,6 +373,6 @@
   
 </main>
 
-<script src="./app.js?v=4.1"></script>
+<script src="./app.js?v=4.2"></script>
 
 </body></html>
