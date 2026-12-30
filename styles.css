@@ -1425,3 +1425,10 @@ body{padding:0;overflow:hidden}.wrap{max-width:none;margin:0;gap:0}
 @media (max-width:700px) and (orientation:portrait){#t-mix .mc .fw{gap:1px;margin-left:0}}
 #chipsCan .seg{display:none}#eqP>button{padding:0 2px;letter-spacing:-.02em;font-size:10px}
 @media (orientation:landscape) and (max-height:540px) and (min-width:600px) and (max-width:760px){#mix .mc .nm2{font-size:10px;letter-spacing:-.06em}#t-mix .mg{padding:5px 1px}#t-mix .mgr{gap:1px}#t-mix .mc{padding:3px 0}}
+/* ---------- v4.7 FX sin Master; Master: medidores, tono, dinámica y limitador ---------- */
+.mstgr{display:flex;flex-direction:column;gap:10px}.mstgr[hidden]{display:none}#mstEq{min-height:36px}
+#g_ms{height:72px;margin:6px 0 8px}
+.mstdy{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-top:6px}#mstDyn{grid-template-columns:1fr 1fr}#mstDc{min-height:46px;white-space:normal;line-height:1.3;padding:4px 10px}
+.fxnav .fcr{grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}.fxnav button.fcb{min-height:50px}
+@media (max-width:700px) and (orientation:portrait){#t-fx .fxg{height:clamp(72px,14dvh,130px)}#fxList .fxc{gap:10px}}
+@media (max-width:700px) and (orientation:portrait){:root[data-tab="fx"] .brand.foot{display:none}}

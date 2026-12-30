@@ -770,6 +770,14 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Arreglado: en ordenador, los medidores de Groove no se movían hasta cambiar de módulo.
 - Para revertir: git revert del commit v4.6.
 
+## v4.7 (2026-12-30) — Claude
+- **FX** se queda solo con los efectos, en tres filas: **Envíos** (Reverb, Delay), **Color** (Chorus, Filtro, Crush) y **Dinámica** (Sidechain, Compresor). La gráfica de cada efecto es más grande.
+- **Master** va por orden: medidores, **Tono**, **Dinámica** y limitador. Cada ajuste está en un solo sitio.
+- **Tono** tiene una gráfica con lo que hacen juntos los filtros, los medios y el brillo.
+- **Resonancia LP** y «Comp. drive» estaban solo en FX y pasan a Master. «Comp. drive» se llama ahora **Drive sin subir volumen**.
+- Las asignaciones MIDI de los mandos que había en FX → Master pasan solas a su sitio nuevo.
+- Para revertir: git revert del commit v4.7.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.

@@ -336,12 +336,14 @@ Para cambiar de canal, toca otro nombre. Con el móvil tumbado y en ordenador, e
 
 ![Módulo Master: medidores PICO y RMS, placa del master y ajustes](manual/img/12b-mix-master.jpg)
 
-- **Placa MASTER:** toca la placa para **mostrar u ocultar los ajustes del master** (Pegada, Low pass, High pass, Medios, Resonancia HP, Frec. medios, Brillo, Ancho estéreo y Drive). Son los mismos de FX → Master, y se mueven a la vez. Doble toque restablece cada ajuste.
+- **Placa MASTER:** toca la placa para **mostrar u ocultar los ajustes del master** (Tono y Dinámica). Desde la v4.7 están solo aquí, ya no se repiten en FX. Doble toque restablece cada ajuste.
+- **Tono:** High pass y Low pass con su resonancia, Medios y su frecuencia, Brillo y Ancho estéreo. La gráfica dibuja lo que hacen juntos.
+- **Dinámica:** Pegada y Drive. **Drive sin subir volumen** compensa el drive del master y el de cada canal: añade saturación sin sonar más fuerte.
 - **Pegada** (0 a 100 %, por defecto 60 %): junta y sube la mezcla antes del limitador (compresión suave y recorte de picos). Con 60 % el patrón inicial sale a volumen de club (unos −10 LUFS); a 0 % la mezcla queda abierta y más baja; por encima de 80 % aprieta mucho y el bombo pierde relieve.
 - **LED de la placa:** apagado cuando todo va bien, **naranja** si el limitador trabaja bastante o el master empieza a saturar, y **rojo** si distorsiona.
 - **Fader horizontal, medidor de LEDs y escala en dB:** el volumen del master y su nivel.
 - **NIVEL y PICO:** el pico es el valor más alto que ha pasado por el master desde la última vez. El botón **↺** lo reinicia. Solo mide con el módulo Mixer o Master abierto.
-- **Abrir el EQ del master:** lleva al ecualizador con el master ya elegido.
+- **Abrir EQ**, en la tarjeta Tono: lleva al ecualizador con el master ya elegido.
 - **Exportar audio:** elige 1, 2, 4 u 8 vueltas, **16 o 24 bits**, y pulsa **Exportar WAV**. Se calcula al instante, sin cortes, a la frecuencia de tu móvil; debajo sale el volumen (LUFS) y el pico del archivo. 16 bits lleva dither; 24 bits es para seguir trabajando el audio en otro programa.
 - **Exportar pistas separadas (ZIP):** un WAV por canal, todos con el mismo inicio y duración, para mezclarlos en otro programa. Llevan el EQ, los envíos y el sidechain de cada canal, pero no los efectos ni el volumen del Master.
 - **Grabar en tiempo real (.webm):** graba lo que suena mientras suena, con los efectos de Directo.
@@ -351,24 +353,23 @@ Para cambiar de canal, toca otro nombre. Con el móvil tumbado y en ordenador, e
 - **Fader:** el volumen del canal, con el medidor y la escala en dB al lado.
 - **Pan:** reparte el sonido entre izquierda y derecha.
 - **M y S:** mute y solo.
-- **Toca el nombre** para abrir ese canal en Groove, con el panel Sonido en Canal.
+- **Toca el nombre** para abrir debajo su sonido, sus envíos y su EQ.
 - **Doble toque** en un fader o en el pan lo reinicia.
 
 ### 9.4 FX
 
 El módulo **FX** tiene dos vistas: **Efectos** y **Ecualizador**. Los efectos se organizan como una cadena de módulos.
 
-![Módulo FX con el efecto Master](manual/img/13-fx.jpg)
+![Módulo FX con el efecto Reverb](manual/img/13-fx.jpg)
 
-- **Tira de módulos:** **Envíos** (Reverb, Delay) y **Master** (Master, Chorus, Filtro, Crush, Sidechain, Compresor). Toca un módulo para ver solo ese efecto.
+- **Tira de módulos:** **Envíos** (Reverb, Delay), **Color** (Chorus, Filtro, Crush) y **Dinámica** (Sidechain, Compresor). Toca un módulo para ver solo ese efecto.
 - **LED de cada módulo:** enciende o apaga el efecto sin cambiar de efecto.
 - **Reverb y Delay** son **envíos**: se mandan desde cada canal con el control Reverb o Delay del panel Sonido → Canal.
 - **Chorus/Flanger, Filtro LFO, Bitcrusher y Compresor** actúan sobre toda la mezcla.
 - **Chorus sin graves:** el chorus no toca lo que hay por debajo de unos 170 Hz, así el bombo y el sub se quedan centrados y firmes.
 - **Compresor sin salto de volumen:** al encenderlo ya no sube el volumen por su cuenta; aprieta la mezcla y el nivel lo recuperas con **Ganancia**.
 - **Sidechain:** el kick baja el volumen de los canales marcados, para que los graves respiren.
-- **Master:** filtros (con **Resonancia LP** y **Resonancia HP**), medios, brillo, ancho estéreo, drive, **Limitador: techo**, **Limitador: entrada**, **Pegada** y volumen.
-- **Doble toque** en un control lo devuelve a su valor. Por defecto el drive del master está en 0 % y la ganancia del compresor en 0 dB.
+- **Doble toque** en un control lo devuelve a su valor. Por defecto la ganancia del compresor está en 0 dB. Los ajustes del master están en el módulo **Master**.
 
 ### 9.5 EQ
 

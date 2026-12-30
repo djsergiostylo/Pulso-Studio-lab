@@ -1,4 +1,4 @@
-<!doctype html><html data-ui="obs" data-skin="obs" data-bg="obs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11151f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=4.6">
+<!doctype html><html data-ui="obs" data-skin="obs" data-bg="obs"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11151f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=4.7">
 <title>Pulso Studio · Tu groovebox en el móvil</title>
 <meta name="description" content="Secuenciador de 16 pasos y pads para crear ritmos desde el móvil. Por Pulso Lab.">
 <meta property="og:type" content="website">
@@ -26,7 +26,7 @@
     <div class="head">
       <div class="lcd" id="lcd" data-v="info" role="button" tabindex="0" aria-label="Cambiar pantalla: info, onda o espectro">
         <div class="l1" id="l1">■ KICK · PAT A</div>
-        <div class="big"><span id="lb">132</span><small>BPM</small></div><span class="ver" aria-label="Versión v4.6">v4.6</span>
+        <div class="big"><span id="lb">132</span><small>BPM</small></div><span class="ver" aria-label="Versión v4.7">v4.7</span>
         <div class="l2" id="l2">LISTO</div><div class="lsteps" id="lsteps" aria-hidden="true"></div><canvas id="scope" aria-hidden="true"></canvas><span class="md" id="md"></span><span class="ldots" aria-hidden="true"><i></i><i></i><i></i></span>
         <div class="lvol" id="lvol"><button type="button" id="lmute" aria-label="Silenciar" aria-pressed="false"><i data-ic="spk"></i></button><input id="lvr" type="range" min="0" max="100" step="1" value="100" aria-label="Volumen de escucha"><output id="lvo" for="lvr">100%</output></div>
       </div>
@@ -199,10 +199,9 @@
     </section>
 
     <section id="t-fx" class="tab" hidden>
-      <div class="msbar" id="msBar" aria-label="Master rápido"></div>
       <div class="fxnav" id="fxNav" role="group" aria-label="Ir a efecto"></div>
       <div class="fxl" id="fxList"></div>
-      <p class="note">Doble toque en un control lo devuelve a su valor inicial. Reverb y Delay son envíos (súbelos por canal en Groove → Sonido → Canal); el resto actúa sobre toda la mezcla.</p>
+      <p class="note">Doble toque en un control lo devuelve a su valor inicial. Reverb y Delay son envíos (súbelos por canal en Groove → Sonido → Canal); el resto actúa sobre toda la mezcla. El volumen, los filtros y el limitador del master están en el módulo Master.</p>
     </section>
 
     <section id="t-eq" class="tab" hidden>
@@ -239,9 +238,12 @@
         <div class="vusc" aria-hidden="true"><span style="left:0">-48</span><span style="left:25%">-36</span><span style="left:50%">-24</span><span style="left:75%">-12</span><span style="left:87.5%">-6</span><span style="left:100%">0</span></div>
       </div>
       <div class="mcm" id="mixMst" aria-label="Master"></div>
-      <div class="mstfx" id="mixMstFx" aria-label="Ajustes del master"></div>
+      <div class="mstgr" id="mixMstFx" aria-label="Ajustes del master">
+        <div class="card"><div class="hd2"><h3>Tono</h3><button class="tg" id="mstEq" type="button">Abrir EQ</button></div>
+          <canvas class="fxg" id="g_ms" aria-hidden="true"></canvas><div class="knobs" id="mstTon"></div></div>
+        <div class="card"><h3>Dinámica</h3><div class="mstdy"><div class="knobs" id="mstDyn"></div><button class="tg" id="mstDc" type="button" aria-pressed="true">Drive sin subir volumen</button></div></div>
+      </div>
       <div class="msbar mixlim" id="mixLim" aria-label="Limitador del master"></div>
-      <button class="fn" id="mstEq" type="button">Abrir el EQ del master</button>
       <div class="card" id="reccard">
         <h3>Exportar audio</h3>
         <div class="seg" id="recN" role="group" aria-label="Vueltas a grabar"><button data-n="1">1 vuelta</button><button data-n="2">2</button><button data-n="4">4</button><button data-n="8">8</button></div>
@@ -252,7 +254,7 @@
         <p class="note">El WAV se calcula al instante, sin cortes, a la frecuencia de tu móvil (normalmente 48 kHz), en 16 o 24 bits.</p>
         <p class="note" id="wavStat" aria-live="polite" hidden></p>
       </div>
-      <p class="note">Cadena del master: filtros → drive → EQ → compresor → ancho → limitador con techo. PICO y RMS miden la salida real. Si PICO se pone rojo, baja la Entrada del limitador o el volumen.</p>
+      <p class="note">La gráfica de Tono dibuja lo que hacen juntos los filtros, los medios y el brillo. «Drive sin subir volumen» compensa el drive del master y el de cada canal. Cadena del master: filtros → drive → EQ → compresor → ancho → limitador con techo. PICO y RMS miden la salida real. Si PICO se pone rojo, baja la Entrada del limitador o el volumen.</p>
     </section>
 
 <div class="sheet toolsh" id="toolS" role="dialog" aria-label="Herramientas" hidden>
@@ -376,6 +378,6 @@
   
 </main>
 
-<script src="./app.js?v=4.6"></script>
+<script src="./app.js?v=4.7"></script>
 
 </body></html>

@@ -91,7 +91,7 @@ const PORT = 9333, sleep = ms => new Promise(r => setTimeout(r, ms));
   await ev(`go('master')`); await sleep(1200); await shot('12b-mix-master.jpg');
   await ev(top('#mixLim')); await shot('12c-master-limitador.jpg');
   await ev(`document.querySelector('#stopb').click()`);
-  await ev(`go('fx','fx')`); await ev(`(async()=>{$$('.fxnav button').find(b=>b.textContent.includes('Master')).click();await wait(500)})()`);
+  await ev(`go('fx','fx')`); await ev(`(async()=>{$$('.fxnav button').find(b=>b.textContent.includes('Reverb')).click();await wait(500)})()`);
   await shot('13-fx.jpg');
   await ev(`go('fx','eq')`); await sleep(300);
   await shot('14-eq.jpg');
