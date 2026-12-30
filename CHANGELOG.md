@@ -664,6 +664,16 @@ Mejoras previstas: 1) pantalla completa y pestañas abajo, 2) gestos y vibració
 - Comprobado: el proyecto abierto en un navegador limpio exporta el mismo sonido; repetir la copia no duplica nada; un archivo cortado se rechaza sin tocar lo guardado.
 - Para revertir: git revert del commit v3.11.
 
+## v3.12 (2026-12-30) — Claude
+- Vista nueva en Groove: **Pista**. Un solo canal en 2 filas de 8 pasos (4 si el Acid tiene 32), con la nota, la fuerza y las marcas a la vista. En 360 px cada paso mide unos 41 × 78 px; en la rejilla completa miden 17 × 41.
+- Tiene los mismos gestos que la rejilla: tocar, arrastrar para pintar y mantener para cambiar la fuerza.
+- La rejilla completa pasa a llamarse "Todo".
+- Ninguna letra baja de 10 px. Antes había textos de 7 y 8 px.
+- Iconos dibujados a mano en lugar de emojis, que cambiaban de aspecto en cada móvil.
+- Las explicaciones largas quedan plegadas detrás de "? Ayuda". Los avisos de estado siguen a la vista.
+- Corregido: la versión ya no pisa el tempo en la pantalla y la escala de decibelios no invade el canal de al lado.
+- Para revertir: git revert del commit v3.12.
+
 ## Manual (2026-10-31) — Claude
 - Manual actualizado a la v2.86: capturas nuevas de todas las pantallas (390x844 a doble resolucion) y secciones nuevas o reescritas de Transporte (Stop, Pausa, Azar que muta), Pads (Bateria y Notas), Piano roll, Mix (Limitador con Techo y Entrada, Master tumbado), FX, EQ y Consejos.
 - Galeria de vistas justo despues del indice: 12 miniaturas rotuladas (Crear: Secuenciador, Modos de paso, Pads Bateria, Pads Notas, Piano roll melodico y de bateria; Panel Sonido: Macro, Canal, Mix, Mix con master desplegado, FX y EQ). Cada una lleva a su seccion. En GitHub se ve como tabla y en manual.html como cuadricula de 2 o 3 columnas.

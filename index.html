@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0d0f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=3.11">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0d0f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=3.12">
 <title>Pulso Studio · Tu groovebox en el móvil</title>
 <meta name="description" content="Secuenciador de 16 pasos y pads para crear ritmos desde el móvil. Por Pulso Lab.">
 <meta property="og:type" content="website">
@@ -20,14 +20,14 @@
 
 
 <main class="wrap">
-  <button class="stagex" id="stageX" aria-label="Salir del modo escenario">✕ Salir</button>
+  <button class="stagex" id="stageX" aria-label="Salir del modo escenario"><i data-ic="x"></i> Salir</button>
   <section class="device" aria-label="Pulso Studio">
     <div class="head">
       <div class="lcd" id="lcd" data-v="info" role="button" tabindex="0" aria-label="Cambiar pantalla: info, onda o espectro">
         <div class="l1" id="l1">■ KICK · PAT A</div>
-        <div class="big"><span id="lb">132</span><small>BPM</small><span class="ver" aria-label="Versión v3.11">v3.11</span></div>
+        <div class="big"><span id="lb">132</span><small>BPM</small><span class="ver" aria-label="Versión v3.12">v3.12</span></div>
         <div class="l2" id="l2">LISTO</div><div class="lsteps" id="lsteps" aria-hidden="true"></div><canvas id="scope" aria-hidden="true"></canvas><span class="md" id="md"></span><span class="ldots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <div class="lvol" id="lvol"><button type="button" id="lmute" aria-label="Silenciar" aria-pressed="false">🔊</button><input id="lvr" type="range" min="0" max="100" step="1" value="100" aria-label="Volumen de escucha"><output id="lvo" for="lvr">100%</output></div>
+        <div class="lvol" id="lvol"><button type="button" id="lmute" aria-label="Silenciar" aria-pressed="false"><i data-ic="spk"></i></button><input id="lvr" type="range" min="0" max="100" step="1" value="100" aria-label="Volumen de escucha"><output id="lvo" for="lvr">100%</output></div>
       </div>
       <div class="trans">
         <div class="seg">
@@ -44,7 +44,7 @@
           <button class="hd" data-k="bpm" data-d="1" aria-label="Subir tempo">+</button>
         </div>
       </div>
-      <div class="prow"><div class="pchips" id="pchips" role="group" aria-label="Patrón"></div><div class="prv" role="group" aria-label="Vista"><button class="prb" id="aud" aria-pressed="true" aria-label="Sonar al pulsar" title="Sonar al pulsar">🔊</button><button class="prb" id="stage" aria-pressed="false" aria-label="Modo escenario" title="Modo escenario"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 20h6M12 17v3" stroke="currentColor" stroke-width="2" fill="none"/></svg></button><button class="prb" id="fs" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div><button class="modeb" id="modeB" aria-expanded="false">Modo: Paso ▾</button></div>
+      <div class="prow"><div class="pchips" id="pchips" role="group" aria-label="Patrón"></div><div class="prv" role="group" aria-label="Vista"><button class="prb" id="aud" aria-pressed="true" aria-label="Sonar al pulsar" title="Sonar al pulsar"><i data-ic="spk"></i></button><button class="prb" id="stage" aria-pressed="false" aria-label="Modo escenario" title="Modo escenario"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 20h6M12 17v3" stroke="currentColor" stroke-width="2" fill="none"/></svg></button><button class="prb" id="fs" aria-pressed="false" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div><button class="modeb" id="modeB" aria-expanded="false">Modo: Paso ▾</button></div>
     </div>
 
     <nav class="tabs" id="tabs" role="tablist" aria-label="Módulos">
@@ -65,24 +65,29 @@
       
       <div class="mtx" id="grid" role="group" aria-label="Secuenciador; arrastra en horizontal para pintar varios pasos y mantén pulsado para cambiar la velocidad"></div>
       <div class="nrow"><span id="nlab">NOTA SUB</span><div class="notes" id="notes"></div></div>
-      <details class="more"><summary>⚙ Más herramientas (largo, copiar)</summary>
+      <details class="more" id="seqMore"><summary><i data-ic="gear"></i> Más herramientas (largo, copiar)</summary>
       <div class="strip">
         <div class="seg"><button class="hd" data-k="len" data-d="-1" aria-label="Menos pasos">−</button><button class="val" id="lenv">LEN 16</button><button class="hd" data-k="len" data-d="1" aria-label="Más pasos">+</button></div>
       </div>
       <div class="tools">
-        <div class="seg"><button id="cpT">📋 Pista</button><button id="cpP">📋 Patrón</button><button id="paste" disabled>📥 Pegar</button></div>
+        <div class="seg"><button id="cpT"><i data-ic="copy"></i> Pista</button><button id="cpP"><i data-ic="copy"></i> Patrón</button><button id="paste" disabled><i data-ic="paste"></i> Pegar</button></div>
       </div>
       </details>
     </section>
 
+    <section id="t-trk" class="tab" hidden>
+      <div class="tch" id="tch" role="group" aria-label="Pista"></div>
+      <div class="tg8" id="tg" role="group" aria-label="Pasos de la pista; arrastra para pintar varios y mantén pulsado para cambiar la fuerza"></div>
+    </section>
+
     <section id="t-pads" class="tab" hidden>
-      <div class="seg"><button id="padRec" aria-pressed="false">● REC</button><button id="padQ" aria-pressed="true">Cuantizar</button><button id="padDr" aria-pressed="true">Batería</button><button id="padMel" aria-pressed="false">🎹 Notas</button></div>
+      <div class="seg"><button id="padRec" aria-pressed="false">● REC</button><button id="padQ" aria-pressed="true">Cuantizar</button><button id="padDr" aria-pressed="true">Batería</button><button id="padMel" aria-pressed="false"><i data-ic="keys"></i> Notas</button></div>
       <div class="snd4" id="padSnd" role="group" aria-label="Sonido de las notas" hidden></div>
       <div class="pads" id="pads"></div>
       <div class="seg octr" id="padOct" hidden><button id="padOm" aria-label="Bajar octava">OCT −</button><span id="padOv">OCT 0</span><button id="padOp" aria-label="Subir octava">OCT +</button></div>
       <div class="keys" id="pkeys" hidden></div>
       <div class="card"><div class="k"><label for="djf">Filtro DJ <output id="djo">OFF</output></label><input id="djf" type="range" min="-100" max="100" value="0"></div></div>
-      <p class="note">Toca los pads en directo. Con REC y ▶ Play lo que toques se graba en el patrón que suena. 🎹 Notas convierte los pads en un teclado: elige arriba el sonido (SUB, ACID, STAB o LEAD) y la octava. Filtro DJ: izquierda = low pass, derecha = high pass, doble toque lo centra.</p>
+      <p class="note">Toca los pads en directo. Con REC y ▶ Play lo que toques se graba en el patrón que suena. Notas convierte los pads en un teclado: elige arriba el sonido (SUB, ACID, STAB o LEAD) y la octava. Filtro DJ: izquierda = low pass, derecha = high pass, doble toque lo centra.</p>
     </section>
 
     <section id="t-roll" class="tab" hidden>
@@ -122,16 +127,16 @@
 <section id="t-file" class="tab" hidden>
       <div class="card" id="saveCard">
         <h3>Guardar en este móvil</h3>
-        <div class="saverow"><input id="pname" type="text" maxlength="40" placeholder="Nombre del proyecto" autocomplete="off"><button class="fn" id="psave">💾 Guardar</button></div>
+        <div class="saverow"><input id="pname" type="text" maxlength="40" placeholder="Nombre del proyecto" autocomplete="off"><button class="fn" id="psave"><i data-ic="save"></i> Guardar</button></div>
         <p id="saveState" class="note">Se guarda automáticamente en este dispositivo.</p>
         <div class="plist" id="plist"></div>
       </div>
       <div class="card" id="shareCard">
         <h3>Copias y compartir</h3>
-        <div class="seg"><button id="pexp">⬇ Exportar .json</button><button id="pimp">⬆ Cargar archivo</button></div>
+        <div class="seg"><button id="pexp"><i data-ic="down"></i> Exportar .json</button><button id="pimp"><i data-ic="up"></i> Cargar archivo</button></div>
         <input id="pfile" type="file" hidden>
         <div class="saverow"><button class="fn" id="pexA">Exportar proyecto con sus audios</button></div>
-        <div class="seg"><button id="shC">Código</button><button id="shL">🔗 Enlace</button><button id="shI">Importar</button></div>
+        <div class="seg"><button id="shC">Código</button><button id="shL"><i data-ic="link"></i> Enlace</button><button id="shI">Importar</button></div>
         <textarea id="shT" rows="2" placeholder="Pega aquí un código PS1:… y pulsa Importar código" spellcheck="false" autocomplete="off"></textarea>
         <p class="note" id="dlnote">El .json sirve de copia o para pasar tus ritmos a otro móvil. Código o enlace: mándalo por WhatsApp; quien lo abra o pegue tendrá tu beat (sin samples propios). Importar usa lo pegado en el cuadro.</p>
       </div>
@@ -141,7 +146,7 @@
         <p class="note" id="bakSt" role="status" hidden></p>
         <p class="note">Un solo archivo con todos tus proyectos, samples, kits y favoritos. Al recuperarla no se borra nada: se añade lo que falte y se abre el proyecto que estaba en marcha. El navegador puede borrar datos si falta espacio: guarda una copia de vez en cuando.</p>
       </div>
-    <details class="more2"><summary>⚙ Ayuda</summary>
+    <details class="more2"><summary>Ayuda</summary>
   <p class="hint">Desliza el dedo por la pantalla para cambiar de patrón A–D. Toca la pantalla para ver la onda o el espectro. Toca un paso para encenderlo y mantenlo pulsado para cambiar su fuerza. Con ! ×2 ↔ ↗ le pones acento, redoble, nudge o slide (acid). PADS para tocar en directo, SONG para montar la canción. Con auriculares se nota el subgrave.</p>
   </details>
     </section>
@@ -188,7 +193,7 @@
         <button data-p="flat">Plano</button><button data-p="nosub">Sin sub</button><button data-p="nobass">Sin graves</button><button data-p="bass">+Graves</button><button data-p="mud">−Barro</button><button data-p="air">Brillo</button>
       </div>
       <div class="card">
-        <div class="hd2"><h3>Banda <span id="eqBn"></span></h3><span class="eqact"><button id="eqOn" class="eqm" aria-pressed="true">ON</button><button id="eqDel" class="eqm" aria-label="Borrar banda">🗑</button></span></div>
+        <div class="hd2"><h3>Banda <span id="eqBn"></span></h3><span class="eqact"><button id="eqOn" class="eqm" aria-pressed="true">ON</button><button id="eqDel" class="eqm" aria-label="Borrar banda"><i data-ic="bin"></i></button></span></div>
         <div class="eqb" id="eqB" role="group" aria-label="Bandas de EQ"></div>
         <div id="eqCtl">
           <div class="seg" id="eqTy" role="group" aria-label="Tipo de banda"></div>
@@ -218,8 +223,8 @@
         <h3>Exportar audio</h3>
         <div class="seg" id="recN" role="group" aria-label="Vueltas a grabar"><button data-n="1">1 vuelta</button><button data-n="2">2</button><button data-n="4">4</button><button data-n="8">8</button></div>
         <div class="seg" id="wavBit" role="group" aria-label="Resolución del WAV"><button data-b="16">16 bits</button><button data-b="24">24 bits</button></div>
-        <button class="fn" id="pwav">⬇ Exportar WAV (calidad máxima)</button>
-        <button class="fn" id="prec">⏺ Grabar en tiempo real (.webm)</button>
+        <button class="fn" id="pwav">Exportar WAV (calidad máxima)</button>
+        <button class="fn" id="prec">● Grabar en tiempo real (.webm)</button>
         <p class="note">El WAV se calcula al instante, sin cortes, a la frecuencia de tu móvil (normalmente 48 kHz), en 16 o 24 bits.</p>
         <p class="note" id="wavStat" aria-live="polite" hidden></p>
       </div>
@@ -285,7 +290,7 @@
         <p class="note" id="lyNote"></p>
       </div>
       <details class="card" id="smpx">
-        <summary class="hd2"><h3>🎤 Sample propio</h3><span class="smpn" id="smpN">Sintetizado</span></summary>
+        <summary class="hd2"><h3>Sample propio</h3><span class="smpn" id="smpN">Sintetizado</span></summary>
         <div class="seg"><button id="smpL">Cargar audio</button><button id="smpM">● Grabar micro</button></div>
         <div class="seg"><button id="smpR">Muestrear patrón</button><button id="smpX" disabled>Quitar</button></div>
         <div id="smpEd" class="smed" hidden>
@@ -302,7 +307,7 @@
         <p class="note">Toca uno para ponerlo en este canal. Se guardan en este dispositivo y valen para cualquier proyecto.</p>
       </details>
       <details class="card" id="kitCard">
-        <summary class="hd2"><h3>🥁 Mis kits guardados</h3><span class="smpn">6 canales</span></summary>
+        <summary class="hd2"><h3>Mis kits guardados</h3><span class="smpn">6 canales</span></summary>
         <label class="kitname" for="kitName">Nombre del kit<input id="kitName" type="text" maxlength="32" placeholder="Mi kit" autocomplete="off"></label>
         <div class="saverow"><button id="kitSave" class="fn" type="button">Guardar kit</button></div>
         <label class="kitname" for="kitList">Kits guardados<select id="kitList"><option value="">Aún no hay kits</option></select></label>
@@ -339,6 +344,6 @@
   
 </main>
 
-<script src="./app.js?v=3.11"></script>
+<script src="./app.js?v=3.12"></script>
 
 </body></html>

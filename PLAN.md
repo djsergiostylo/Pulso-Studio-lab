@@ -3,7 +3,7 @@
 Documento vivo: qué se va a hacer, en qué orden, cómo se sabe que está bien y en qué punto vamos.
 Lo ya publicado se detalla en [CHANGELOG.md](CHANGELOG.md).
 
-**Ahora:** v3.11 hecha, fase de samples completa. **Siguiente:** v3.12, móvil vertical.
+**Ahora:** v3.12 hecha. **Siguiente:** v3.13, móvil horizontal.
 
 ## Objetivo
 
@@ -61,7 +61,7 @@ Estados: ⬜ pendiente · 🔨 en curso · 👂 falta que el usuario lo escuche 
 
 | Estado | Versión | Qué se hace | Terminado cuando |
 |---|---|---|---|
-| ⬜ | 3.12 | **Móvil vertical.** Vista de pista con 2 filas de 8 pasos grandes, iconos propios, menos adornos, ayuda en "?" | Pasos de unos 40 px o más en la vista de pista a 360 px, y ninguna letra menor de 10 px |
+| 👂 | 3.12 | **Móvil vertical.** Vista de pista con 2 filas de 8 pasos grandes, iconos propios, menos adornos, ayuda en "?" | Pasos de unos 40 px o más en la vista de pista a 360 px, y ninguna letra menor de 10 px |
 | ⬜ | 3.13 | **Móvil horizontal.** Secuenciador a lo ancho y controles a un lado | Groove se usa entero sin scroll en 844 × 390 |
 | ⬜ | 3.14 | **Ordenador.** Secuenciador, sonido y mixer a la vez, con atajos de teclado | Aprovecha el ancho a 1280 y 1440 px sin cambiar de módulo para lo básico |
 
@@ -126,6 +126,7 @@ Una línea por versión publicada, la más reciente arriba.
 
 | Fecha | Versión | Resultado y medidas | Opinión del usuario |
 |---|---|---|---|
+| 2026-12-30 | 3.12 | Vista Pista con pasos de 41 px de ancho a 360 px. Letra mínima de 10 px. Sin desbordes a 390 y 360 | |
 | 2026-12-30 | 3.11 | Archivo .pulso. En un navegador limpio el proyecto suena igual al exportarlo | |
 | 2026-12-30 | 3.10 | Micro, remuestreo con bucle exacto (1,8182 s a 132 BPM) y editor. Falta el micro de un móvil real | |
 | 2026-12-30 | 3.9 | Biblioteca propia para los 10 canales y las pistas. Migración desde versiones anteriores comprobada | |
